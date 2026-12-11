@@ -1,7 +1,15 @@
+import torch_npu
 import torch
 import numpy as np
 import torch.nn as nn
 import torch.nn.functional as F
+import torch.npu
+import os
+DEVICE_ID= 0
+if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):
+    DEVICE_ID= int(os.getenv('DEVICE_ID'))
+if torch.npu.current_device() != DEVICE_ID:
+    torch.npu.set_device(f'npu:{DEVICE_ID}')
 
 def flow_warp(x,
               flow,
@@ -28,7 +36,7 @@ def flow_warp(x,
     _, _, h, w = x.size()
     # create mesh grid
     device = flow.device
-    grid_y, grid_x = torch.meshgrid(torch.arange(0, h, device=device), torch.arange(0, w, device=device))
+    grid_y, grid_x = torch.meshgrid(torch.arange(0, h, device=f'npu:{device}' if isinstance(device, int) else device), torch.arange(0, w, device=f'npu:{device}' if isinstance(device, int) else device))
     grid = torch.stack((grid_x, grid_y), 2).type_as(x)  # (w, h, 2)
     grid.requires_grad = False
 
@@ -92,7 +100,7 @@ def ternary_transform(image, max_distance=1):
     intensities = rgb2gray(image) * 255
     out_channels = patch_size * patch_size
     w = np.eye(out_channels).reshape(out_channels, 1, patch_size, patch_size)
-    weights = torch.from_numpy(w).float().to(device)
+    weights = torch.from_numpy(w).float().to(f'npu:{DEVICE_ID}')
     patches = F.conv2d(intensities, weights, stride=1, padding=1)
     transf = patches - intensities
     transf_norm = transf / torch.sqrt(0.81 + torch.square(transf))

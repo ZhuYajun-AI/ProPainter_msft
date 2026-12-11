@@ -1,4 +1,8 @@
 from abc import ABCMeta, abstractmethod
+import os
+DEVICE_ID= 0
+if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):
+    DEVICE_ID= int(os.getenv('DEVICE_ID'))
 
 
 class BaseStorageBackend(metaclass=ABCMeta):

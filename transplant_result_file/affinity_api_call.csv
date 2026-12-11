@@ -1,0 +1,15 @@
+File,Start Line,End Line,Api Type,Api Call Name,Affinity Api Name
+,468,468,torch,torch.matmul,torch_npu.contrib.function.matmul_transpose
+,446,446,special,input[condition] = value,torch_npu.contrib.function.npu_fast_condition_index_put
+,58,58,torch,torch.matmul,torch_npu.contrib.function.matmul_transpose
+,73,73,special,input[condition] = value,torch_npu.contrib.function.npu_fast_condition_index_put
+,118,118,special,input[condition] = value,torch_npu.contrib.function.npu_fast_condition_index_put
+,382,382,special,input[condition] = value,torch_npu.contrib.function.npu_fast_condition_index_put
+,46,46,special,input[condition] = value,torch_npu.contrib.function.npu_fast_condition_index_put
+,593,593,special,input[condition] = value,torch_npu.contrib.function.npu_fast_condition_index_put
+,182,182,torch,torch.roll,torch_npu.contrib.function.roll
+,183,183,torch,torch.roll,torch_npu.contrib.function.roll
+,175,175,special,input[condition] = value,torch_npu.contrib.function.npu_fast_condition_index_put
+,52,52,special,input[condition] = value,torch_npu.contrib.function.npu_fast_condition_index_put
+,185,185,torch,torch.roll,torch_npu.contrib.function.roll
+,184,184,torch,torch.roll,torch_npu.contrib.function.roll

@@ -1,9 +1,17 @@
 from typing import List
+import torch_npu
 
 import torch
 import torch.nn.functional as F
 
 from .kernels import normalize_kernel2d
+import torch.npu
+import os
+DEVICE_ID= 0
+if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):
+    DEVICE_ID= int(os.getenv('DEVICE_ID'))
+if torch.npu.current_device() != DEVICE_ID:
+    torch.npu.set_device(f'npu:{DEVICE_ID}')
 
 
 def _compute_padding(kernel_size: List[int]) -> List[int]:
@@ -103,7 +111,7 @@ def filter2d(
 
     # prepare kernel
     b, c, h, w = input.shape
-    tmp_kernel: torch.Tensor = kernel.unsqueeze(1).to(input)
+    tmp_kernel: torch.Tensor = kernel.unsqueeze(1).to(f'npu:{DEVICE_ID}')
 
     if normalized:
         tmp_kernel = normalize_kernel2d(tmp_kernel)
@@ -265,7 +273,7 @@ def filter3d(
 
     # prepare kernel
     b, c, d, h, w = input.shape
-    tmp_kernel: torch.Tensor = kernel.unsqueeze(1).to(input)
+    tmp_kernel: torch.Tensor = kernel.unsqueeze(1).to(f'npu:{DEVICE_ID}')
 
     if normalized:
         bk, dk, hk, wk = kernel.shape

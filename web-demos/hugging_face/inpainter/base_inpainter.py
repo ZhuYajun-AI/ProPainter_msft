@@ -6,6 +6,7 @@ import numpy as np
 import scipy.ndimage
 from PIL import Image
 from tqdm import tqdm
+import torch_npu
 
 import torch
 import torchvision
@@ -16,6 +17,13 @@ from model.propainter import InpaintGenerator
 from core.utils import to_tensors
 
 import warnings
+import torch.npu
+import os
+DEVICE_ID= 0
+if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):
+	DEVICE_ID= int(os.getenv('DEVICE_ID'))
+if torch.npu.current_device() != DEVICE_ID:
+	torch.npu.set_device(f'npu:{DEVICE_ID}')
 warnings.filterwarnings("ignore")
 
 
@@ -162,9 +170,9 @@ def read_mask_demo(masks, length, size, flow_mask_dilates=8, mask_dilates=5):
 
 
 class ProInpainter:
-	def __init__(self, propainter_checkpoint, raft_checkpoint, flow_completion_checkpoint, device="cuda:0", use_half=True):
-		self.device = torch.device(device)
-		self.use_half = use_half and self.device.type == 'cuda'
+	def __init__(self, propainter_checkpoint, raft_checkpoint, flow_completion_checkpoint, device="npu:0", use_half=True):
+		self.device = torch.device(f'npu:{DEVICE_ID}')
+		self.use_half = use_half and self.device.type == 'npu'
 
 		##############################################
 		# set up RAFT and flow competition model
@@ -174,13 +182,13 @@ class ProInpainter:
 		self.fix_flow_complete = RecurrentFlowCompleteNet(flow_completion_checkpoint)
 		for p in self.fix_flow_complete.parameters():
 			p.requires_grad = False
-		self.fix_flow_complete.to(self.device)
+		self.fix_flow_complete.to(f'npu:{DEVICE_ID}')
 		self.fix_flow_complete.eval()
 
 		##############################################
 		# set up ProPainter model
 		##############################################
-		self.model = InpaintGenerator(model_path=propainter_checkpoint).to(self.device)
+		self.model = InpaintGenerator(model_path=propainter_checkpoint).to(f'npu:{DEVICE_ID}')
 		self.model.eval()
 
 		if self.use_half:
@@ -225,7 +233,7 @@ class ProInpainter:
 		frames = to_tensors()(frames).unsqueeze(0) * 2 - 1    
 		flow_masks = to_tensors()(flow_masks).unsqueeze(0)
 		masks_dilated = to_tensors()(masks_dilated).unsqueeze(0)
-		frames, flow_masks, masks_dilated = frames.to(self.device), flow_masks.to(self.device), masks_dilated.to(self.device)
+		frames, flow_masks, masks_dilated = frames.to(f'npu:{DEVICE_ID}'), flow_masks.to(f'npu:{DEVICE_ID}'), masks_dilated.to(f'npu:{DEVICE_ID}')
 		
 		##############################################
 		# ProPainter inference
@@ -255,7 +263,7 @@ class ProInpainter:
 					
 					gt_flows_f_list.append(flows_f)
 					gt_flows_b_list.append(flows_b)
-					torch.cuda.empty_cache()
+					torch_npu.npu.empty_cache()
 					report("[stage 1/3] Optical flow", end_f, video_length)
 					
 				gt_flows_f = torch.cat(gt_flows_f_list, dim=1)
@@ -263,7 +271,7 @@ class ProInpainter:
 				gt_flows_bi = (gt_flows_f, gt_flows_b)
 			else:
 				gt_flows_bi = self.fix_raft(frames, iters=raft_iter)
-				torch.cuda.empty_cache()
+				torch_npu.npu.empty_cache()
 				report("[stage 1/3] Optical flow", video_length, video_length)
 
 			if self.use_half:
@@ -291,7 +299,7 @@ class ProInpainter:
 
 					pred_flows_f.append(pred_flows_bi_sub[0][:, pad_len_s:e_f-s_f-pad_len_e])
 					pred_flows_b.append(pred_flows_bi_sub[1][:, pad_len_s:e_f-s_f-pad_len_e])
-					torch.cuda.empty_cache()
+					torch_npu.npu.empty_cache()
 					report("[stage 2/3] Flow completion", min(flow_length, f + subvideo_length) + 1, video_length)
 					
 				pred_flows_f = torch.cat(pred_flows_f, dim=1)
@@ -300,7 +308,7 @@ class ProInpainter:
 			else:
 				pred_flows_bi, _ = self.fix_flow_complete.forward_bidirect_flow(gt_flows_bi, flow_masks)
 				pred_flows_bi = self.fix_flow_complete.combine_flow(gt_flows_bi, pred_flows_bi, flow_masks)
-				torch.cuda.empty_cache()
+				torch_npu.npu.empty_cache()
 				report("[stage 2/3] Flow completion", video_length, video_length)
 				
 			# ---- image propagation ----
@@ -329,7 +337,7 @@ class ProInpainter:
 					
 					updated_frames.append(updated_frames_sub[:, pad_len_s:e_f-s_f-pad_len_e])
 					updated_masks.append(updated_masks_sub[:, pad_len_s:e_f-s_f-pad_len_e])
-					torch.cuda.empty_cache()
+					torch_npu.npu.empty_cache()
 					
 				updated_frames = torch.cat(updated_frames, dim=1)
 				updated_masks = torch.cat(updated_masks, dim=1)
@@ -338,7 +346,7 @@ class ProInpainter:
 				prop_imgs, updated_local_masks = self.model.img_propagation(masked_frames, pred_flows_bi, masks_dilated, 'nearest')
 				updated_frames = frames * (1 - masks_dilated) + prop_imgs.view(b, t, 3, h, w) * masks_dilated
 				updated_masks = updated_local_masks.view(b, t, 1, h, w)
-				torch.cuda.empty_cache()
+				torch_npu.npu.empty_cache()
 	
 		ori_frames = frames_inp
 		comp_frames = [None] * video_length
@@ -385,7 +393,7 @@ class ProInpainter:
 						
 					comp_frames[idx] = comp_frames[idx].astype(np.uint8)
 			
-			torch.cuda.empty_cache()
+			torch_npu.npu.empty_cache()
 			# Later overlapping windows can still refine frames from f onward.
 			# Count only finalized frames, so 100% is reached after the last window.
 			completed_frames = video_length if f + neighbor_stride >= video_length else f

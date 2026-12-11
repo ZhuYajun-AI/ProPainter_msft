@@ -3,6 +3,7 @@ import glob
 import logging
 import importlib
 from tqdm import tqdm
+import torch_npu
 
 import torch
 import torch.nn as nn
@@ -21,6 +22,13 @@ from model.modules.flow_comp_raft import RAFT_bi, FlowLoss, EdgeLoss
 from model.recurrent_flow_completion import RecurrentFlowCompleteNet
 
 from RAFT.utils.flow_viz_pt import flow_to_image
+import torch.npu
+import os
+DEVICE_ID= 0
+if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):
+    DEVICE_ID= int(os.getenv('DEVICE_ID'))
+if torch.npu.current_device() != DEVICE_ID:
+    torch.npu.set_device(f'npu:{DEVICE_ID}')
 
 
 class Trainer:
@@ -55,7 +63,7 @@ class Trainer:
 
         # set loss functions
         self.adversarial_loss = AdversarialLoss(type=self.config['losses']['GAN_LOSS'])
-        self.adversarial_loss = self.adversarial_loss.to(self.config['device'])
+        self.adversarial_loss = self.adversarial_loss.to(f'npu:{DEVICE_ID}')
         self.l1_loss = nn.L1Loss()
         # self.perc_loss = PerceptualLoss(
         #                     layer_weights={'conv3_4': 0.25, 'conv4_4': 0.25, 'conv5_4': 0.5}, 
@@ -65,7 +73,7 @@ class Trainer:
         #                     ).to(self.config['device'])
 
         if self.config['losses']['perceptual_weight'] > 0:
-            self.perc_loss = LPIPSLoss(use_input_norm=True, range_norm=True).to(self.config['device'])
+            self.perc_loss = LPIPSLoss(use_input_norm=True, range_norm=True).to(f'npu:{DEVICE_ID}')
         
         # self.flow_comp_loss = FlowCompletionLoss().to(self.config['device'])
         # self.flow_comp_loss = FlowCompletionLoss(self.config['device'])
@@ -75,7 +83,7 @@ class Trainer:
         self.fix_flow_complete = RecurrentFlowCompleteNet('weights/recurrent_flow_completion.pth')
         for p in self.fix_flow_complete.parameters():
             p.requires_grad = False
-        self.fix_flow_complete.to(self.config['device'])
+        self.fix_flow_complete.to(f'npu:{DEVICE_ID}')
         self.fix_flow_complete.eval()
 
         # self.flow_loss = FlowLoss()
@@ -84,7 +92,7 @@ class Trainer:
         net = importlib.import_module('model.' + config['model']['net'])
         self.netG = net.InpaintGenerator()
         # print(self.netG)
-        self.netG = self.netG.to(self.config['device'])
+        self.netG = self.netG.to(f'npu:{DEVICE_ID}')
         if not self.config['model'].get('no_dis', False):
             if self.config['model'].get('dis_2d', False):
                 self.netD = net.Discriminator_2D(
@@ -94,7 +102,7 @@ class Trainer:
                 self.netD = net.Discriminator(  
                     in_channels=3,
                     use_sigmoid=config['losses']['GAN_LOSS'] != 'hinge')
-            self.netD = self.netD.to(self.config['device'])
+            self.netD = self.netD.to(f'npu:{DEVICE_ID}')
         
         self.interp_mode = self.config['model']['interp_mode']
         # setup optimizers and schedulers
@@ -230,13 +238,13 @@ class Trainer:
 
             if self.config['global_rank'] == 0:
                 print(f'Loading model from {gen_path}...')
-            dataG = torch.load(gen_path, map_location=self.config['device'])
+            dataG = torch.load(gen_path, map_location=f'npu:{DEVICE_ID}')
             self.netG.load_state_dict(dataG)
             if not self.config['model']['no_dis'] and self.config['model']['load_d']:
-                dataD = torch.load(dis_path, map_location=self.config['device'])
+                dataD = torch.load(dis_path, map_location=f'npu:{DEVICE_ID}')
                 self.netD.load_state_dict(dataD)
 
-            data_opt = torch.load(opt_path, map_location=self.config['device'])
+            data_opt = torch.load(opt_path, map_location=f'npu:{DEVICE_ID}')
             self.optimG.load_state_dict(data_opt['optimG'])
             # self.scheG.load_state_dict(data_opt['scheG'])
             if not self.config['model']['no_dis'] and self.config['model']['load_d']:
@@ -251,16 +259,16 @@ class Trainer:
             if gen_path is not None:
                 if self.config['global_rank'] == 0:
                     print(f'Loading Gen-Net from {gen_path}...')
-                dataG = torch.load(gen_path, map_location=self.config['device'])
+                dataG = torch.load(gen_path, map_location=f'npu:{DEVICE_ID}')
                 self.netG.load_state_dict(dataG)
                 
                 if dis_path is not None and not self.config['model']['no_dis'] and self.config['model']['load_d']:
                     if self.config['global_rank'] == 0:
                         print(f'Loading Dis-Net from {dis_path}...')
-                    dataD = torch.load(dis_path, map_location=self.config['device'])
+                    dataD = torch.load(dis_path, map_location=f'npu:{DEVICE_ID}')
                     self.netD.load_state_dict(dataD)
                 if opt_path is not None:
-                    data_opt = torch.load(opt_path, map_location=self.config['device'])
+                    data_opt = torch.load(opt_path, map_location=f'npu:{DEVICE_ID}')
                     self.optimG.load_state_dict(data_opt['optimG'])
                     self.scheG.load_state_dict(data_opt['scheG'])
                     if not self.config['model']['no_dis'] and self.config['model']['load_d']:
@@ -354,7 +362,7 @@ class Trainer:
         while train_data is not None:
             self.iteration += 1
             frames, masks, flows_f, flows_b, _ = train_data
-            frames, masks = frames.to(device), masks.to(device).float()
+            frames, masks = frames.to(f'npu:{DEVICE_ID}'), masks.to(f'npu:{DEVICE_ID}').float()
             l_t = self.num_local_frames
             b, t, c, h, w = frames.size()
             gt_local_frames = frames[:, :l_t, ...]
@@ -366,7 +374,7 @@ class Trainer:
             if flows_f[0] == 'None' or flows_b[0] == 'None':
                 gt_flows_bi = self.fix_raft(gt_local_frames)
             else:
-                gt_flows_bi = (flows_f.to(device), flows_b.to(device))
+                gt_flows_bi = (flows_f.to(f'npu:{DEVICE_ID}'), flows_b.to(f'npu:{DEVICE_ID}'))
 
             # ---- complete flow ----
             pred_flows_bi, _ = self.fix_flow_complete.forward_bidirect_flow(gt_flows_bi, local_masks)

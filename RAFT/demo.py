@@ -4,16 +4,24 @@ import os
 import cv2
 import glob
 import numpy as np
+import torch_npu
 import torch
 from PIL import Image
 
 from .raft import RAFT
 from .utils import flow_viz
 from .utils.utils import InputPadder
+import torch.npu
+import os
+DEVICE_ID= 0
+if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):
+    DEVICE_ID= int(os.getenv('DEVICE_ID'))
+if torch.npu.current_device() != DEVICE_ID:
+    torch.npu.set_device(f'npu:{DEVICE_ID}')
 
 
 
-DEVICE = 'cuda'
+DEVICE = 'npu'
 
 def load_image(imfile):
     img = np.array(Image.open(imfile)).astype(np.uint8)
@@ -27,7 +35,7 @@ def load_image_list(image_files):
         images.append(load_image(imfile))
 
     images = torch.stack(images, dim=0)
-    images = images.to(DEVICE)
+    images = images.to(f'npu:{DEVICE_ID}')
 
     padder = InputPadder(images.shape)
     return padder.pad(images)[0]
@@ -52,7 +60,7 @@ def demo(args):
     model.load_state_dict(torch.load(args.model))
 
     model = model.module
-    model.to(DEVICE)
+    model.to(f'npu:{DEVICE_ID}')
     model.eval()
 
     with torch.no_grad():
@@ -73,7 +81,7 @@ def RAFT_infer(args):
     model.load_state_dict(torch.load(args.model))
 
     model = model.module
-    model.to(DEVICE)
+    model.to(f'npu:{DEVICE_ID}')
     model.eval()
 
     return model

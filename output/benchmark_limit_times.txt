@@ -1,0 +1,7 @@
+1080p_60 PASS elapsed=622.82s rc=0
+1080p_70 FAIL elapsed=331.50s rc=1 :: [ERROR] 2026-12-04-09:43:11 (PID:32099, Device:0, RankID:-1) ERR99999 UNKNOWN applicaiton exception
+1080p_80 FAIL elapsed=328.59s rc=1 :: [ERROR] 2026-12-04-09:48:39 (PID:37126, Device:0, RankID:-1) ERR99999 UNKNOWN applicaiton exception
+1440p_30 FAIL elapsed=233.33s rc=1 :: [ERROR] 2026-12-04-09:52:33 (PID:42121, Device:0, RankID:-1) ERR99999 UNKNOWN applicaiton exception
+1440p_50 FAIL elapsed=361.20s rc=1 :: [ERROR] 2026-12-04-09:58:34 (PID:45859, Device:0, RankID:-1) ERR99999 UNKNOWN applicaiton exception
+4K_10 FAIL elapsed=22.56s rc=1 :: [ERROR] 2026-12-04-09:58:56 (PID:51227, Device:0, RankID:-1) ERR99999 UNKNOWN applicaiton exception
+4K_20 FAIL elapsed=28.96s rc=1 :: [ERROR] 2026-12-04-09:59:26 (PID:52185, Device:0, RankID:-1) ERR99999 UNKNOWN applicaiton exception

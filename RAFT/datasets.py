@@ -1,6 +1,7 @@
 # Data loading based on https://github.com/NVIDIA/flownet2-pytorch
 
 import numpy as np
+import torch_npu
 import torch
 import torch.utils.data as data
 import torch.nn.functional as F
@@ -13,6 +14,13 @@ import os.path as osp
 
 from utils import frame_utils
 from utils.augmentor import FlowAugmentor, SparseFlowAugmentor
+import torch.npu
+import os
+DEVICE_ID= 0
+if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):
+    DEVICE_ID= int(os.getenv('DEVICE_ID'))
+if torch.npu.current_device() != DEVICE_ID:
+    torch.npu.set_device(f'npu:{DEVICE_ID}')
 
 
 class FlowDataset(data.Dataset):

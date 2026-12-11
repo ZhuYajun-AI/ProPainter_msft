@@ -3,6 +3,13 @@ import os
 from pathlib import Path
 from fractions import Fraction
 from types import SimpleNamespace
+import torch.npu
+import os
+DEVICE_ID= 0
+if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):
+    DEVICE_ID= int(os.getenv('DEVICE_ID'))
+if torch.npu.current_device() != DEVICE_ID:
+    torch.npu.set_device(f'npu:{DEVICE_ID}')
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -36,6 +43,7 @@ else:
     spaces = SimpleNamespace(GPU=_local_gpu)
 startup_log("Importing OpenCV, PyTorch and Gradio")
 import cv2
+import torch_npu
 import torch
 import numpy as np
 import gradio as gr

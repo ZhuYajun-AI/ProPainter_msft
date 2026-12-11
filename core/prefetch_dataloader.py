@@ -1,7 +1,15 @@
 import queue as Queue
 import threading
+import torch_npu
 import torch
 from torch.utils.data import DataLoader
+import torch.npu
+import os
+DEVICE_ID= 0
+if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):
+    DEVICE_ID= int(os.getenv('DEVICE_ID'))
+if torch.npu.current_device() != DEVICE_ID:
+    torch.npu.set_device(f'npu:{DEVICE_ID}')
 
 
 class PrefetchGenerator(threading.Thread):
@@ -98,8 +106,8 @@ class CUDAPrefetcher():
         self.ori_loader = loader
         self.loader = iter(loader)
         self.opt = opt
-        self.stream = torch.cuda.Stream()
-        self.device = torch.device('cuda' if opt['num_gpu'] != 0 else 'cpu')
+        self.stream = torch_npu.npu.Stream()
+        self.device = torch.device(f'npu:{DEVICE_ID}')
         self.preload()
 
     def preload(self):
@@ -109,13 +117,13 @@ class CUDAPrefetcher():
             self.batch = None
             return None
         # put tensors to gpu
-        with torch.cuda.stream(self.stream):
+        with torch_npu.npu.stream(self.stream):
             for k, v in self.batch.items():
                 if torch.is_tensor(v):
-                    self.batch[k] = self.batch[k].to(device=self.device, non_blocking=True)
+                    self.batch[k] = self.batch[k].to(f'npu:{DEVICE_ID}', non_blocking=True)
 
     def next(self):
-        torch.cuda.current_stream().wait_stream(self.stream)
+        torch_npu.npu.current_stream().wait_stream(self.stream)
         batch = self.batch
         self.preload()
         return batch

@@ -1,5 +1,13 @@
 import os
+import torch_npu
 import torch
+import torch.npu
+import os
+DEVICE_ID= 0
+if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):
+    DEVICE_ID= int(os.getenv('DEVICE_ID'))
+if torch.npu.current_device() != DEVICE_ID:
+    torch.npu.set_device(f'npu:{DEVICE_ID}')
 
 
 def get_world_size():
@@ -11,7 +19,7 @@ def get_world_size():
     elif os.environ.get('OMPI_COMM_WORLD_SIZE') is not None:
         return int(os.environ.get('OMPI_COMM_WORLD_SIZE') or 1)
     else:
-        return torch.cuda.device_count()
+        return torch_npu.npu.device_count()
 
 
 def get_global_rank():

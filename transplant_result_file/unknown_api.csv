@@ -1,0 +1,99 @@
+File,Start Line,End Line,OP,Tips
+train.py,83,83,torch.multiprocessing.set_sharing_strategy,NA
+train.py,105,105,torch.multiprocessing.spawn,NA
+RAFT/corr.py,58,58,torch.matmul,暂不支持Ascend 950DT，支持fp16，fp32<br>支持Named Tensor<br>输入最大支持6维
+RAFT/corr.py,60,60,torch.tensor,暂不支持Ascend 950DT
+RAFT/extractor.py,29,29,torch.nn.InstanceNorm2d,NA
+RAFT/extractor.py,30,30,torch.nn.InstanceNorm2d,NA
+RAFT/extractor.py,32,32,torch.nn.InstanceNorm2d,NA
+RAFT/extractor.py,86,86,torch.nn.InstanceNorm2d,NA
+RAFT/extractor.py,87,87,torch.nn.InstanceNorm2d,NA
+RAFT/extractor.py,88,88,torch.nn.InstanceNorm2d,NA
+RAFT/extractor.py,90,90,torch.nn.InstanceNorm2d,NA
+RAFT/extractor.py,130,130,torch.nn.InstanceNorm2d,NA
+RAFT/extractor.py,207,207,torch.nn.InstanceNorm2d,NA
+RAFT/raft.py,116,116,torch.relu,NA
+RAFT/utils/utils.py,65,65,torch.nn.functional.grid_sample,暂不支持Ascend 950DT，支持fp16，fp32，fp64
+RAFT/utils/utils.py,82,82,torch.nn.functional.interpolate,暂不支持Ascend 950DT，支持bf16，fp16，fp32，fp64<br>支持nearest，linear，bilinear，bicubic，trilinear，area<br>不支持scale_factor
+core/loss.py,51,51,torch.nn.L2loss,NA
+core/loss.py,158,158,torch.tensor,暂不支持Ascend 950DT
+core/loss.py,159,159,torch.tensor,暂不支持Ascend 950DT
+core/lr_scheduler.py,9,47,torch.optim.lr_scheduler._LRScheduler,NA
+core/lr_scheduler.py,68,112,torch.optim.lr_scheduler._LRScheduler,NA
+core/metrics.py,182,182,torch.set_grad_enabled,NA
+core/trainer.py,124,125,torch.utils.tensorboard.SummaryWriter,暂不支持Ascend 950DT
+core/trainer.py,126,127,torch.utils.tensorboard.SummaryWriter,暂不支持Ascend 950DT
+core/trainer_flow_w_edge.py,85,86,torch.utils.tensorboard.SummaryWriter,暂不支持Ascend 950DT
+core/utils.py,163,164,torch.ByteTensor,NA
+core/utils.py,163,164,torch.ByteStorage.from_buffer,NA
+model/misc.py,61,61,torch.backends.mps.is_available,暂不支持Ascend 950DT
+model/misc.py,63,63,torch.backends.cudnn.is_available,暂不支持Ascend 950DT，支持fp32
+model/misc.py,74,74,torch.backends.mps.is_available,暂不支持Ascend 950DT
+model/misc.py,76,76,torch.backends.cudnn.is_available,暂不支持Ascend 950DT，支持fp32
+model/propainter.py,249,252,torch.nn.functional.interpolate,暂不支持Ascend 950DT，支持bf16，fp16，fp32，fp64<br>支持nearest，linear，bilinear，bicubic，trilinear，area<br>不支持scale_factor
+model/propainter.py,338,338,torch.nn.functional.interpolate,暂不支持Ascend 950DT，支持bf16，fp16，fp32，fp64<br>支持nearest，linear，bilinear，bicubic，trilinear，area<br>不支持scale_factor
+model/propainter.py,339,339,torch.nn.functional.interpolate,暂不支持Ascend 950DT，支持bf16，fp16，fp32，fp64<br>支持nearest，linear，bilinear，bicubic，trilinear，area<br>不支持scale_factor
+model/propainter.py,340,340,torch.nn.functional.interpolate,暂不支持Ascend 950DT，支持bf16，fp16，fp32，fp64<br>支持nearest，linear，bilinear，bicubic，trilinear，area<br>不支持scale_factor
+model/propainter.py,342,342,torch.nn.functional.interpolate,暂不支持Ascend 950DT，支持bf16，fp16，fp32，fp64<br>支持nearest，linear，bilinear，bicubic，trilinear，area<br>不支持scale_factor
+model/recurrent_flow_completion.py,141,144,torch.nn.functional.interpolate,暂不支持Ascend 950DT，支持bf16，fp16，fp32，fp64<br>支持nearest，linear，bilinear，bicubic，trilinear，area<br>不支持scale_factor
+model/canny/canny_filter.py,19,19,torch.tensor,暂不支持Ascend 950DT
+model/canny/canny_filter.py,22,22,torch.tensor,暂不支持Ascend 950DT
+model/canny/filter.py,286,286,torch.nn.functional.conv3d,暂不支持Ascend 950DT，支持bf16，fp16，fp32，complex64
+model/canny/kernels.py,88,88,torch.tensor,暂不支持Ascend 950DT
+model/canny/kernels.py,89,89,torch.tensor,暂不支持Ascend 950DT
+model/canny/kernels.py,90,90,torch.tensor,暂不支持Ascend 950DT
+model/canny/kernels.py,140,140,torch.tensor,暂不支持Ascend 950DT
+model/canny/kernels.py,140,140,torch.tensor,暂不支持Ascend 950DT
+model/canny/kernels.py,159,159,torch.tensor,暂不支持Ascend 950DT
+model/canny/kernels.py,164,172,torch.tensor,暂不支持Ascend 950DT
+model/canny/kernels.py,177,185,torch.tensor,暂不支持Ascend 950DT
+model/canny/kernels.py,190,190,torch.tensor,暂不支持Ascend 950DT
+model/canny/kernels.py,195,215,torch.tensor,暂不支持Ascend 950DT
+model/canny/kernels.py,221,256,torch.tensor,暂不支持Ascend 950DT
+model/canny/kernels.py,280,280,torch.tensor,暂不支持Ascend 950DT
+model/canny/kernels.py,282,282,torch.tensor,暂不支持Ascend 950DT
+model/canny/kernels.py,468,468,torch.matmul,暂不支持Ascend 950DT，支持fp16，fp32<br>支持Named Tensor<br>输入最大支持6维
+model/canny/kernels.py,606,619,torch.tensor,暂不支持Ascend 950DT
+model/canny/kernels.py,625,638,torch.tensor,暂不支持Ascend 950DT
+model/canny/sobel.py,55,55,torch.nn.functional.conv3d,暂不支持Ascend 950DT，支持bf16，fp16，fp32，complex64
+model/canny/sobel.py,116,116,torch.nn.functional.conv3d,暂不支持Ascend 950DT，支持bf16，fp16，fp32，complex64
+model/modules/base_module.py,46,46,torch.nn.init.orthogonal_,暂不支持Ascend 950DT，支持fp32
+model/modules/base_module.py,69,69,torch.nn.Linear,暂不支持Ascend 950DT，支持fp16，fp32
+model/modules/base_module.py,98,98,torch.nn.Linear,暂不支持Ascend 950DT，支持fp16，fp32
+model/modules/base_module.py,99,99,torch.nn.Linear,暂不支持Ascend 950DT，支持fp16，fp32
+model/modules/deformconv.py,22,22,torch.nn.modules.utils._pair,NA
+model/modules/deformconv.py,31,31,torch.nn.modules.utils._single,NA
+model/modules/deformconv.py,33,33,torch.nn.Parameter,NA
+model/modules/deformconv.py,35,35,torch.nn.Parameter,NA
+model/modules/flow_comp_raft.py,74,74,torch.tensor,暂不支持Ascend 950DT
+model/modules/flow_comp_raft.py,75,75,torch.tensor,暂不支持Ascend 950DT
+model/modules/flow_comp_raft.py,105,105,torch.tensor,暂不支持Ascend 950DT
+model/modules/flow_comp_raft.py,125,125,torch.tensor,暂不支持Ascend 950DT
+model/modules/flow_comp_raft.py,126,126,torch.tensor,暂不支持Ascend 950DT
+model/modules/flow_comp_raft.py,127,127,torch.tensor,暂不支持Ascend 950DT
+model/modules/flow_comp_raft.py,128,128,torch.tensor,暂不支持Ascend 950DT
+model/modules/flow_comp_raft.py,165,165,torch.nn.functional.interpolate,暂不支持Ascend 950DT，支持bf16，fp16，fp32，fp64<br>支持nearest，linear，bilinear，bicubic，trilinear，area<br>不支持scale_factor
+model/modules/flow_comp_raft.py,166,166,torch.nn.functional.interpolate,暂不支持Ascend 950DT，支持bf16，fp16，fp32，fp64<br>支持nearest，linear，bilinear，bicubic，trilinear，area<br>不支持scale_factor
+model/modules/flow_comp_raft.py,261,261,torch.nn.functional.interpolate,暂不支持Ascend 950DT，支持bf16，fp16，fp32，fp64<br>支持nearest，linear，bilinear，bicubic，trilinear，area<br>不支持scale_factor
+model/modules/flow_loss_utils.py,40,44,torch.nn.functional.grid_sample,暂不支持Ascend 950DT，支持fp16，fp32，fp64
+model/modules/sparse_transformer.py,17,17,torch.nn.Linear,暂不支持Ascend 950DT，支持fp16，fp32
+model/modules/sparse_transformer.py,39,39,torch.nn.Linear,暂不支持Ascend 950DT，支持fp16，fp32
+model/modules/sparse_transformer.py,68,68,torch.nn.Linear,暂不支持Ascend 950DT，支持fp16，fp32
+model/modules/sparse_transformer.py,69,69,torch.nn.Linear,暂不支持Ascend 950DT，支持fp16，fp32
+model/modules/sparse_transformer.py,123,123,torch.nn.Linear,暂不支持Ascend 950DT，支持fp16，fp32
+model/modules/sparse_transformer.py,124,124,torch.nn.Linear,暂不支持Ascend 950DT，支持fp16，fp32
+model/modules/sparse_transformer.py,125,125,torch.nn.Linear,暂不支持Ascend 950DT，支持fp16，fp32
+model/modules/sparse_transformer.py,130,130,torch.nn.Linear,暂不支持Ascend 950DT，支持fp16，fp32
+model/modules/spectral_norm.py,106,106,torch.nn.Parameter,NA
+model/modules/spectral_norm.py,117,118,torch.chain_matmul,NA
+scripts/compute_flow.py,81,84,torch.nn.functional.interpolate,暂不支持Ascend 950DT，支持bf16，fp16，fp32，fp64<br>支持nearest，linear，bilinear，bicubic，trilinear，area<br>不支持scale_factor
+scripts/compute_flow.py,85,88,torch.nn.functional.interpolate,暂不支持Ascend 950DT，支持bf16，fp16，fp32，fp64<br>支持nearest，linear，bilinear，bicubic，trilinear，area<br>不支持scale_factor
+utils/download_util.py,96,96,torch.hub.get_dir,暂不支持Ascend 950DT
+utils/download_util.py,108,108,torch.hub.download_url_to_file,暂不支持Ascend 950DT
+utils/flow_util.py,15,15,torch.nn.functional.interpolate,暂不支持Ascend 950DT，支持bf16，fp16，fp32，fp64<br>支持nearest，linear，bilinear，bicubic，trilinear，area<br>不支持scale_factor
+web-demos/hugging_face/app.py,380,380,torch.set_num_threads,暂不支持Ascend 950DT
+web-demos/hugging_face/sam2_segmenter.py,54,54,torch.cuda.is_bf16_supported,NA
+web-demos/hugging_face/sam2_segmenter.py,97,97,torch.inference_mode,NA
+web-demos/hugging_face/sam2_segmenter.py,97,97,torch.inference_mode,NA
+web-demos/hugging_face/sam2_segmenter.py,127,127,torch.inference_mode,NA
+web-demos/hugging_face/sam2_segmenter.py,127,127,torch.inference_mode,NA

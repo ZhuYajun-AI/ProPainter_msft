@@ -1,8 +1,16 @@
 import math
 from math import sqrt
 from typing import List, Optional, Tuple
+import torch_npu
 
 import torch
+import torch.npu
+import os
+DEVICE_ID= 0
+if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):
+    DEVICE_ID= int(os.getenv('DEVICE_ID'))
+if torch.npu.current_device() != DEVICE_ID:
+    torch.npu.set_device(f'npu:{DEVICE_ID}')
 
 
 def normalize_kernel2d(input: torch.Tensor) -> torch.Tensor:
@@ -17,7 +25,7 @@ def gaussian(window_size: int, sigma: float) -> torch.Tensor:
     device, dtype = None, None
     if isinstance(sigma, torch.Tensor):
         device, dtype = sigma.device, sigma.dtype
-    x = torch.arange(window_size, device=device, dtype=dtype) - window_size // 2
+    x = torch.arange(window_size, device=f'npu:{device}' if isinstance(device, int) else device, dtype=dtype) - window_size // 2
     if window_size % 2 == 0:
         x = x + 0.5
 
@@ -32,7 +40,7 @@ def gaussian_discrete_erf(window_size: int, sigma) -> torch.Tensor:
     https://github.com/Project-MONAI/MONAI/blob/master/monai/networks/layers/convutils.py
     """
     device = sigma.device if isinstance(sigma, torch.Tensor) else None
-    sigma = torch.as_tensor(sigma, dtype=torch.float, device=device)
+    sigma = torch.as_tensor(sigma, dtype=torch.float, device=f'npu:{device}' if isinstance(device, int) else device)
     x = torch.arange(window_size).float() - window_size // 2
     t = 0.70710678 / torch.abs(sigma)
     gauss = 0.5 * ((t * (x + 0.5)).erf() - (t * (x - 0.5)).erf())
@@ -85,9 +93,9 @@ def _modified_bessel_i(n: int, x: torch.Tensor) -> torch.Tensor:
         return x
     device = x.device
     tox = 2.0 / torch.abs(x)
-    ans = torch.tensor(0.0, device=device)
-    bip = torch.tensor(0.0, device=device)
-    bi = torch.tensor(1.0, device=device)
+    ans = torch.tensor(0.0, device=f'npu:{device}' if isinstance(device, int) else device)
+    bip = torch.tensor(0.0, device=f'npu:{device}' if isinstance(device, int) else device)
+    bi = torch.tensor(1.0, device=f'npu:{device}' if isinstance(device, int) else device)
     m = int(2 * (n + int(sqrt(40.0 * n))))
     for j in range(m, 0, -1):
         bim = bip + float(j) * tox * bi
@@ -110,7 +118,7 @@ def gaussian_discrete(window_size, sigma) -> torch.Tensor:
     https://github.com/Project-MONAI/MONAI/blob/master/monai/networks/layers/convutils.py
     """
     device = sigma.device if isinstance(sigma, torch.Tensor) else None
-    sigma = torch.as_tensor(sigma, dtype=torch.float, device=device)
+    sigma = torch.as_tensor(sigma, dtype=torch.float, device=f'npu:{device}' if isinstance(device, int) else device)
     sigma2 = sigma * sigma
     tail = int(window_size // 2)
     out_pos: List[Optional[torch.Tensor]] = [None] * (tail + 1)
@@ -190,7 +198,7 @@ def get_diff_kernel_3x3() -> torch.Tensor:
     return torch.tensor([[-0.0, 0.0, 0.0], [-1.0, 0.0, 1.0], [-0.0, 0.0, 0.0]])
 
 
-def get_diff_kernel3d(device=torch.device('cpu'), dtype=torch.float) -> torch.Tensor:
+def get_diff_kernel3d(device=torch.device(f'npu:{DEVICE_ID}'), dtype=torch.float) -> torch.Tensor:
     """Utility function that returns a first order derivative kernel of 3x3x3."""
     kernel: torch.Tensor = torch.tensor(
         [
@@ -210,13 +218,13 @@ def get_diff_kernel3d(device=torch.device('cpu'), dtype=torch.float) -> torch.Te
                 [[0.0, 0.0, 0.0], [0.0, 0.5, 0.0], [0.0, 0.0, 0.0]],
             ],
         ],
-        device=device,
+        device=f'npu:{device}' if isinstance(device, int) else device,
         dtype=dtype,
     )
     return kernel.unsqueeze(1)
 
 
-def get_diff_kernel3d_2nd_order(device=torch.device('cpu'), dtype=torch.float) -> torch.Tensor:
+def get_diff_kernel3d_2nd_order(device=torch.device(f'npu:{DEVICE_ID}'), dtype=torch.float) -> torch.Tensor:
     """Utility function that returns a first order derivative kernel of 3x3x3."""
     kernel: torch.Tensor = torch.tensor(
         [
@@ -251,7 +259,7 @@ def get_diff_kernel3d_2nd_order(device=torch.device('cpu'), dtype=torch.float) -
                 [[0.0, 0.0, 0.0], [-1.0, 0.0, 1.0], [0.0, 0.0, 0.0]],
             ],
         ],
-        device=device,
+        device=f'npu:{device}' if isinstance(device, int) else device,
         dtype=dtype,
     )
     return kernel.unsqueeze(1)
@@ -315,7 +323,7 @@ def get_spatial_gradient_kernel2d(mode: str, order: int) -> torch.Tensor:
     return kernel
 
 
-def get_spatial_gradient_kernel3d(mode: str, order: int, device=torch.device('cpu'), dtype=torch.float) -> torch.Tensor:
+def get_spatial_gradient_kernel3d(mode: str, order: int, device=torch.device(f'npu:{DEVICE_ID}'), dtype=torch.float) -> torch.Tensor:
     r"""Function that returns kernel for 1st or 2nd order scale pyramid gradients, using one of the following
     operators: sobel, diff."""
     if mode not in ['sobel', 'diff']:
@@ -601,7 +609,7 @@ def get_pascal_kernel_1d(kernel_size: int, norm: bool = False) -> torch.Tensor:
     return out
 
 
-def get_canny_nms_kernel(device=torch.device('cpu'), dtype=torch.float) -> torch.Tensor:
+def get_canny_nms_kernel(device=torch.device(f'npu:{DEVICE_ID}'), dtype=torch.float) -> torch.Tensor:
     """Utility function that returns 3x3 kernels for the Canny Non-maximal suppression."""
     kernel: torch.Tensor = torch.tensor(
         [
@@ -614,13 +622,13 @@ def get_canny_nms_kernel(device=torch.device('cpu'), dtype=torch.float) -> torch
             [[0.0, -1.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 0.0]],
             [[0.0, 0.0, -1.0], [0.0, 1.0, 0.0], [0.0, 0.0, 0.0]],
         ],
-        device=device,
+        device=f'npu:{device}' if isinstance(device, int) else device,
         dtype=dtype,
     )
     return kernel.unsqueeze(1)
 
 
-def get_hysteresis_kernel(device=torch.device('cpu'), dtype=torch.float) -> torch.Tensor:
+def get_hysteresis_kernel(device=torch.device(f'npu:{DEVICE_ID}'), dtype=torch.float) -> torch.Tensor:
     """Utility function that returns the 3x3 kernels for the Canny hysteresis."""
     kernel: torch.Tensor = torch.tensor(
         [
@@ -633,13 +641,13 @@ def get_hysteresis_kernel(device=torch.device('cpu'), dtype=torch.float) -> torc
             [[0.0, 1.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0]],
             [[0.0, 0.0, 1.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0]],
         ],
-        device=device,
+        device=f'npu:{device}' if isinstance(device, int) else device,
         dtype=dtype,
     )
     return kernel.unsqueeze(1)
 
 
-def get_hanning_kernel1d(kernel_size: int, device=torch.device('cpu'), dtype=torch.float) -> torch.Tensor:
+def get_hanning_kernel1d(kernel_size: int, device=torch.device(f'npu:{DEVICE_ID}'), dtype=torch.float) -> torch.Tensor:
     r"""Returns Hanning (also known as Hann) kernel, used in signal processing and KCF tracker.
 
     .. math::  w(n) = 0.5 - 0.5cos\\left(\\frac{2\\pi{n}}{M-1}\\right)
@@ -664,12 +672,12 @@ def get_hanning_kernel1d(kernel_size: int, device=torch.device('cpu'), dtype=tor
     if not isinstance(kernel_size, int) or kernel_size <= 2:
         raise TypeError(f"ksize must be an positive integer > 2. Got {kernel_size}")
 
-    x: torch.Tensor = torch.arange(kernel_size, device=device, dtype=dtype)
+    x: torch.Tensor = torch.arange(kernel_size, device=f'npu:{device}' if isinstance(device, int) else device, dtype=dtype)
     x = 0.5 - 0.5 * torch.cos(2.0 * math.pi * x / float(kernel_size - 1))
     return x
 
 
-def get_hanning_kernel2d(kernel_size: Tuple[int, int], device=torch.device('cpu'), dtype=torch.float) -> torch.Tensor:
+def get_hanning_kernel2d(kernel_size: Tuple[int, int], device=torch.device(f'npu:{DEVICE_ID}'), dtype=torch.float) -> torch.Tensor:
     r"""Returns 2d Hanning kernel, used in signal processing and KCF tracker.
 
     Args:

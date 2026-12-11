@@ -1,8 +1,16 @@
+import torch_npu
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
 from functools import reduce
+import torch.npu
+import os
+DEVICE_ID= 0
+if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):
+    DEVICE_ID= int(os.getenv('DEVICE_ID'))
+if torch.npu.current_device() != DEVICE_ID:
+    torch.npu.set_device(f'npu:{DEVICE_ID}')
 
 class BaseNetwork(nn.Module):
     def __init__(self):

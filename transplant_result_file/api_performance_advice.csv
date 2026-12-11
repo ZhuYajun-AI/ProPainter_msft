@@ -1,0 +1,343 @@
+File,Start Line,End Line,OP,Tips
+NA,NA,NA,torch_npu.npu.set_compile_mode,"If it is a dynamic shape scenario, it is recommended to set torch_npu.npu.set_compile_mode(jit_compile=False) above the training entry file; if it is a fixed shape scenario, it is recommended to set torch_npu.npu.set_compile_mode(jit_compile=True) above the training entry file.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000060.html"
+NA,NA,NA,TASK_QUEUE_ENABLE,"If you want to improve performance, please set environment variables 'export TASK_QUEUE_ENABLE=1'."
+NA,NA,NA,HCCL_OP_BASE_FFTS_MODE_ENABLE,"If you want to improve performance, please set environment variables 'export HCCL_OP_BASE_FFTS_MODE_ENABLE=TRUE'."
+inference_propainter.py,267,267,to,"To optimize communication between devices, it is recommended to set non_blocking to True.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000055.html"
+inference_propainter.py,267,267,to,"To optimize communication between devices, it is recommended to set non_blocking to True.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000055.html"
+inference_propainter.py,267,267,to,"To optimize communication between devices, it is recommended to set non_blocking to True.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000055.html"
+inference_propainter.py,282,282,to,"To optimize communication between devices, it is recommended to set non_blocking to True.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000055.html"
+inference_propainter.py,291,291,to,"To optimize communication between devices, it is recommended to set non_blocking to True.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000055.html"
+RAFT/corr.py,39,39,to,"To optimize communication between devices, it is recommended to set non_blocking to True.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000055.html"
+RAFT/datasets.py,230,231,torch.utils.data.DataLoader,"When using the Ascend AI processor for training, it is recommended to set pin_memory to True.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000056.html"
+RAFT/demo.py,30,30,to,"To optimize communication between devices, it is recommended to set non_blocking to True.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000055.html"
+RAFT/demo.py,55,55,to,"To optimize communication between devices, it is recommended to set non_blocking to True.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000055.html"
+RAFT/demo.py,76,76,to,"To optimize communication between devices, it is recommended to set non_blocking to True.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000055.html"
+RAFT/raft.py,67,67,to,"To optimize communication between devices, it is recommended to set non_blocking to True.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000055.html"
+RAFT/raft.py,68,68,to,"To optimize communication between devices, it is recommended to set non_blocking to True.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000055.html"
+RAFT/utils/flow_viz_pt.py,53,53,to,"To optimize communication between devices, it is recommended to set non_blocking to True.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000055.html"
+RAFT/utils/flow_viz_pt.py,58,58,to,"To optimize communication between devices, it is recommended to set non_blocking to True.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000055.html"
+core/metrics.py,66,66,to,"To optimize communication between devices, it is recommended to set non_blocking to True.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000055.html"
+core/metrics.py,75,75,to,"To optimize communication between devices, it is recommended to set non_blocking to True.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000055.html"
+core/metrics.py,76,76,to,"To optimize communication between devices, it is recommended to set non_blocking to True.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000055.html"
+core/trainer.py,58,58,to,"To optimize communication between devices, it is recommended to set non_blocking to True.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000055.html"
+core/trainer.py,68,68,to,"To optimize communication between devices, it is recommended to set non_blocking to True.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000055.html"
+core/trainer.py,78,78,to,"To optimize communication between devices, it is recommended to set non_blocking to True.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000055.html"
+core/trainer.py,87,87,to,"To optimize communication between devices, it is recommended to set non_blocking to True.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000055.html"
+core/trainer.py,97,97,to,"To optimize communication between devices, it is recommended to set non_blocking to True.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000055.html"
+core/trainer.py,106,110,torch.nn.parallel.DistributedDataParallel,"To optimize communication between devices, it is recommended to set bucket_cap_mb to 500."
+core/trainer.py,112,116,torch.nn.parallel.DistributedDataParallel,"To optimize communication between devices, it is recommended to set bucket_cap_mb to 500."
+core/trainer.py,145,147,torch.optim.Adam,"Try modifying to apex.optimizers.NpuFusedAdam.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000062.html"
+core/trainer.py,150,154,torch.optim.Adam,"Try modifying to apex.optimizers.NpuFusedAdam.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000062.html"
+core/trainer.py,357,357,to,"To optimize communication between devices, it is recommended to set non_blocking to True.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000055.html"
+core/trainer.py,357,357,to,"To optimize communication between devices, it is recommended to set non_blocking to True.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000055.html"
+core/trainer.py,369,369,to,"To optimize communication between devices, it is recommended to set non_blocking to True.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000055.html"
+core/trainer.py,369,369,to,"To optimize communication between devices, it is recommended to set non_blocking to True.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000055.html"
+core/trainer_flow_w_edge.py,66,66,to,"To optimize communication between devices, it is recommended to set non_blocking to True.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000055.html"
+core/trainer_flow_w_edge.py,74,78,torch.nn.parallel.DistributedDataParallel,"To optimize communication between devices, it is recommended to set bucket_cap_mb to 500."
+core/trainer_flow_w_edge.py,104,106,torch.optim.Adam,"Try modifying to apex.optimizers.NpuFusedAdam.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000062.html"
+core/trainer_flow_w_edge.py,282,282,to,"To optimize communication between devices, it is recommended to set non_blocking to True.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000055.html"
+core/trainer_flow_w_edge.py,282,282,to,"To optimize communication between devices, it is recommended to set non_blocking to True.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000055.html"
+core/trainer_flow_w_edge.py,294,294,to,"To optimize communication between devices, it is recommended to set non_blocking to True.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000055.html"
+core/trainer_flow_w_edge.py,294,294,to,"To optimize communication between devices, it is recommended to set non_blocking to True.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000055.html"
+model/propainter.py,102,102,to,"To optimize communication between devices, it is recommended to set non_blocking to True.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000055.html"
+model/canny/canny_filter.py,27,27,to,"To optimize communication between devices, it is recommended to set non_blocking to True.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000055.html"
+model/canny/canny_filter.py,153,153,to,"To optimize communication between devices, it is recommended to set non_blocking to True.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000055.html"
+model/canny/filter.py,106,106,to,"To optimize communication between devices, it is recommended to set non_blocking to True.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000055.html"
+model/canny/filter.py,268,268,to,"To optimize communication between devices, it is recommended to set non_blocking to True.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000055.html"
+model/canny/kernels.py,142,142,to,"To optimize communication between devices, it is recommended to set non_blocking to True.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000055.html"
+model/canny/sobel.py,44,44,to,"To optimize communication between devices, it is recommended to set non_blocking to True.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000055.html"
+model/canny/sobel.py,100,100,to,"To optimize communication between devices, it is recommended to set non_blocking to True.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000055.html"
+model/modules/base_module.py,69,69,torch.nn.Linear,"Replaced by fusion operator NpuLinear, add in front of the file that needs to be replaced:
+
+ class NpuLinear(torch.nn.Linear):
+    def forward(self, x):
+        if not x.is_npu:
+            return super(NpuLinear, self).forward(x)
+        input_shape = x.size()
+        if x.dim() == 3:
+            x = x.reshape(-1, self.in_features)
+            return torch.npu_linear(x, self.weight, self.bias).view(input_shape[0],
+                                                                    input_shape[1], self.out_features)
+        elif x.dim() == 2:
+            return torch.npu_linear(x, self.weight, self.bias)
+        else:
+            raise RuntimeError('not support this dim')
+
+nn.Linear = NpuLinear
+"
+model/modules/base_module.py,98,98,torch.nn.Linear,"Replaced by fusion operator NpuLinear, add in front of the file that needs to be replaced:
+
+ class NpuLinear(torch.nn.Linear):
+    def forward(self, x):
+        if not x.is_npu:
+            return super(NpuLinear, self).forward(x)
+        input_shape = x.size()
+        if x.dim() == 3:
+            x = x.reshape(-1, self.in_features)
+            return torch.npu_linear(x, self.weight, self.bias).view(input_shape[0],
+                                                                    input_shape[1], self.out_features)
+        elif x.dim() == 2:
+            return torch.npu_linear(x, self.weight, self.bias)
+        else:
+            raise RuntimeError('not support this dim')
+
+nn.Linear = NpuLinear
+"
+model/modules/base_module.py,99,99,torch.nn.Linear,"Replaced by fusion operator NpuLinear, add in front of the file that needs to be replaced:
+
+ class NpuLinear(torch.nn.Linear):
+    def forward(self, x):
+        if not x.is_npu:
+            return super(NpuLinear, self).forward(x)
+        input_shape = x.size()
+        if x.dim() == 3:
+            x = x.reshape(-1, self.in_features)
+            return torch.npu_linear(x, self.weight, self.bias).view(input_shape[0],
+                                                                    input_shape[1], self.out_features)
+        elif x.dim() == 2:
+            return torch.npu_linear(x, self.weight, self.bias)
+        else:
+            raise RuntimeError('not support this dim')
+
+nn.Linear = NpuLinear
+"
+model/modules/flow_comp_raft.py,22,22,to,"To optimize communication between devices, it is recommended to set non_blocking to True.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000055.html"
+model/modules/flow_comp_raft.py,73,73,to,"To optimize communication between devices, it is recommended to set non_blocking to True.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000055.html"
+model/modules/flow_comp_raft.py,79,79,to,"To optimize communication between devices, it is recommended to set non_blocking to True.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000055.html"
+model/modules/flow_comp_raft.py,123,123,to,"To optimize communication between devices, it is recommended to set non_blocking to True.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000055.html"
+model/modules/flow_comp_raft.py,134,134,to,"To optimize communication between devices, it is recommended to set non_blocking to True.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000055.html"
+model/modules/flow_loss_utils.py,95,95,to,"To optimize communication between devices, it is recommended to set non_blocking to True.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000055.html"
+model/modules/sparse_transformer.py,17,17,torch.nn.Linear,"Replaced by fusion operator NpuLinear, add in front of the file that needs to be replaced:
+
+ class NpuLinear(torch.nn.Linear):
+    def forward(self, x):
+        if not x.is_npu:
+            return super(NpuLinear, self).forward(x)
+        input_shape = x.size()
+        if x.dim() == 3:
+            x = x.reshape(-1, self.in_features)
+            return torch.npu_linear(x, self.weight, self.bias).view(input_shape[0],
+                                                                    input_shape[1], self.out_features)
+        elif x.dim() == 2:
+            return torch.npu_linear(x, self.weight, self.bias)
+        else:
+            raise RuntimeError('not support this dim')
+
+nn.Linear = NpuLinear
+"
+model/modules/sparse_transformer.py,39,39,torch.nn.Linear,"Replaced by fusion operator NpuLinear, add in front of the file that needs to be replaced:
+
+ class NpuLinear(torch.nn.Linear):
+    def forward(self, x):
+        if not x.is_npu:
+            return super(NpuLinear, self).forward(x)
+        input_shape = x.size()
+        if x.dim() == 3:
+            x = x.reshape(-1, self.in_features)
+            return torch.npu_linear(x, self.weight, self.bias).view(input_shape[0],
+                                                                    input_shape[1], self.out_features)
+        elif x.dim() == 2:
+            return torch.npu_linear(x, self.weight, self.bias)
+        else:
+            raise RuntimeError('not support this dim')
+
+nn.Linear = NpuLinear
+"
+model/modules/sparse_transformer.py,68,68,torch.nn.Linear,"Replaced by fusion operator NpuLinear, add in front of the file that needs to be replaced:
+
+ class NpuLinear(torch.nn.Linear):
+    def forward(self, x):
+        if not x.is_npu:
+            return super(NpuLinear, self).forward(x)
+        input_shape = x.size()
+        if x.dim() == 3:
+            x = x.reshape(-1, self.in_features)
+            return torch.npu_linear(x, self.weight, self.bias).view(input_shape[0],
+                                                                    input_shape[1], self.out_features)
+        elif x.dim() == 2:
+            return torch.npu_linear(x, self.weight, self.bias)
+        else:
+            raise RuntimeError('not support this dim')
+
+nn.Linear = NpuLinear
+"
+model/modules/sparse_transformer.py,69,69,torch.nn.Linear,"Replaced by fusion operator NpuLinear, add in front of the file that needs to be replaced:
+
+ class NpuLinear(torch.nn.Linear):
+    def forward(self, x):
+        if not x.is_npu:
+            return super(NpuLinear, self).forward(x)
+        input_shape = x.size()
+        if x.dim() == 3:
+            x = x.reshape(-1, self.in_features)
+            return torch.npu_linear(x, self.weight, self.bias).view(input_shape[0],
+                                                                    input_shape[1], self.out_features)
+        elif x.dim() == 2:
+            return torch.npu_linear(x, self.weight, self.bias)
+        else:
+            raise RuntimeError('not support this dim')
+
+nn.Linear = NpuLinear
+"
+model/modules/sparse_transformer.py,123,123,torch.nn.Linear,"Replaced by fusion operator NpuLinear, add in front of the file that needs to be replaced:
+
+ class NpuLinear(torch.nn.Linear):
+    def forward(self, x):
+        if not x.is_npu:
+            return super(NpuLinear, self).forward(x)
+        input_shape = x.size()
+        if x.dim() == 3:
+            x = x.reshape(-1, self.in_features)
+            return torch.npu_linear(x, self.weight, self.bias).view(input_shape[0],
+                                                                    input_shape[1], self.out_features)
+        elif x.dim() == 2:
+            return torch.npu_linear(x, self.weight, self.bias)
+        else:
+            raise RuntimeError('not support this dim')
+
+nn.Linear = NpuLinear
+"
+model/modules/sparse_transformer.py,124,124,torch.nn.Linear,"Replaced by fusion operator NpuLinear, add in front of the file that needs to be replaced:
+
+ class NpuLinear(torch.nn.Linear):
+    def forward(self, x):
+        if not x.is_npu:
+            return super(NpuLinear, self).forward(x)
+        input_shape = x.size()
+        if x.dim() == 3:
+            x = x.reshape(-1, self.in_features)
+            return torch.npu_linear(x, self.weight, self.bias).view(input_shape[0],
+                                                                    input_shape[1], self.out_features)
+        elif x.dim() == 2:
+            return torch.npu_linear(x, self.weight, self.bias)
+        else:
+            raise RuntimeError('not support this dim')
+
+nn.Linear = NpuLinear
+"
+model/modules/sparse_transformer.py,125,125,torch.nn.Linear,"Replaced by fusion operator NpuLinear, add in front of the file that needs to be replaced:
+
+ class NpuLinear(torch.nn.Linear):
+    def forward(self, x):
+        if not x.is_npu:
+            return super(NpuLinear, self).forward(x)
+        input_shape = x.size()
+        if x.dim() == 3:
+            x = x.reshape(-1, self.in_features)
+            return torch.npu_linear(x, self.weight, self.bias).view(input_shape[0],
+                                                                    input_shape[1], self.out_features)
+        elif x.dim() == 2:
+            return torch.npu_linear(x, self.weight, self.bias)
+        else:
+            raise RuntimeError('not support this dim')
+
+nn.Linear = NpuLinear
+"
+model/modules/sparse_transformer.py,130,130,torch.nn.Linear,"Replaced by fusion operator NpuLinear, add in front of the file that needs to be replaced:
+
+ class NpuLinear(torch.nn.Linear):
+    def forward(self, x):
+        if not x.is_npu:
+            return super(NpuLinear, self).forward(x)
+        input_shape = x.size()
+        if x.dim() == 3:
+            x = x.reshape(-1, self.in_features)
+            return torch.npu_linear(x, self.weight, self.bias).view(input_shape[0],
+                                                                    input_shape[1], self.out_features)
+        elif x.dim() == 2:
+            return torch.npu_linear(x, self.weight, self.bias)
+        else:
+            raise RuntimeError('not support this dim')
+
+nn.Linear = NpuLinear
+"
+scripts/compute_flow.py,35,35,to,"To optimize communication between devices, it is recommended to set non_blocking to True.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000055.html"
+scripts/compute_flow.py,72,72,to,"To optimize communication between devices, it is recommended to set non_blocking to True.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000055.html"
+scripts/compute_flow.py,73,73,to,"To optimize communication between devices, it is recommended to set non_blocking to True.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000055.html"
+scripts/evaluate_flow_completion.py,60,63,torch.utils.data.DataLoader,"When using the Ascend AI processor for training, it is recommended to set pin_memory to True.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000056.html"
+scripts/evaluate_flow_completion.py,72,72,to,"To optimize communication between devices, it is recommended to set non_blocking to True.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000055.html"
+scripts/evaluate_flow_completion.py,88,88,to,"To optimize communication between devices, it is recommended to set non_blocking to True.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000055.html"
+scripts/evaluate_flow_completion.py,93,93,to,"To optimize communication between devices, it is recommended to set non_blocking to True.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000055.html"
+scripts/evaluate_flow_completion.py,93,93,to,"To optimize communication between devices, it is recommended to set non_blocking to True.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000055.html"
+scripts/evaluate_propainter.py,45,48,torch.utils.data.DataLoader,"When using the Ascend AI processor for training, it is recommended to set pin_memory to True.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000056.html"
+scripts/evaluate_propainter.py,57,57,to,"To optimize communication between devices, it is recommended to set non_blocking to True.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000055.html"
+scripts/evaluate_propainter.py,60,60,to,"To optimize communication between devices, it is recommended to set non_blocking to True.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000055.html"
+scripts/evaluate_propainter.py,97,97,to,"To optimize communication between devices, it is recommended to set non_blocking to True.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000055.html"
+scripts/evaluate_propainter.py,97,97,to,"To optimize communication between devices, it is recommended to set non_blocking to True.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000055.html"
+scripts/evaluate_propainter.py,106,106,to,"To optimize communication between devices, it is recommended to set non_blocking to True.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000055.html"
+scripts/evaluate_propainter.py,106,106,to,"To optimize communication between devices, it is recommended to set non_blocking to True.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000055.html"
+web-demos/hugging_face/inpainter/base_inpainter.py,177,177,to,"To optimize communication between devices, it is recommended to set non_blocking to True.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000055.html"
+web-demos/hugging_face/inpainter/base_inpainter.py,183,183,to,"To optimize communication between devices, it is recommended to set non_blocking to True.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000055.html"
+web-demos/hugging_face/inpainter/base_inpainter.py,228,228,to,"To optimize communication between devices, it is recommended to set non_blocking to True.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000055.html"
+web-demos/hugging_face/inpainter/base_inpainter.py,228,228,to,"To optimize communication between devices, it is recommended to set non_blocking to True.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000055.html"
+web-demos/hugging_face/inpainter/base_inpainter.py,228,228,to,"To optimize communication between devices, it is recommended to set non_blocking to True.
+For more information, please refer to: https://www.hiascend.com/document/detail/zh/canncommercial/700/modeldevpt/ptmigr/AImpug_000055.html"
+NA,NA,NA,no_sync,"DistributedDataParallel is used in the codes, it is recommended to use no_sync()."

@@ -1,5 +1,12 @@
 # -*- coding: utf-8 -*-
 import sys 
+import torch.npu
+import os
+DEVICE_ID= 0
+if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):
+    DEVICE_ID= int(os.getenv('DEVICE_ID'))
+if torch.npu.current_device() != DEVICE_ID:
+    torch.npu.set_device(f'npu:{DEVICE_ID}')
 sys.path.append(".") 
 
 import os
@@ -7,6 +14,7 @@ import cv2
 import numpy as np
 import argparse
 from PIL import Image
+import torch_npu
 import torch.nn.functional as F
 
 import torch
@@ -48,16 +56,16 @@ def main_worker(args):
                              num_workers=args.num_workers)
 
     # set up models
-    device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
+    device = torch.device(f'npu:{DEVICE_ID}')
     fix_raft = RAFT_bi(args.raft_model_path, device)
 
     fix_flow_complete = RecurrentFlowCompleteNet(args.fc_model_path)
     for p in fix_flow_complete.parameters():
         p.requires_grad = False
-    fix_flow_complete.to(device)
+    fix_flow_complete.to(f'npu:{DEVICE_ID}')
     fix_flow_complete.eval()
 
-    model = InpaintGenerator(model_path=args.propainter_model_path).to(device)
+    model = InpaintGenerator(model_path=args.propainter_model_path).to(f'npu:{DEVICE_ID}')
     model.eval()
 
     time_all = []
@@ -86,7 +94,7 @@ def main_worker(args):
         
         
     for index, items in enumerate(test_loader):
-        torch.cuda.empty_cache()
+        torch_npu.npu.empty_cache()
 
         # frames, masks, video_name, frames_PIL = items
         frames, masks, flows_f, flows_b, video_name, frames_PIL = items
@@ -94,16 +102,16 @@ def main_worker(args):
         print('Processing:', video_name)
 
         video_length = frames.size(1)
-        frames, masks = frames.to(device), masks.to(device)
+        frames, masks = frames.to(f'npu:{DEVICE_ID}'), masks.to(f'npu:{DEVICE_ID}')
         masked_frames = frames * (1 - masks)
 
-        torch.cuda.synchronize()
+        torch_npu.npu.synchronize()
         time_start = time()
 
         with torch.no_grad():
             # ---- compute flow ----
             if args.load_flow:
-                gt_flows_bi = (flows_f.to(device), flows_b.to(device))
+                gt_flows_bi = (flows_f.to(f'npu:{DEVICE_ID}'), flows_b.to(f'npu:{DEVICE_ID}'))
             else:
                 short_len = 60
                 if frames.size(1) > short_len:
@@ -136,7 +144,7 @@ def main_worker(args):
             
             del gt_flows_bi, frames, updated_local_masks
             if not args.load_flow:
-                torch.cuda.empty_cache()
+                torch_npu.npu.empty_cache()
 
         ori_frames = frames_PIL
         ori_frames = [
@@ -178,7 +186,7 @@ def main_worker(args):
                             np.float32) * 0.5 + img.astype(np.float32) * 0.5
                     
 
-        torch.cuda.synchronize()
+        torch_npu.npu.synchronize()
         time_i = time() - time_start
         time_i = time_i*1.0/video_length
         time_all.append(time_i)

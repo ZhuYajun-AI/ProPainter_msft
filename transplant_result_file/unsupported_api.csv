@@ -1,0 +1,9 @@
+File,Start Line,End Line,OP,Tips
+RAFT/demo.py,51,51,torch.nn.DataParallel,-
+RAFT/demo.py,72,72,torch.nn.DataParallel,-
+core/metrics.py,195,218,torch.nn.MaxPool3d,-
+core/metrics.py,520,520,torch.nn.AvgPool3d,-
+core/trainer.py,428,428,torch.optim.Adam.step,NA
+core/trainer_flow_w_edge.py,321,321,torch.optim.Adam.step,NA
+model/modules/flow_comp_raft.py,18,18,torch.nn.DataParallel,-
+scripts/compute_flow.py,31,31,torch.nn.DataParallel,-

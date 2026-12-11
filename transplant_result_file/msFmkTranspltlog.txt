@@ -1,0 +1,567 @@
+2026-11-27 08:30:04 [INFO]    Initialing rules...
+2026-11-27 08:30:04 [INFO]    MsFmkTransplt start working now, please wait for a moment.
+2026-11-27 08:30:04 [INFO]    Analysis start...
+2026-11-27 08:30:04 [INFO]    [Progress:  0.00%]  Start the analysis of inference_propainter.py.
+2026-11-27 08:30:08 [INFO]    [Progress:  0.00%]  line: 267 ~ 267 Operation Type: SUGGESTION Message: to has a suggestion about performance
+2026-11-27 08:30:08 [INFO]    [Progress:  0.00%]  line: 267 ~ 267 Operation Type: SUGGESTION Message: to has a suggestion about performance
+2026-11-27 08:30:08 [INFO]    [Progress:  0.00%]  line: 267 ~ 267 Operation Type: SUGGESTION Message: to has a suggestion about performance
+2026-11-27 08:30:08 [INFO]    [Progress:  0.00%]  line: 282 ~ 282 Operation Type: SUGGESTION Message: to has a suggestion about performance
+2026-11-27 08:30:08 [INFO]    [Progress:  0.00%]  line: 291 ~ 291 Operation Type: SUGGESTION Message: to has a suggestion about performance
+2026-11-27 08:30:08 [WARNING] [Progress:  0.00%]  line: 446 ~ 446 Operation Type: HAVE AFFINITY API Message: input[condition] = value has an affinity api that can be replaced!
+2026-11-27 08:30:14 [INFO]    [Progress:  0.00%]  line: 11 ~ 11 Operation Type: INSERT Message: import torch_npu
+2026-11-27 08:30:14 [INFO]    [Progress:  0.00%]  line: 323 ~ 323 Operation Type: MODIFY Message: change function torch.cuda.empty_cache to torch_npu.npu.empty_cache
+2026-11-27 08:30:14 [INFO]    [Progress:  0.00%]  line: 330 ~ 330 Operation Type: MODIFY Message: change function torch.cuda.empty_cache to torch_npu.npu.empty_cache
+2026-11-27 08:30:14 [INFO]    [Progress:  0.00%]  line: 360 ~ 360 Operation Type: MODIFY Message: change function torch.cuda.empty_cache to torch_npu.npu.empty_cache
+2026-11-27 08:30:14 [INFO]    [Progress:  0.00%]  line: 368 ~ 368 Operation Type: MODIFY Message: change function torch.cuda.empty_cache to torch_npu.npu.empty_cache
+2026-11-27 08:30:14 [INFO]    [Progress:  0.00%]  line: 395 ~ 395 Operation Type: MODIFY Message: change function torch.cuda.empty_cache to torch_npu.npu.empty_cache
+2026-11-27 08:30:14 [INFO]    [Progress:  0.00%]  line: 404 ~ 404 Operation Type: MODIFY Message: change function torch.cuda.empty_cache to torch_npu.npu.empty_cache
+2026-11-27 08:30:14 [INFO]    [Progress:  0.00%]  line: 452 ~ 452 Operation Type: MODIFY Message: change function torch.cuda.empty_cache to torch_npu.npu.empty_cache
+2026-11-27 08:30:14 [INFO]    [Progress:  0.00%]  line: 476 ~ 476 Operation Type: MODIFY Message: change function torch.cuda.empty_cache to torch_npu.npu.empty_cache
+2026-11-27 08:30:14 [INFO]    [Progress:  0.00%]  line: 24 ~ 26 Operation Type: INSERT Message: ['import torch.npu', "if torch.npu.current_device() != DEVICE_ID:\n torch.npu.set_device(f'npu:{DEVICE_ID}')"]
+2026-11-27 08:30:14 [INFO]    [Progress:  0.00%]  line: 26 ~ 29 Operation Type: INSERT Message: ['import os', 'DEVICE_ID= 0', "if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n DEVICE_ID= int(os.getenv('DEVICE_ID'))"]
+2026-11-27 08:30:14 [INFO]    [Progress:  0.00%]  line: 267 ~ 267 Operation Type: MODIFY Message: change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+2026-11-27 08:30:14 [INFO]    [Progress:  0.00%]  line: 267 ~ 267 Operation Type: MODIFY Message: change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+2026-11-27 08:30:14 [INFO]    [Progress:  0.00%]  line: 267 ~ 267 Operation Type: MODIFY Message: change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+2026-11-27 08:30:14 [INFO]    [Progress:  0.00%]  line: 282 ~ 282 Operation Type: MODIFY Message: change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+2026-11-27 08:30:14 [INFO]    [Progress:  0.00%]  line: 291 ~ 291 Operation Type: MODIFY Message: change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+2026-11-27 08:30:14 [INFO]    [Progress:  0.00%]  line: 221 ~ 221 Operation Type: MODIFY Message: change the arg at position 0 of function torch.device to f'npu:{DEVICE_ID}'
+2026-11-27 08:30:14 [INFO]    [Progress:  0.00%]  line: 323 ~ 323 Operation Type: MODIFY Message: change module cuda to npu
+2026-11-27 08:30:14 [INFO]    [Progress:  0.00%]  line: 330 ~ 330 Operation Type: MODIFY Message: change module cuda to npu
+2026-11-27 08:30:14 [INFO]    [Progress:  0.00%]  line: 360 ~ 360 Operation Type: MODIFY Message: change module cuda to npu
+2026-11-27 08:30:14 [INFO]    [Progress:  0.00%]  line: 368 ~ 368 Operation Type: MODIFY Message: change module cuda to npu
+2026-11-27 08:30:14 [INFO]    [Progress:  0.00%]  line: 395 ~ 395 Operation Type: MODIFY Message: change module cuda to npu
+2026-11-27 08:30:14 [INFO]    [Progress:  0.00%]  line: 404 ~ 404 Operation Type: MODIFY Message: change module cuda to npu
+2026-11-27 08:30:14 [INFO]    [Progress:  0.00%]  line: 452 ~ 452 Operation Type: MODIFY Message: change module cuda to npu
+2026-11-27 08:30:14 [INFO]    [Progress:  0.00%]  line: 476 ~ 476 Operation Type: MODIFY Message: change module cuda to npu
+2026-11-27 08:30:14 [INFO]    [Progress:  0.00%]  Analysis of inference_propainter.py completed.
+2026-11-27 08:30:14 [INFO]    [Progress:  1.92%]  Start the analysis of train.py.
+2026-11-27 08:30:15 [INFO]    [Progress:  1.92%]  line: 7 ~ 7 Operation Type: INSERT Message: import torch_npu
+2026-11-27 08:30:15 [INFO]    [Progress:  1.92%]  line: 90 ~ 90 Operation Type: MODIFY Message: change function torch.cuda.device_count to torch_npu.npu.device_count
+2026-11-27 08:30:15 [INFO]    [Progress:  1.92%]  line: 105 ~ 105 Operation Type: MODIFY Message: change function torch.cuda.device_count to torch_npu.npu.device_count
+2026-11-27 08:30:15 [INFO]    [Progress:  1.92%]  line: 60 ~ 60 Operation Type: MODIFY Message: change function torch.cuda.is_available to torch_npu.npu.is_available
+2026-11-27 08:30:15 [INFO]    [Progress:  1.92%]  line: 40 ~ 40 Operation Type: MODIFY Message: change function torch.cuda.set_device to torch_npu.npu.set_device
+2026-11-27 08:30:15 [INFO]    [Progress:  1.92%]  line: 28 ~ 30 Operation Type: INSERT Message: ['import torch.npu', "if torch.npu.current_device() != DEVICE_ID:\n torch.npu.set_device(f'npu:{DEVICE_ID}')"]
+2026-11-27 08:30:15 [INFO]    [Progress:  1.92%]  line: 32 ~ 35 Operation Type: INSERT Message: ['import os', 'DEVICE_ID= 0', "if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n DEVICE_ID= int(os.getenv('DEVICE_ID'))"]
+2026-11-27 08:30:15 [INFO]    [Progress:  1.92%]  line: 61 ~ 61 Operation Type: MODIFY Message: change the arg at position 0 of function torch.device to f'npu:{DEVICE_ID}'
+2026-11-27 08:30:15 [INFO]    [Progress:  1.92%]  line: 40 ~ 40 Operation Type: MODIFY Message: change module cuda to npu
+2026-11-27 08:30:15 [INFO]    [Progress:  1.92%]  line: 60 ~ 60 Operation Type: MODIFY Message: change module cuda to npu
+2026-11-27 08:30:15 [INFO]    [Progress:  1.92%]  line: 90 ~ 90 Operation Type: MODIFY Message: change module cuda to npu
+2026-11-27 08:30:15 [INFO]    [Progress:  1.92%]  line: 105 ~ 105 Operation Type: MODIFY Message: change module cuda to npu
+2026-11-27 08:30:15 [INFO]    [Progress:  1.92%]  line: 61 ~ 61 Operation Type: MODIFY Message: replace string "cuda:" with "npu:"
+2026-11-27 08:30:15 [INFO]    [Progress:  1.92%]  line: 41 ~ 41 Operation Type: MODIFY Message: replace string "nccl" with "hccl"
+2026-11-27 08:30:15 [INFO]    [Progress:  1.92%]  Analysis of train.py completed.
+2026-11-27 08:30:15 [INFO]    [Progress:  3.85%]  Start the analysis of RAFT/__init__.py.
+2026-11-27 08:30:15 [INFO]    [Progress:  3.85%]  Analysis of RAFT/__init__.py completed.
+2026-11-27 08:30:15 [INFO]    [Progress:  5.77%]  Start the analysis of RAFT/corr.py.
+2026-11-27 08:30:16 [INFO]    [Progress:  5.77%]  line: 58 ~ 58 Operation Type: SUGGESTION Message: torch.matmul has a suggestion about precision
+2026-11-27 08:30:16 [INFO]    [Progress:  5.77%]  line: 39 ~ 39 Operation Type: SUGGESTION Message: to has a suggestion about performance
+2026-11-27 08:30:17 [WARNING] [Progress:  5.77%]  line: 58 ~ 58 Operation Type: HAVE AFFINITY API Message: torch.matmul has an affinity api that can be replaced!
+2026-11-27 08:30:18 [INFO]    [Progress:  5.77%]  line: 1 ~ 1 Operation Type: INSERT Message: import torch_npu
+2026-11-27 08:30:18 [INFO]    [Progress:  5.77%]  line: 12 ~ 14 Operation Type: INSERT Message: ['import torch.npu', "if torch.npu.current_device() != DEVICE_ID:\n torch.npu.set_device(f'npu:{DEVICE_ID}')"]
+2026-11-27 08:30:18 [INFO]    [Progress:  5.77%]  line: 63 ~ 66 Operation Type: INSERT Message: ['import os', 'DEVICE_ID= 0', "if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n DEVICE_ID= int(os.getenv('DEVICE_ID'))"]
+2026-11-27 08:30:18 [INFO]    [Progress:  5.77%]  line: 39 ~ 39 Operation Type: MODIFY Message: change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+2026-11-27 08:30:18 [INFO]    [Progress:  5.77%]  Analysis of RAFT/corr.py completed.
+2026-11-27 08:30:18 [INFO]    [Progress:  7.69%]  Start the analysis of RAFT/datasets.py.
+2026-11-27 08:30:19 [INFO]    [Progress:  7.69%]  line: 230 ~ 231 Operation Type: SUGGESTION Message: torch.utils.data.DataLoader has a suggestion about performance
+2026-11-27 08:30:22 [INFO]    [Progress:  7.69%]  line: 4 ~ 4 Operation Type: INSERT Message: import torch_npu
+2026-11-27 08:30:22 [INFO]    [Progress:  7.69%]  line: 102 ~ 104 Operation Type: INSERT Message: ['import torch.npu', "if torch.npu.current_device() != DEVICE_ID:\n torch.npu.set_device(f'npu:{DEVICE_ID}')"]
+2026-11-27 08:30:22 [INFO]    [Progress:  7.69%]  line: 121 ~ 124 Operation Type: INSERT Message: ['import os', 'DEVICE_ID= 0', "if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n DEVICE_ID= int(os.getenv('DEVICE_ID'))"]
+2026-11-27 08:30:22 [INFO]    [Progress:  7.69%]  Analysis of RAFT/datasets.py completed.
+2026-11-27 08:30:22 [INFO]    [Progress:  9.62%]  Start the analysis of RAFT/demo.py.
+2026-11-27 08:30:22 [WARNING] [Progress:  9.62%]  line: 51 ~ 51 Operation Type: UNSUPPORTED Message: -
+2026-11-27 08:30:22 [WARNING] [Progress:  9.62%]  line: 72 ~ 72 Operation Type: UNSUPPORTED Message: -
+2026-11-27 08:30:22 [INFO]    [Progress:  9.62%]  line: 30 ~ 30 Operation Type: SUGGESTION Message: to has a suggestion about performance
+2026-11-27 08:30:22 [INFO]    [Progress:  9.62%]  line: 55 ~ 55 Operation Type: SUGGESTION Message: to has a suggestion about performance
+2026-11-27 08:30:22 [INFO]    [Progress:  9.62%]  line: 76 ~ 76 Operation Type: SUGGESTION Message: to has a suggestion about performance
+2026-11-27 08:30:22 [INFO]    [Progress:  9.62%]  line: 7 ~ 7 Operation Type: INSERT Message: import torch_npu
+2026-11-27 08:30:22 [INFO]    [Progress:  9.62%]  line: 18 ~ 20 Operation Type: INSERT Message: ['import torch.npu', "if torch.npu.current_device() != DEVICE_ID:\n torch.npu.set_device(f'npu:{DEVICE_ID}')"]
+2026-11-27 08:30:22 [INFO]    [Progress:  9.62%]  line: 24 ~ 27 Operation Type: INSERT Message: ['import os', 'DEVICE_ID= 0', "if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n DEVICE_ID= int(os.getenv('DEVICE_ID'))"]
+2026-11-27 08:30:22 [INFO]    [Progress:  9.62%]  line: 30 ~ 30 Operation Type: MODIFY Message: change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+2026-11-27 08:30:22 [INFO]    [Progress:  9.62%]  line: 55 ~ 55 Operation Type: MODIFY Message: change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+2026-11-27 08:30:22 [INFO]    [Progress:  9.62%]  line: 76 ~ 76 Operation Type: MODIFY Message: change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+2026-11-27 08:30:22 [INFO]    [Progress:  9.62%]  line: 16 ~ 16 Operation Type: MODIFY Message: replace string "cuda" with "npu"
+2026-11-27 08:30:22 [INFO]    [Progress:  9.62%]  Analysis of RAFT/demo.py completed.
+2026-11-27 08:30:22 [INFO]    [Progress: 11.54%]  Start the analysis of RAFT/extractor.py.
+2026-11-27 08:30:26 [INFO]    [Progress: 11.54%]  line: 1 ~ 1 Operation Type: INSERT Message: import torch_npu
+2026-11-27 08:30:26 [INFO]    [Progress: 11.54%]  line: 60 ~ 62 Operation Type: INSERT Message: ['import torch.npu', "if torch.npu.current_device() != DEVICE_ID:\n torch.npu.set_device(f'npu:{DEVICE_ID}')"]
+2026-11-27 08:30:26 [INFO]    [Progress: 11.54%]  line: 118 ~ 121 Operation Type: INSERT Message: ['import os', 'DEVICE_ID= 0', "if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n DEVICE_ID= int(os.getenv('DEVICE_ID'))"]
+2026-11-27 08:30:26 [INFO]    [Progress: 11.54%]  Analysis of RAFT/extractor.py completed.
+2026-11-27 08:30:26 [INFO]    [Progress: 13.46%]  Start the analysis of RAFT/raft.py.
+2026-11-27 08:30:26 [INFO]    [Progress: 13.46%]  line: 67 ~ 67 Operation Type: SUGGESTION Message: to has a suggestion about performance
+2026-11-27 08:30:26 [INFO]    [Progress: 13.46%]  line: 68 ~ 68 Operation Type: SUGGESTION Message: to has a suggestion about performance
+2026-11-27 08:30:28 [INFO]    [Progress: 13.46%]  line: 2 ~ 2 Operation Type: INSERT Message: import torch_npu
+2026-11-27 08:30:28 [INFO]    [Progress: 13.46%]  line: 100 ~ 100 Operation Type: MODIFY Message: change function torch.cuda.amp.autocast to torch_npu.npu.amp.autocast
+2026-11-27 08:30:28 [INFO]    [Progress: 13.46%]  line: 112 ~ 112 Operation Type: MODIFY Message: change function torch.cuda.amp.autocast to torch_npu.npu.amp.autocast
+2026-11-27 08:30:28 [INFO]    [Progress: 13.46%]  line: 129 ~ 129 Operation Type: MODIFY Message: change function torch.cuda.amp.autocast to torch_npu.npu.amp.autocast
+2026-11-27 08:30:28 [INFO]    [Progress: 13.46%]  line: 24 ~ 26 Operation Type: INSERT Message: ['import torch.npu', "if torch.npu.current_device() != DEVICE_ID:\n torch.npu.set_device(f'npu:{DEVICE_ID}')"]
+2026-11-27 08:30:28 [INFO]    [Progress: 13.46%]  line: 24 ~ 27 Operation Type: INSERT Message: ['import os', 'DEVICE_ID= 0', "if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n DEVICE_ID= int(os.getenv('DEVICE_ID'))"]
+2026-11-27 08:30:28 [INFO]    [Progress: 13.46%]  line: 67 ~ 67 Operation Type: MODIFY Message: change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+2026-11-27 08:30:28 [INFO]    [Progress: 13.46%]  line: 68 ~ 68 Operation Type: MODIFY Message: change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+2026-11-27 08:30:28 [INFO]    [Progress: 13.46%]  line: 12 ~ 12 Operation Type: MODIFY Message: change module cuda to npu
+2026-11-27 08:30:28 [INFO]    [Progress: 13.46%]  Analysis of RAFT/raft.py completed.
+2026-11-27 08:30:28 [INFO]    [Progress: 15.38%]  Start the analysis of RAFT/update.py.
+2026-11-27 08:30:31 [INFO]    [Progress: 15.38%]  line: 1 ~ 1 Operation Type: INSERT Message: import torch_npu
+2026-11-27 08:30:31 [INFO]    [Progress: 15.38%]  line: 16 ~ 18 Operation Type: INSERT Message: ['import torch.npu', "if torch.npu.current_device() != DEVICE_ID:\n torch.npu.set_device(f'npu:{DEVICE_ID}')"]
+2026-11-27 08:30:31 [INFO]    [Progress: 15.38%]  line: 33 ~ 36 Operation Type: INSERT Message: ['import os', 'DEVICE_ID= 0', "if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n DEVICE_ID= int(os.getenv('DEVICE_ID'))"]
+2026-11-27 08:30:31 [INFO]    [Progress: 15.38%]  Analysis of RAFT/update.py completed.
+2026-11-27 08:30:31 [INFO]    [Progress: 17.31%]  Start the analysis of RAFT/utils/__init__.py.
+2026-11-27 08:30:31 [INFO]    [Progress: 17.31%]  Analysis of RAFT/utils/__init__.py completed.
+2026-11-27 08:30:31 [INFO]    [Progress: 19.23%]  Start the analysis of RAFT/utils/augmentor.py.
+2026-11-27 08:30:35 [INFO]    [Progress: 19.23%]  line: 10 ~ 10 Operation Type: INSERT Message: import torch_npu
+2026-11-27 08:30:35 [INFO]    [Progress: 19.23%]  line: 7 ~ 9 Operation Type: INSERT Message: ['import torch.npu', "if torch.npu.current_device() != DEVICE_ID:\n torch.npu.set_device(f'npu:{DEVICE_ID}')"]
+2026-11-27 08:30:35 [INFO]    [Progress: 19.23%]  line: 8 ~ 11 Operation Type: INSERT Message: ['import os', 'DEVICE_ID= 0', "if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n DEVICE_ID= int(os.getenv('DEVICE_ID'))"]
+2026-11-27 08:30:35 [INFO]    [Progress: 19.23%]  Analysis of RAFT/utils/augmentor.py completed.
+2026-11-27 08:30:35 [INFO]    [Progress: 21.15%]  Start the analysis of RAFT/utils/flow_viz.py.
+2026-11-27 08:30:37 [INFO]    [Progress: 21.15%]  line: 20 ~ 23 Operation Type: INSERT Message: ['import os', 'DEVICE_ID= 0', "if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n DEVICE_ID= int(os.getenv('DEVICE_ID'))"]
+2026-11-27 08:30:37 [INFO]    [Progress: 21.15%]  Analysis of RAFT/utils/flow_viz.py completed.
+2026-11-27 08:30:37 [INFO]    [Progress: 23.08%]  Start the analysis of RAFT/utils/flow_viz_pt.py.
+2026-11-27 08:30:37 [INFO]    [Progress: 23.08%]  line: 53 ~ 53 Operation Type: SUGGESTION Message: to has a suggestion about performance
+2026-11-27 08:30:37 [INFO]    [Progress: 23.08%]  line: 58 ~ 58 Operation Type: SUGGESTION Message: to has a suggestion about performance
+2026-11-27 08:30:39 [INFO]    [Progress: 23.08%]  line: 2 ~ 2 Operation Type: INSERT Message: import torch_npu
+2026-11-27 08:30:39 [INFO]    [Progress: 23.08%]  line: 6 ~ 8 Operation Type: INSERT Message: ['import torch.npu', "if torch.npu.current_device() != DEVICE_ID:\n torch.npu.set_device(f'npu:{DEVICE_ID}')"]
+2026-11-27 08:30:39 [INFO]    [Progress: 23.08%]  line: 39 ~ 42 Operation Type: INSERT Message: ['import os', 'DEVICE_ID= 0', "if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n DEVICE_ID= int(os.getenv('DEVICE_ID'))"]
+2026-11-27 08:30:39 [INFO]    [Progress: 23.08%]  line: 53 ~ 53 Operation Type: MODIFY Message: change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+2026-11-27 08:30:39 [INFO]    [Progress: 23.08%]  line: 52 ~ 52 Operation Type: MODIFY Message: change the arg at position 2 of function torch.zeros to f'npu:{device}' if isinstance(device, int) else device
+2026-11-27 08:30:39 [INFO]    [Progress: 23.08%]  Analysis of RAFT/utils/flow_viz_pt.py completed.
+2026-11-27 08:30:39 [INFO]    [Progress: 25.00%]  Start the analysis of RAFT/utils/frame_utils.py.
+2026-11-27 08:30:41 [INFO]    [Progress: 25.00%]  line: 7 ~ 10 Operation Type: INSERT Message: ['import os', 'DEVICE_ID= 0', "if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n DEVICE_ID= int(os.getenv('DEVICE_ID'))"]
+2026-11-27 08:30:41 [INFO]    [Progress: 25.00%]  Analysis of RAFT/utils/frame_utils.py completed.
+2026-11-27 08:30:41 [INFO]    [Progress: 26.92%]  Start the analysis of RAFT/utils/utils.py.
+2026-11-27 08:30:42 [INFO]    [Progress: 26.92%]  line: 1 ~ 1 Operation Type: INSERT Message: import torch_npu
+2026-11-27 08:30:42 [INFO]    [Progress: 26.92%]  line: 26 ~ 28 Operation Type: INSERT Message: ['import torch.npu', "if torch.npu.current_device() != DEVICE_ID:\n torch.npu.set_device(f'npu:{DEVICE_ID}')"]
+2026-11-27 08:30:42 [INFO]    [Progress: 26.92%]  line: 57 ~ 60 Operation Type: INSERT Message: ['import os', 'DEVICE_ID= 0', "if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n DEVICE_ID= int(os.getenv('DEVICE_ID'))"]
+2026-11-27 08:30:42 [INFO]    [Progress: 26.92%]  Analysis of RAFT/utils/utils.py completed.
+2026-11-27 08:30:42 [INFO]    [Progress: 28.85%]  Start the analysis of core/dataset.py.
+2026-11-27 08:30:46 [INFO]    [Progress: 28.85%]  line: 9 ~ 9 Operation Type: INSERT Message: import torch_npu
+2026-11-27 08:30:46 [INFO]    [Progress: 28.85%]  line: 141 ~ 143 Operation Type: INSERT Message: ['import torch.npu', "if torch.npu.current_device() != DEVICE_ID:\n torch.npu.set_device(f'npu:{DEVICE_ID}')"]
+2026-11-27 08:30:46 [INFO]    [Progress: 28.85%]  line: 141 ~ 144 Operation Type: INSERT Message: ['import os', 'DEVICE_ID= 0', "if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n DEVICE_ID= int(os.getenv('DEVICE_ID'))"]
+2026-11-27 08:30:46 [INFO]    [Progress: 28.85%]  Analysis of core/dataset.py completed.
+2026-11-27 08:30:46 [INFO]    [Progress: 30.77%]  Start the analysis of core/dist.py.
+2026-11-27 08:30:46 [INFO]    [Progress: 30.77%]  line: 2 ~ 2 Operation Type: INSERT Message: import torch_npu
+2026-11-27 08:30:46 [INFO]    [Progress: 30.77%]  line: 14 ~ 14 Operation Type: MODIFY Message: change function torch.cuda.device_count to torch_npu.npu.device_count
+2026-11-27 08:30:46 [INFO]    [Progress: 30.77%]  line: 17 ~ 19 Operation Type: INSERT Message: ['import torch.npu', "if torch.npu.current_device() != DEVICE_ID:\n torch.npu.set_device(f'npu:{DEVICE_ID}')"]
+2026-11-27 08:30:46 [INFO]    [Progress: 30.77%]  line: 29 ~ 32 Operation Type: INSERT Message: ['import os', 'DEVICE_ID= 0', "if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n DEVICE_ID= int(os.getenv('DEVICE_ID'))"]
+2026-11-27 08:30:46 [INFO]    [Progress: 30.77%]  line: 14 ~ 14 Operation Type: MODIFY Message: change module cuda to npu
+2026-11-27 08:30:46 [INFO]    [Progress: 30.77%]  Analysis of core/dist.py completed.
+2026-11-27 08:30:46 [INFO]    [Progress: 32.69%]  Start the analysis of core/loss.py.
+2026-11-27 08:30:48 [INFO]    [Progress: 32.69%]  line: 1 ~ 1 Operation Type: INSERT Message: import torch_npu
+2026-11-27 08:30:48 [INFO]    [Progress: 32.69%]  line: 116 ~ 118 Operation Type: INSERT Message: ['import torch.npu', "if torch.npu.current_device() != DEVICE_ID:\n torch.npu.set_device(f'npu:{DEVICE_ID}')"]
+2026-11-27 08:30:48 [INFO]    [Progress: 32.69%]  line: 144 ~ 147 Operation Type: INSERT Message: ['import os', 'DEVICE_ID= 0', "if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n DEVICE_ID= int(os.getenv('DEVICE_ID'))"]
+2026-11-27 08:30:48 [INFO]    [Progress: 32.69%]  Analysis of core/loss.py completed.
+2026-11-27 08:30:48 [INFO]    [Progress: 34.62%]  Start the analysis of core/lr_scheduler.py.
+2026-11-27 08:30:49 [INFO]    [Progress: 34.62%]  line: 6 ~ 6 Operation Type: INSERT Message: import torch_npu
+2026-11-27 08:30:49 [INFO]    [Progress: 34.62%]  line: 50 ~ 52 Operation Type: INSERT Message: ['import torch.npu', "if torch.npu.current_device() != DEVICE_ID:\n torch.npu.set_device(f'npu:{DEVICE_ID}')"]
+2026-11-27 08:30:49 [INFO]    [Progress: 34.62%]  line: 68 ~ 71 Operation Type: INSERT Message: ['import os', 'DEVICE_ID= 0', "if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n DEVICE_ID= int(os.getenv('DEVICE_ID'))"]
+2026-11-27 08:30:49 [INFO]    [Progress: 34.62%]  Analysis of core/lr_scheduler.py completed.
+2026-11-27 08:30:49 [INFO]    [Progress: 36.54%]  Start the analysis of core/metrics.py.
+2026-11-27 08:30:49 [WARNING] [Progress: 36.54%]  line: 195 ~ 218 Operation Type: UNSUPPORTED Message: -
+2026-11-27 08:30:49 [WARNING] [Progress: 36.54%]  line: 520 ~ 520 Operation Type: UNSUPPORTED Message: -
+2026-11-27 08:30:50 [INFO]    [Progress: 36.54%]  line: 66 ~ 66 Operation Type: SUGGESTION Message: to has a suggestion about performance
+2026-11-27 08:30:50 [INFO]    [Progress: 36.54%]  line: 75 ~ 75 Operation Type: SUGGESTION Message: to has a suggestion about performance
+2026-11-27 08:30:50 [INFO]    [Progress: 36.54%]  line: 76 ~ 76 Operation Type: SUGGESTION Message: to has a suggestion about performance
+2026-11-27 08:30:54 [INFO]    [Progress: 36.54%]  line: 5 ~ 5 Operation Type: INSERT Message: import torch_npu
+2026-11-27 08:30:54 [INFO]    [Progress: 36.54%]  line: 20 ~ 22 Operation Type: INSERT Message: ['import torch.npu', "if torch.npu.current_device() != DEVICE_ID:\n torch.npu.set_device(f'npu:{DEVICE_ID}')"]
+2026-11-27 08:30:54 [INFO]    [Progress: 36.54%]  line: 39 ~ 42 Operation Type: INSERT Message: ['import os', 'DEVICE_ID= 0', "if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n DEVICE_ID= int(os.getenv('DEVICE_ID'))"]
+2026-11-27 08:30:54 [INFO]    [Progress: 36.54%]  line: 66 ~ 66 Operation Type: MODIFY Message: change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+2026-11-27 08:30:54 [INFO]    [Progress: 36.54%]  line: 75 ~ 75 Operation Type: MODIFY Message: change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+2026-11-27 08:30:54 [INFO]    [Progress: 36.54%]  line: 76 ~ 76 Operation Type: MODIFY Message: change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+2026-11-27 08:30:54 [INFO]    [Progress: 36.54%]  line: 66 ~ 66 Operation Type: MODIFY Message: change the arg at position 0 of function torch.device to f'npu:{DEVICE_ID}'
+2026-11-27 08:30:54 [INFO]    [Progress: 36.54%]  line: 66 ~ 66 Operation Type: MODIFY Message: replace string "cuda:" with "npu:"
+2026-11-27 08:30:54 [INFO]    [Progress: 36.54%]  Analysis of core/metrics.py completed.
+2026-11-27 08:30:54 [INFO]    [Progress: 38.46%]  Start the analysis of core/prefetch_dataloader.py.
+2026-11-27 08:30:55 [INFO]    [Progress: 38.46%]  line: 3 ~ 3 Operation Type: INSERT Message: import torch_npu
+2026-11-27 08:30:55 [INFO]    [Progress: 38.46%]  line: 118 ~ 118 Operation Type: MODIFY Message: change function torch.cuda.current_stream to torch_npu.npu.current_stream
+2026-11-27 08:30:55 [INFO]    [Progress: 38.46%]  line: 112 ~ 112 Operation Type: MODIFY Message: change function torch.cuda.stream to torch_npu.npu.stream
+2026-11-27 08:30:55 [INFO]    [Progress: 38.46%]  line: 101 ~ 101 Operation Type: MODIFY Message: change function torch.cuda.Stream to torch_npu.npu.Stream
+2026-11-27 08:30:55 [INFO]    [Progress: 38.46%]  line: 40 ~ 42 Operation Type: INSERT Message: ['import torch.npu', "if torch.npu.current_device() != DEVICE_ID:\n torch.npu.set_device(f'npu:{DEVICE_ID}')"]
+2026-11-27 08:30:55 [INFO]    [Progress: 38.46%]  line: 63 ~ 66 Operation Type: INSERT Message: ['import os', 'DEVICE_ID= 0', "if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n DEVICE_ID= int(os.getenv('DEVICE_ID'))"]
+2026-11-27 08:30:55 [INFO]    [Progress: 38.46%]  line: 115 ~ 115 Operation Type: MODIFY Message: change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+2026-11-27 08:30:55 [INFO]    [Progress: 38.46%]  line: 102 ~ 102 Operation Type: MODIFY Message: change the arg at position 0 of function torch.device to f'npu:{DEVICE_ID}'
+2026-11-27 08:30:55 [INFO]    [Progress: 38.46%]  line: 101 ~ 101 Operation Type: MODIFY Message: change module cuda to npu
+2026-11-27 08:30:55 [INFO]    [Progress: 38.46%]  line: 112 ~ 112 Operation Type: MODIFY Message: change module cuda to npu
+2026-11-27 08:30:55 [INFO]    [Progress: 38.46%]  line: 118 ~ 118 Operation Type: MODIFY Message: change module cuda to npu
+2026-11-27 08:30:55 [INFO]    [Progress: 38.46%]  line: 102 ~ 102 Operation Type: MODIFY Message: replace string "cuda" with "npu"
+2026-11-27 08:30:55 [INFO]    [Progress: 38.46%]  Analysis of core/prefetch_dataloader.py completed.
+2026-11-27 08:30:55 [INFO]    [Progress: 40.38%]  Start the analysis of core/trainer.py.
+2026-11-27 08:30:57 [WARNING] [Progress: 40.38%]  line: 428 ~ 428 Operation Type: UNSUPPORTED Message: NA
+2026-11-27 08:30:57 [INFO]    [Progress: 40.38%]  line: 58 ~ 58 Operation Type: SUGGESTION Message: to has a suggestion about performance
+2026-11-27 08:30:57 [INFO]    [Progress: 40.38%]  line: 68 ~ 68 Operation Type: SUGGESTION Message: to has a suggestion about performance
+2026-11-27 08:30:57 [INFO]    [Progress: 40.38%]  line: 78 ~ 78 Operation Type: SUGGESTION Message: to has a suggestion about performance
+2026-11-27 08:30:57 [INFO]    [Progress: 40.38%]  line: 87 ~ 87 Operation Type: SUGGESTION Message: to has a suggestion about performance
+2026-11-27 08:30:57 [INFO]    [Progress: 40.38%]  line: 97 ~ 97 Operation Type: SUGGESTION Message: to has a suggestion about performance
+2026-11-27 08:30:57 [INFO]    [Progress: 40.38%]  line: 106 ~ 110 Operation Type: SUGGESTION Message: torch.nn.parallel.DistributedDataParallel has a suggestion about performance
+2026-11-27 08:30:57 [INFO]    [Progress: 40.38%]  line: 112 ~ 116 Operation Type: SUGGESTION Message: torch.nn.parallel.DistributedDataParallel has a suggestion about performance
+2026-11-27 08:30:57 [INFO]    [Progress: 40.38%]  line: 145 ~ 147 Operation Type: SUGGESTION Message: torch.optim.Adam has a suggestion about performance
+2026-11-27 08:30:57 [INFO]    [Progress: 40.38%]  line: 150 ~ 154 Operation Type: SUGGESTION Message: torch.optim.Adam has a suggestion about performance
+2026-11-27 08:30:57 [INFO]    [Progress: 40.38%]  line: 357 ~ 357 Operation Type: SUGGESTION Message: to has a suggestion about performance
+2026-11-27 08:30:57 [INFO]    [Progress: 40.38%]  line: 357 ~ 357 Operation Type: SUGGESTION Message: to has a suggestion about performance
+2026-11-27 08:30:57 [INFO]    [Progress: 40.38%]  line: 369 ~ 369 Operation Type: SUGGESTION Message: to has a suggestion about performance
+2026-11-27 08:30:57 [INFO]    [Progress: 40.38%]  line: 369 ~ 369 Operation Type: SUGGESTION Message: to has a suggestion about performance
+2026-11-27 08:31:03 [INFO]    [Progress: 40.38%]  line: 7 ~ 7 Operation Type: INSERT Message: import torch_npu
+2026-11-27 08:31:03 [INFO]    [Progress: 40.38%]  line: 26 ~ 28 Operation Type: INSERT Message: ['import torch.npu', "if torch.npu.current_device() != DEVICE_ID:\n torch.npu.set_device(f'npu:{DEVICE_ID}')"]
+2026-11-27 08:31:03 [INFO]    [Progress: 40.38%]  line: 26 ~ 29 Operation Type: INSERT Message: ['import os', 'DEVICE_ID= 0', "if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n DEVICE_ID= int(os.getenv('DEVICE_ID'))"]
+2026-11-27 08:31:03 [INFO]    [Progress: 40.38%]  line: 58 ~ 58 Operation Type: MODIFY Message: change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+2026-11-27 08:31:03 [INFO]    [Progress: 40.38%]  line: 68 ~ 68 Operation Type: MODIFY Message: change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+2026-11-27 08:31:03 [INFO]    [Progress: 40.38%]  line: 78 ~ 78 Operation Type: MODIFY Message: change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+2026-11-27 08:31:03 [INFO]    [Progress: 40.38%]  line: 87 ~ 87 Operation Type: MODIFY Message: change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+2026-11-27 08:31:03 [INFO]    [Progress: 40.38%]  line: 97 ~ 97 Operation Type: MODIFY Message: change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+2026-11-27 08:31:03 [INFO]    [Progress: 40.38%]  line: 357 ~ 357 Operation Type: MODIFY Message: change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+2026-11-27 08:31:03 [INFO]    [Progress: 40.38%]  line: 357 ~ 357 Operation Type: MODIFY Message: change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+2026-11-27 08:31:03 [INFO]    [Progress: 40.38%]  line: 369 ~ 369 Operation Type: MODIFY Message: change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+2026-11-27 08:31:03 [INFO]    [Progress: 40.38%]  line: 369 ~ 369 Operation Type: MODIFY Message: change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+2026-11-27 08:31:03 [INFO]    [Progress: 40.38%]  line: 233 ~ 233 Operation Type: MODIFY Message: change the arg at position 1 of function torch.load to f'npu:{DEVICE_ID}'
+2026-11-27 08:31:03 [INFO]    [Progress: 40.38%]  line: 236 ~ 236 Operation Type: MODIFY Message: change the arg at position 1 of function torch.load to f'npu:{DEVICE_ID}'
+2026-11-27 08:31:03 [INFO]    [Progress: 40.38%]  line: 239 ~ 239 Operation Type: MODIFY Message: change the arg at position 1 of function torch.load to f'npu:{DEVICE_ID}'
+2026-11-27 08:31:03 [INFO]    [Progress: 40.38%]  line: 254 ~ 254 Operation Type: MODIFY Message: change the arg at position 1 of function torch.load to f'npu:{DEVICE_ID}'
+2026-11-27 08:31:03 [INFO]    [Progress: 40.38%]  line: 260 ~ 260 Operation Type: MODIFY Message: change the arg at position 1 of function torch.load to f'npu:{DEVICE_ID}'
+2026-11-27 08:31:03 [INFO]    [Progress: 40.38%]  line: 263 ~ 263 Operation Type: MODIFY Message: change the arg at position 1 of function torch.load to f'npu:{DEVICE_ID}'
+2026-11-27 08:31:03 [INFO]    [Progress: 40.38%]  Analysis of core/trainer.py completed.
+2026-11-27 08:31:03 [INFO]    [Progress: 42.31%]  Start the analysis of core/trainer_flow_w_edge.py.
+2026-11-27 08:31:04 [WARNING] [Progress: 42.31%]  line: 321 ~ 321 Operation Type: UNSUPPORTED Message: NA
+2026-11-27 08:31:04 [INFO]    [Progress: 42.31%]  line: 66 ~ 66 Operation Type: SUGGESTION Message: to has a suggestion about performance
+2026-11-27 08:31:04 [INFO]    [Progress: 42.31%]  line: 74 ~ 78 Operation Type: SUGGESTION Message: torch.nn.parallel.DistributedDataParallel has a suggestion about performance
+2026-11-27 08:31:04 [INFO]    [Progress: 42.31%]  line: 104 ~ 106 Operation Type: SUGGESTION Message: torch.optim.Adam has a suggestion about performance
+2026-11-27 08:31:04 [INFO]    [Progress: 42.31%]  line: 282 ~ 282 Operation Type: SUGGESTION Message: to has a suggestion about performance
+2026-11-27 08:31:04 [INFO]    [Progress: 42.31%]  line: 282 ~ 282 Operation Type: SUGGESTION Message: to has a suggestion about performance
+2026-11-27 08:31:04 [INFO]    [Progress: 42.31%]  line: 294 ~ 294 Operation Type: SUGGESTION Message: to has a suggestion about performance
+2026-11-27 08:31:04 [INFO]    [Progress: 42.31%]  line: 294 ~ 294 Operation Type: SUGGESTION Message: to has a suggestion about performance
+2026-11-27 08:31:08 [INFO]    [Progress: 42.31%]  line: 7 ~ 7 Operation Type: INSERT Message: import torch_npu
+2026-11-27 08:31:08 [INFO]    [Progress: 42.31%]  line: 26 ~ 28 Operation Type: INSERT Message: ['import torch.npu', "if torch.npu.current_device() != DEVICE_ID:\n torch.npu.set_device(f'npu:{DEVICE_ID}')"]
+2026-11-27 08:31:08 [INFO]    [Progress: 42.31%]  line: 26 ~ 29 Operation Type: INSERT Message: ['import os', 'DEVICE_ID= 0', "if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n DEVICE_ID= int(os.getenv('DEVICE_ID'))"]
+2026-11-27 08:31:08 [INFO]    [Progress: 42.31%]  line: 66 ~ 66 Operation Type: MODIFY Message: change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+2026-11-27 08:31:08 [INFO]    [Progress: 42.31%]  line: 282 ~ 282 Operation Type: MODIFY Message: change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+2026-11-27 08:31:08 [INFO]    [Progress: 42.31%]  line: 282 ~ 282 Operation Type: MODIFY Message: change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+2026-11-27 08:31:08 [INFO]    [Progress: 42.31%]  line: 294 ~ 294 Operation Type: MODIFY Message: change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+2026-11-27 08:31:08 [INFO]    [Progress: 42.31%]  line: 294 ~ 294 Operation Type: MODIFY Message: change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+2026-11-27 08:31:08 [INFO]    [Progress: 42.31%]  line: 167 ~ 167 Operation Type: MODIFY Message: change the arg at position 1 of function torch.load to f'npu:{DEVICE_ID}'
+2026-11-27 08:31:08 [INFO]    [Progress: 42.31%]  line: 171 ~ 171 Operation Type: MODIFY Message: change the arg at position 1 of function torch.load to f'npu:{DEVICE_ID}'
+2026-11-27 08:31:08 [INFO]    [Progress: 42.31%]  Analysis of core/trainer_flow_w_edge.py completed.
+2026-11-27 08:31:08 [INFO]    [Progress: 44.23%]  Start the analysis of core/utils.py.
+2026-11-27 08:31:10 [WARNING] [Progress: 44.23%]  line: 46 ~ 46 Operation Type: HAVE AFFINITY API Message: input[condition] = value has an affinity api that can be replaced!
+2026-11-27 08:31:10 [WARNING] [Progress: 44.23%]  line: 73 ~ 73 Operation Type: HAVE AFFINITY API Message: input[condition] = value has an affinity api that can be replaced!
+2026-11-27 08:31:13 [INFO]    [Progress: 44.23%]  line: 10 ~ 10 Operation Type: INSERT Message: import torch_npu
+2026-11-27 08:31:13 [INFO]    [Progress: 44.23%]  line: 33 ~ 35 Operation Type: INSERT Message: ['import torch.npu', "if torch.npu.current_device() != DEVICE_ID:\n torch.npu.set_device(f'npu:{DEVICE_ID}')"]
+2026-11-27 08:31:13 [INFO]    [Progress: 44.23%]  line: 60 ~ 63 Operation Type: INSERT Message: ['import os', 'DEVICE_ID= 0', "if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n DEVICE_ID= int(os.getenv('DEVICE_ID'))"]
+2026-11-27 08:31:13 [INFO]    [Progress: 44.23%]  Analysis of core/utils.py completed.
+2026-11-27 08:31:13 [INFO]    [Progress: 46.15%]  Start the analysis of model/__init__.py.
+2026-11-27 08:31:13 [INFO]    [Progress: 46.15%]  Analysis of model/__init__.py completed.
+2026-11-27 08:31:13 [INFO]    [Progress: 48.08%]  Start the analysis of model/misc.py.
+2026-11-27 08:31:14 [WARNING] [Progress: 48.08%]  line: 52 ~ 52 Operation Type: HAVE AFFINITY API Message: input[condition] = value has an affinity api that can be replaced!
+2026-11-27 08:31:14 [INFO]    [Progress: 48.08%]  line: 5 ~ 5 Operation Type: INSERT Message: import torch_npu
+2026-11-27 08:31:14 [INFO]    [Progress: 48.08%]  line: 63 ~ 63 Operation Type: MODIFY Message: change function torch.cuda.is_available to torch_npu.npu.is_available
+2026-11-27 08:31:14 [INFO]    [Progress: 48.08%]  line: 76 ~ 76 Operation Type: MODIFY Message: change function torch.cuda.is_available to torch_npu.npu.is_available
+2026-11-27 08:31:14 [INFO]    [Progress: 48.08%]  line: 17 ~ 19 Operation Type: INSERT Message: ['import torch.npu', "if torch.npu.current_device() != DEVICE_ID:\n torch.npu.set_device(f'npu:{DEVICE_ID}')"]
+2026-11-27 08:31:14 [INFO]    [Progress: 48.08%]  line: 18 ~ 21 Operation Type: INSERT Message: ['import os', 'DEVICE_ID= 0', "if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n DEVICE_ID= int(os.getenv('DEVICE_ID'))"]
+2026-11-27 08:31:14 [INFO]    [Progress: 48.08%]  line: 75 ~ 75 Operation Type: MODIFY Message: change the arg at position 0 of function torch.device to f'npu:{DEVICE_ID}'
+2026-11-27 08:31:14 [INFO]    [Progress: 48.08%]  line: 76 ~ 76 Operation Type: MODIFY Message: change the arg at position 0 of function torch.device to f'npu:{DEVICE_ID}'
+2026-11-27 08:31:14 [INFO]    [Progress: 48.08%]  line: 63 ~ 63 Operation Type: MODIFY Message: change module cuda to npu
+2026-11-27 08:31:14 [INFO]    [Progress: 48.08%]  line: 76 ~ 76 Operation Type: MODIFY Message: change module cuda to npu
+2026-11-27 08:31:14 [INFO]    [Progress: 48.08%]  line: 84 ~ 84 Operation Type: MODIFY Message: change module cuda to npu
+2026-11-27 08:31:14 [INFO]    [Progress: 48.08%]  line: 85 ~ 85 Operation Type: MODIFY Message: change module cuda to npu
+2026-11-27 08:31:14 [INFO]    [Progress: 48.08%]  line: 76 ~ 76 Operation Type: MODIFY Message: replace string "cuda" with "npu"
+2026-11-27 08:31:14 [INFO]    [Progress: 48.08%]  Analysis of model/misc.py completed.
+2026-11-27 08:31:14 [INFO]    [Progress: 50.00%]  Start the analysis of model/propainter.py.
+2026-11-27 08:31:16 [INFO]    [Progress: 50.00%]  line: 102 ~ 102 Operation Type: SUGGESTION Message: to has a suggestion about performance
+2026-11-27 08:31:24 [INFO]    [Progress: 50.00%]  line: 4 ~ 4 Operation Type: INSERT Message: import torch_npu
+2026-11-27 08:31:24 [INFO]    [Progress: 50.00%]  line: 22 ~ 24 Operation Type: INSERT Message: ['import torch.npu', "if torch.npu.current_device() != DEVICE_ID:\n torch.npu.set_device(f'npu:{DEVICE_ID}')"]
+2026-11-27 08:31:24 [INFO]    [Progress: 50.00%]  line: 34 ~ 37 Operation Type: INSERT Message: ['import os', 'DEVICE_ID= 0', "if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n DEVICE_ID= int(os.getenv('DEVICE_ID'))"]
+2026-11-27 08:31:24 [INFO]    [Progress: 50.00%]  line: 30 ~ 30 Operation Type: MODIFY Message: change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+2026-11-27 08:31:24 [INFO]    [Progress: 50.00%]  line: 102 ~ 102 Operation Type: MODIFY Message: change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+2026-11-27 08:31:24 [INFO]    [Progress: 50.00%]  Analysis of model/propainter.py completed.
+2026-11-27 08:31:24 [INFO]    [Progress: 51.92%]  Start the analysis of model/recurrent_flow_completion.py.
+2026-11-27 08:31:30 [INFO]    [Progress: 51.92%]  line: 1 ~ 1 Operation Type: INSERT Message: import torch_npu
+2026-11-27 08:31:30 [INFO]    [Progress: 51.92%]  line: 46 ~ 48 Operation Type: INSERT Message: ['import torch.npu', "if torch.npu.current_device() != DEVICE_ID:\n torch.npu.set_device(f'npu:{DEVICE_ID}')"]
+2026-11-27 08:31:30 [INFO]    [Progress: 51.92%]  line: 127 ~ 130 Operation Type: INSERT Message: ['import os', 'DEVICE_ID= 0', "if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n DEVICE_ID= int(os.getenv('DEVICE_ID'))"]
+2026-11-27 08:31:30 [INFO]    [Progress: 51.92%]  Analysis of model/recurrent_flow_completion.py completed.
+2026-11-27 08:31:30 [INFO]    [Progress: 53.85%]  Start the analysis of model/vgg_arch.py.
+2026-11-27 08:31:31 [WARNING] [Progress: 53.85%]  line: 118 ~ 118 Operation Type: HAVE AFFINITY API Message: input[condition] = value has an affinity api that can be replaced!
+2026-11-27 08:31:32 [INFO]    [Progress: 53.85%]  line: 2 ~ 2 Operation Type: INSERT Message: import torch_npu
+2026-11-27 08:31:32 [INFO]    [Progress: 53.85%]  line: 8 ~ 10 Operation Type: INSERT Message: ['import torch.npu', "if torch.npu.current_device() != DEVICE_ID:\n torch.npu.set_device(f'npu:{DEVICE_ID}')"]
+2026-11-27 08:31:32 [INFO]    [Progress: 53.85%]  line: 34 ~ 37 Operation Type: INSERT Message: ['import os', 'DEVICE_ID= 0', "if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n DEVICE_ID= int(os.getenv('DEVICE_ID'))"]
+2026-11-27 08:31:32 [INFO]    [Progress: 53.85%]  line: 101 ~ 101 Operation Type: MODIFY Message: change the arg at position 1 of function torch.load to f'npu:{DEVICE_ID}'
+2026-11-27 08:31:32 [INFO]    [Progress: 53.85%]  Analysis of model/vgg_arch.py completed.
+2026-11-27 08:31:32 [INFO]    [Progress: 55.77%]  Start the analysis of model/canny/canny_filter.py.
+2026-11-27 08:31:32 [INFO]    [Progress: 55.77%]  line: 27 ~ 27 Operation Type: SUGGESTION Message: to has a suggestion about performance
+2026-11-27 08:31:32 [INFO]    [Progress: 55.77%]  line: 153 ~ 153 Operation Type: SUGGESTION Message: to has a suggestion about performance
+2026-11-27 08:31:33 [INFO]    [Progress: 55.77%]  line: 4 ~ 4 Operation Type: INSERT Message: import torch_npu
+2026-11-27 08:31:33 [INFO]    [Progress: 55.77%]  line: 38 ~ 40 Operation Type: INSERT Message: ['import torch.npu', "if torch.npu.current_device() != DEVICE_ID:\n torch.npu.set_device(f'npu:{DEVICE_ID}')"]
+2026-11-27 08:31:33 [INFO]    [Progress: 55.77%]  line: 178 ~ 181 Operation Type: INSERT Message: ['import os', 'DEVICE_ID= 0', "if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n DEVICE_ID= int(os.getenv('DEVICE_ID'))"]
+2026-11-27 08:31:33 [INFO]    [Progress: 55.77%]  line: 27 ~ 27 Operation Type: MODIFY Message: change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+2026-11-27 08:31:33 [INFO]    [Progress: 55.77%]  line: 157 ~ 157 Operation Type: MODIFY Message: change the arg at position 1 of function torch.ones to f'npu:{edges.device}' if isinstance(edges.device, int) else edges.device
+2026-11-27 08:31:33 [INFO]    [Progress: 55.77%]  line: 19 ~ 19 Operation Type: MODIFY Message: change the arg at position 1 of function torch.tensor to f'npu:{image.device}' if isinstance(image.device, int) else image.device
+2026-11-27 08:31:33 [INFO]    [Progress: 55.77%]  line: 22 ~ 22 Operation Type: MODIFY Message: change the arg at position 1 of function torch.tensor to f'npu:{image.device}' if isinstance(image.device, int) else image.device
+2026-11-27 08:31:33 [INFO]    [Progress: 55.77%]  Analysis of model/canny/canny_filter.py completed.
+2026-11-27 08:31:33 [INFO]    [Progress: 57.69%]  Start the analysis of model/canny/filter.py.
+2026-11-27 08:31:34 [INFO]    [Progress: 57.69%]  line: 106 ~ 106 Operation Type: SUGGESTION Message: to has a suggestion about performance
+2026-11-27 08:31:34 [INFO]    [Progress: 57.69%]  line: 268 ~ 268 Operation Type: SUGGESTION Message: to has a suggestion about performance
+2026-11-27 08:31:35 [INFO]    [Progress: 57.69%]  line: 3 ~ 3 Operation Type: INSERT Message: import torch_npu
+2026-11-27 08:31:35 [INFO]    [Progress: 57.69%]  line: 32 ~ 34 Operation Type: INSERT Message: ['import torch.npu', "if torch.npu.current_device() != DEVICE_ID:\n torch.npu.set_device(f'npu:{DEVICE_ID}')"]
+2026-11-27 08:31:35 [INFO]    [Progress: 57.69%]  line: 135 ~ 138 Operation Type: INSERT Message: ['import os', 'DEVICE_ID= 0', "if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n DEVICE_ID= int(os.getenv('DEVICE_ID'))"]
+2026-11-27 08:31:35 [INFO]    [Progress: 57.69%]  line: 106 ~ 106 Operation Type: MODIFY Message: change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+2026-11-27 08:31:35 [INFO]    [Progress: 57.69%]  line: 268 ~ 268 Operation Type: MODIFY Message: change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+2026-11-27 08:31:35 [INFO]    [Progress: 57.69%]  Analysis of model/canny/filter.py completed.
+2026-11-27 08:31:35 [INFO]    [Progress: 59.62%]  Start the analysis of model/canny/gaussian.py.
+2026-11-27 08:31:35 [INFO]    [Progress: 59.62%]  line: 3 ~ 3 Operation Type: INSERT Message: import torch_npu
+2026-11-27 08:31:35 [INFO]    [Progress: 59.62%]  line: 56 ~ 58 Operation Type: INSERT Message: ['import torch.npu', "if torch.npu.current_device() != DEVICE_ID:\n torch.npu.set_device(f'npu:{DEVICE_ID}')"]
+2026-11-27 08:31:35 [INFO]    [Progress: 59.62%]  line: 56 ~ 59 Operation Type: INSERT Message: ['import os', 'DEVICE_ID= 0', "if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n DEVICE_ID= int(os.getenv('DEVICE_ID'))"]
+2026-11-27 08:31:35 [INFO]    [Progress: 59.62%]  Analysis of model/canny/gaussian.py completed.
+2026-11-27 08:31:35 [INFO]    [Progress: 61.54%]  Start the analysis of model/canny/kernels.py.
+2026-11-27 08:31:36 [INFO]    [Progress: 61.54%]  line: 468 ~ 468 Operation Type: SUGGESTION Message: torch.matmul has a suggestion about precision
+2026-11-27 08:31:36 [INFO]    [Progress: 61.54%]  line: 142 ~ 142 Operation Type: SUGGESTION Message: to has a suggestion about performance
+2026-11-27 08:31:36 [WARNING] [Progress: 61.54%]  line: 468 ~ 468 Operation Type: HAVE AFFINITY API Message: torch.matmul has an affinity api that can be replaced!
+2026-11-27 08:31:36 [WARNING] [Progress: 61.54%]  line: 593 ~ 593 Operation Type: HAVE AFFINITY API Message: input[condition] = value has an affinity api that can be replaced!
+2026-11-27 08:31:39 [INFO]    [Progress: 61.54%]  line: 5 ~ 5 Operation Type: INSERT Message: import torch_npu
+2026-11-27 08:31:39 [INFO]    [Progress: 61.54%]  line: 16 ~ 18 Operation Type: INSERT Message: ['import torch.npu', "if torch.npu.current_device() != DEVICE_ID:\n torch.npu.set_device(f'npu:{DEVICE_ID}')"]
+2026-11-27 08:31:39 [INFO]    [Progress: 61.54%]  line: 28 ~ 31 Operation Type: INSERT Message: ['import os', 'DEVICE_ID= 0', "if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n DEVICE_ID= int(os.getenv('DEVICE_ID'))"]
+2026-11-27 08:31:39 [INFO]    [Progress: 61.54%]  line: 193 ~ 193 Operation Type: MODIFY Message: change the arg at position 0 of function torch.device to f'npu:{DEVICE_ID}'
+2026-11-27 08:31:39 [INFO]    [Progress: 61.54%]  line: 219 ~ 219 Operation Type: MODIFY Message: change the arg at position 0 of function torch.device to f'npu:{DEVICE_ID}'
+2026-11-27 08:31:39 [INFO]    [Progress: 61.54%]  line: 318 ~ 318 Operation Type: MODIFY Message: change the arg at position 0 of function torch.device to f'npu:{DEVICE_ID}'
+2026-11-27 08:31:39 [INFO]    [Progress: 61.54%]  line: 604 ~ 604 Operation Type: MODIFY Message: change the arg at position 0 of function torch.device to f'npu:{DEVICE_ID}'
+2026-11-27 08:31:39 [INFO]    [Progress: 61.54%]  line: 623 ~ 623 Operation Type: MODIFY Message: change the arg at position 0 of function torch.device to f'npu:{DEVICE_ID}'
+2026-11-27 08:31:39 [INFO]    [Progress: 61.54%]  line: 642 ~ 642 Operation Type: MODIFY Message: change the arg at position 0 of function torch.device to f'npu:{DEVICE_ID}'
+2026-11-27 08:31:39 [INFO]    [Progress: 61.54%]  line: 672 ~ 672 Operation Type: MODIFY Message: change the arg at position 0 of function torch.device to f'npu:{DEVICE_ID}'
+2026-11-27 08:31:39 [INFO]    [Progress: 61.54%]  line: 20 ~ 20 Operation Type: MODIFY Message: change the arg at position 1 of function torch.arange to f'npu:{device}' if isinstance(device, int) else device
+2026-11-27 08:31:39 [INFO]    [Progress: 61.54%]  line: 667 ~ 667 Operation Type: MODIFY Message: change the arg at position 1 of function torch.arange to f'npu:{device}' if isinstance(device, int) else device
+2026-11-27 08:31:39 [INFO]    [Progress: 61.54%]  line: 88 ~ 88 Operation Type: MODIFY Message: change the arg at position 1 of function torch.tensor to f'npu:{device}' if isinstance(device, int) else device
+2026-11-27 08:31:39 [INFO]    [Progress: 61.54%]  line: 89 ~ 89 Operation Type: MODIFY Message: change the arg at position 1 of function torch.tensor to f'npu:{device}' if isinstance(device, int) else device
+2026-11-27 08:31:39 [INFO]    [Progress: 61.54%]  line: 90 ~ 90 Operation Type: MODIFY Message: change the arg at position 1 of function torch.tensor to f'npu:{device}' if isinstance(device, int) else device
+2026-11-27 08:31:39 [INFO]    [Progress: 61.54%]  line: 195 ~ 215 Operation Type: MODIFY Message: change the arg at position 1 of function torch.tensor to f'npu:{device}' if isinstance(device, int) else device
+2026-11-27 08:31:39 [INFO]    [Progress: 61.54%]  line: 221 ~ 256 Operation Type: MODIFY Message: change the arg at position 1 of function torch.tensor to f'npu:{device}' if isinstance(device, int) else device
+2026-11-27 08:31:39 [INFO]    [Progress: 61.54%]  line: 606 ~ 619 Operation Type: MODIFY Message: change the arg at position 1 of function torch.tensor to f'npu:{device}' if isinstance(device, int) else device
+2026-11-27 08:31:39 [INFO]    [Progress: 61.54%]  line: 625 ~ 638 Operation Type: MODIFY Message: change the arg at position 1 of function torch.tensor to f'npu:{device}' if isinstance(device, int) else device
+2026-11-27 08:31:39 [INFO]    [Progress: 61.54%]  line: 35 ~ 35 Operation Type: MODIFY Message: change the arg at position 2 of function torch.as_tensor to f'npu:{device}' if isinstance(device, int) else device
+2026-11-27 08:31:39 [INFO]    [Progress: 61.54%]  line: 113 ~ 113 Operation Type: MODIFY Message: change the arg at position 2 of function torch.as_tensor to f'npu:{device}' if isinstance(device, int) else device
+2026-11-27 08:31:39 [INFO]    [Progress: 61.54%]  Analysis of model/canny/kernels.py completed.
+2026-11-27 08:31:39 [INFO]    [Progress: 63.46%]  Start the analysis of model/canny/sobel.py.
+2026-11-27 08:31:40 [INFO]    [Progress: 63.46%]  line: 44 ~ 44 Operation Type: SUGGESTION Message: to has a suggestion about performance
+2026-11-27 08:31:40 [INFO]    [Progress: 63.46%]  line: 100 ~ 100 Operation Type: SUGGESTION Message: to has a suggestion about performance
+2026-11-27 08:31:41 [INFO]    [Progress: 63.46%]  line: 1 ~ 1 Operation Type: INSERT Message: import torch_npu
+2026-11-27 08:31:41 [INFO]    [Progress: 63.46%]  line: 58 ~ 60 Operation Type: INSERT Message: ['import torch.npu', "if torch.npu.current_device() != DEVICE_ID:\n torch.npu.set_device(f'npu:{DEVICE_ID}')"]
+2026-11-27 08:31:41 [INFO]    [Progress: 63.46%]  line: 122 ~ 125 Operation Type: INSERT Message: ['import os', 'DEVICE_ID= 0', "if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n DEVICE_ID= int(os.getenv('DEVICE_ID'))"]
+2026-11-27 08:31:41 [INFO]    [Progress: 63.46%]  line: 44 ~ 44 Operation Type: MODIFY Message: change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+2026-11-27 08:31:41 [INFO]    [Progress: 63.46%]  line: 100 ~ 100 Operation Type: MODIFY Message: change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+2026-11-27 08:31:41 [INFO]    [Progress: 63.46%]  line: 90 ~ 90 Operation Type: MODIFY Message: change the arg at position 6 of function torch.empty to f'npu:{dev}' if isinstance(dev, int) else dev
+2026-11-27 08:31:41 [INFO]    [Progress: 63.46%]  Analysis of model/canny/sobel.py completed.
+2026-11-27 08:31:41 [INFO]    [Progress: 65.38%]  Start the analysis of model/modules/base_module.py.
+2026-11-27 08:31:41 [INFO]    [Progress: 65.38%]  line: 69 ~ 69 Operation Type: SUGGESTION Message: torch.nn.Linear has a suggestion about performance
+2026-11-27 08:31:41 [INFO]    [Progress: 65.38%]  line: 98 ~ 98 Operation Type: SUGGESTION Message: torch.nn.Linear has a suggestion about performance
+2026-11-27 08:31:41 [INFO]    [Progress: 65.38%]  line: 99 ~ 99 Operation Type: SUGGESTION Message: torch.nn.Linear has a suggestion about performance
+2026-11-27 08:31:42 [INFO]    [Progress: 65.38%]  line: 1 ~ 1 Operation Type: INSERT Message: import torch_npu
+2026-11-27 08:31:42 [INFO]    [Progress: 65.38%]  line: 64 ~ 66 Operation Type: INSERT Message: ['import torch.npu', "if torch.npu.current_device() != DEVICE_ID:\n torch.npu.set_device(f'npu:{DEVICE_ID}')"]
+2026-11-27 08:31:42 [INFO]    [Progress: 65.38%]  line: 94 ~ 97 Operation Type: INSERT Message: ['import os', 'DEVICE_ID= 0', "if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n DEVICE_ID= int(os.getenv('DEVICE_ID'))"]
+2026-11-27 08:31:42 [INFO]    [Progress: 65.38%]  Analysis of model/modules/base_module.py completed.
+2026-11-27 08:31:42 [INFO]    [Progress: 67.31%]  Start the analysis of model/modules/deformconv.py.
+2026-11-27 08:31:43 [INFO]    [Progress: 67.31%]  line: 1 ~ 1 Operation Type: INSERT Message: import torch_npu
+2026-11-27 08:31:43 [INFO]    [Progress: 67.31%]  line: 7 ~ 9 Operation Type: INSERT Message: ['import torch.npu', "if torch.npu.current_device() != DEVICE_ID:\n torch.npu.set_device(f'npu:{DEVICE_ID}')"]
+2026-11-27 08:31:43 [INFO]    [Progress: 67.31%]  line: 7 ~ 10 Operation Type: INSERT Message: ['import os', 'DEVICE_ID= 0', "if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n DEVICE_ID= int(os.getenv('DEVICE_ID'))"]
+2026-11-27 08:31:43 [INFO]    [Progress: 67.31%]  Analysis of model/modules/deformconv.py completed.
+2026-11-27 08:31:43 [INFO]    [Progress: 69.23%]  Start the analysis of model/modules/flow_comp_raft.py.
+2026-11-27 08:31:43 [WARNING] [Progress: 69.23%]  line: 18 ~ 18 Operation Type: UNSUPPORTED Message: -
+2026-11-27 08:31:43 [INFO]    [Progress: 69.23%]  line: 22 ~ 22 Operation Type: SUGGESTION Message: to has a suggestion about performance
+2026-11-27 08:31:43 [INFO]    [Progress: 69.23%]  line: 73 ~ 73 Operation Type: SUGGESTION Message: to has a suggestion about performance
+2026-11-27 08:31:43 [INFO]    [Progress: 69.23%]  line: 79 ~ 79 Operation Type: SUGGESTION Message: to has a suggestion about performance
+2026-11-27 08:31:43 [INFO]    [Progress: 69.23%]  line: 123 ~ 123 Operation Type: SUGGESTION Message: to has a suggestion about performance
+2026-11-27 08:31:43 [INFO]    [Progress: 69.23%]  line: 134 ~ 134 Operation Type: SUGGESTION Message: to has a suggestion about performance
+2026-11-27 08:31:48 [INFO]    [Progress: 69.23%]  line: 2 ~ 2 Operation Type: INSERT Message: import torch_npu
+2026-11-27 08:31:48 [INFO]    [Progress: 69.23%]  line: 27 ~ 29 Operation Type: INSERT Message: ['import torch.npu', "if torch.npu.current_device() != DEVICE_ID:\n torch.npu.set_device(f'npu:{DEVICE_ID}')"]
+2026-11-27 08:31:48 [INFO]    [Progress: 69.23%]  line: 59 ~ 62 Operation Type: INSERT Message: ['import os', 'DEVICE_ID= 0', "if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n DEVICE_ID= int(os.getenv('DEVICE_ID'))"]
+2026-11-27 08:31:48 [INFO]    [Progress: 69.23%]  line: 22 ~ 22 Operation Type: MODIFY Message: change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+2026-11-27 08:31:48 [INFO]    [Progress: 69.23%]  line: 73 ~ 73 Operation Type: MODIFY Message: change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+2026-11-27 08:31:48 [INFO]    [Progress: 69.23%]  line: 79 ~ 79 Operation Type: MODIFY Message: change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+2026-11-27 08:31:48 [INFO]    [Progress: 69.23%]  line: 123 ~ 123 Operation Type: MODIFY Message: change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+2026-11-27 08:31:48 [INFO]    [Progress: 69.23%]  line: 134 ~ 134 Operation Type: MODIFY Message: change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+2026-11-27 08:31:48 [INFO]    [Progress: 69.23%]  line: 10 ~ 10 Operation Type: MODIFY Message: replace string "cuda" with "npu"
+2026-11-27 08:31:48 [INFO]    [Progress: 69.23%]  line: 29 ~ 29 Operation Type: MODIFY Message: replace string "cuda" with "npu"
+2026-11-27 08:31:48 [INFO]    [Progress: 69.23%]  Analysis of model/modules/flow_comp_raft.py completed.
+2026-11-27 08:31:48 [INFO]    [Progress: 71.15%]  Start the analysis of model/modules/flow_loss_utils.py.
+2026-11-27 08:31:48 [INFO]    [Progress: 71.15%]  line: 95 ~ 95 Operation Type: SUGGESTION Message: to has a suggestion about performance
+2026-11-27 08:31:50 [INFO]    [Progress: 71.15%]  line: 1 ~ 1 Operation Type: INSERT Message: import torch_npu
+2026-11-27 08:31:50 [INFO]    [Progress: 71.15%]  line: 62 ~ 64 Operation Type: INSERT Message: ['import torch.npu', "if torch.npu.current_device() != DEVICE_ID:\n torch.npu.set_device(f'npu:{DEVICE_ID}')"]
+2026-11-27 08:31:50 [INFO]    [Progress: 71.15%]  line: 66 ~ 69 Operation Type: INSERT Message: ['import os', 'DEVICE_ID= 0', "if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n DEVICE_ID= int(os.getenv('DEVICE_ID'))"]
+2026-11-27 08:31:50 [INFO]    [Progress: 71.15%]  line: 95 ~ 95 Operation Type: MODIFY Message: change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+2026-11-27 08:31:50 [INFO]    [Progress: 71.15%]  line: 31 ~ 31 Operation Type: MODIFY Message: change the arg at position 2 of function torch.arange to f'npu:{device}' if isinstance(device, int) else device
+2026-11-27 08:31:50 [INFO]    [Progress: 71.15%]  line: 31 ~ 31 Operation Type: MODIFY Message: change the arg at position 2 of function torch.arange to f'npu:{device}' if isinstance(device, int) else device
+2026-11-27 08:31:50 [INFO]    [Progress: 71.15%]  Analysis of model/modules/flow_loss_utils.py completed.
+2026-11-27 08:31:50 [INFO]    [Progress: 73.08%]  Start the analysis of model/modules/sparse_transformer.py.
+2026-11-27 08:31:51 [INFO]    [Progress: 73.08%]  line: 17 ~ 17 Operation Type: SUGGESTION Message: torch.nn.Linear has a suggestion about performance
+2026-11-27 08:31:51 [INFO]    [Progress: 73.08%]  line: 39 ~ 39 Operation Type: SUGGESTION Message: torch.nn.Linear has a suggestion about performance
+2026-11-27 08:31:51 [INFO]    [Progress: 73.08%]  line: 68 ~ 68 Operation Type: SUGGESTION Message: torch.nn.Linear has a suggestion about performance
+2026-11-27 08:31:51 [INFO]    [Progress: 73.08%]  line: 69 ~ 69 Operation Type: SUGGESTION Message: torch.nn.Linear has a suggestion about performance
+2026-11-27 08:31:51 [INFO]    [Progress: 73.08%]  line: 123 ~ 123 Operation Type: SUGGESTION Message: torch.nn.Linear has a suggestion about performance
+2026-11-27 08:31:51 [INFO]    [Progress: 73.08%]  line: 124 ~ 124 Operation Type: SUGGESTION Message: torch.nn.Linear has a suggestion about performance
+2026-11-27 08:31:51 [INFO]    [Progress: 73.08%]  line: 125 ~ 125 Operation Type: SUGGESTION Message: torch.nn.Linear has a suggestion about performance
+2026-11-27 08:31:51 [INFO]    [Progress: 73.08%]  line: 130 ~ 130 Operation Type: SUGGESTION Message: torch.nn.Linear has a suggestion about performance
+2026-11-27 08:31:51 [WARNING] [Progress: 73.08%]  line: 182 ~ 182 Operation Type: HAVE AFFINITY API Message: torch.roll has an affinity api that can be replaced!
+2026-11-27 08:31:51 [WARNING] [Progress: 73.08%]  line: 183 ~ 183 Operation Type: HAVE AFFINITY API Message: torch.roll has an affinity api that can be replaced!
+2026-11-27 08:31:51 [WARNING] [Progress: 73.08%]  line: 184 ~ 184 Operation Type: HAVE AFFINITY API Message: torch.roll has an affinity api that can be replaced!
+2026-11-27 08:31:51 [WARNING] [Progress: 73.08%]  line: 185 ~ 185 Operation Type: HAVE AFFINITY API Message: torch.roll has an affinity api that can be replaced!
+2026-11-27 08:31:58 [INFO]    [Progress: 73.08%]  line: 3 ~ 3 Operation Type: INSERT Message: import torch_npu
+2026-11-27 08:31:58 [INFO]    [Progress: 73.08%]  line: 34 ~ 36 Operation Type: INSERT Message: ['import torch.npu', "if torch.npu.current_device() != DEVICE_ID:\n torch.npu.set_device(f'npu:{DEVICE_ID}')"]
+2026-11-27 08:31:58 [INFO]    [Progress: 73.08%]  line: 64 ~ 67 Operation Type: INSERT Message: ['import os', 'DEVICE_ID= 0', "if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n DEVICE_ID= int(os.getenv('DEVICE_ID'))"]
+2026-11-27 08:31:58 [INFO]    [Progress: 73.08%]  Analysis of model/modules/sparse_transformer.py completed.
+2026-11-27 08:31:58 [INFO]    [Progress: 75.00%]  Start the analysis of model/modules/spectral_norm.py.
+2026-11-27 08:32:00 [INFO]    [Progress: 75.00%]  line: 4 ~ 4 Operation Type: INSERT Message: import torch_npu
+2026-11-27 08:32:00 [INFO]    [Progress: 75.00%]  line: 161 ~ 163 Operation Type: INSERT Message: ['import torch.npu', "if torch.npu.current_device() != DEVICE_ID:\n torch.npu.set_device(f'npu:{DEVICE_ID}')"]
+2026-11-27 08:32:00 [INFO]    [Progress: 75.00%]  line: 192 ~ 195 Operation Type: INSERT Message: ['import os', 'DEVICE_ID= 0', "if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n DEVICE_ID= int(os.getenv('DEVICE_ID'))"]
+2026-11-27 08:32:00 [INFO]    [Progress: 75.00%]  Analysis of model/modules/spectral_norm.py completed.
+2026-11-27 08:32:00 [INFO]    [Progress: 76.92%]  Start the analysis of scripts/compute_flow.py.
+2026-11-27 08:32:00 [WARNING] [Progress: 76.92%]  line: 31 ~ 31 Operation Type: UNSUPPORTED Message: -
+2026-11-27 08:32:00 [INFO]    [Progress: 76.92%]  line: 35 ~ 35 Operation Type: SUGGESTION Message: to has a suggestion about performance
+2026-11-27 08:32:00 [INFO]    [Progress: 76.92%]  line: 72 ~ 72 Operation Type: SUGGESTION Message: to has a suggestion about performance
+2026-11-27 08:32:00 [INFO]    [Progress: 76.92%]  line: 73 ~ 73 Operation Type: SUGGESTION Message: to has a suggestion about performance
+2026-11-27 08:32:02 [INFO]    [Progress: 76.92%]  line: 9 ~ 9 Operation Type: INSERT Message: import torch_npu
+2026-11-27 08:32:02 [INFO]    [Progress: 76.92%]  line: 3 ~ 5 Operation Type: INSERT Message: ['import torch.npu', "if torch.npu.current_device() != DEVICE_ID:\n torch.npu.set_device(f'npu:{DEVICE_ID}')"]
+2026-11-27 08:32:02 [INFO]    [Progress: 76.92%]  line: 5 ~ 8 Operation Type: INSERT Message: ['import os', 'DEVICE_ID= 0', "if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n DEVICE_ID= int(os.getenv('DEVICE_ID'))"]
+2026-11-27 08:32:02 [INFO]    [Progress: 76.92%]  line: 35 ~ 35 Operation Type: MODIFY Message: change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+2026-11-27 08:32:02 [INFO]    [Progress: 76.92%]  line: 72 ~ 72 Operation Type: MODIFY Message: change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+2026-11-27 08:32:02 [INFO]    [Progress: 76.92%]  line: 73 ~ 73 Operation Type: MODIFY Message: change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+2026-11-27 08:32:02 [INFO]    [Progress: 76.92%]  line: 22 ~ 22 Operation Type: MODIFY Message: replace string "cuda" with "npu"
+2026-11-27 08:32:02 [INFO]    [Progress: 76.92%]  line: 42 ~ 42 Operation Type: MODIFY Message: replace string "cuda" with "npu"
+2026-11-27 08:32:02 [INFO]    [Progress: 76.92%]  Analysis of scripts/compute_flow.py completed.
+2026-11-27 08:32:02 [INFO]    [Progress: 78.85%]  Start the analysis of scripts/evaluate_flow_completion.py.
+2026-11-27 08:32:02 [INFO]    [Progress: 78.85%]  line: 60 ~ 63 Operation Type: SUGGESTION Message: torch.utils.data.DataLoader has a suggestion about performance
+2026-11-27 08:32:02 [INFO]    [Progress: 78.85%]  line: 72 ~ 72 Operation Type: SUGGESTION Message: to has a suggestion about performance
+2026-11-27 08:32:02 [INFO]    [Progress: 78.85%]  line: 88 ~ 88 Operation Type: SUGGESTION Message: to has a suggestion about performance
+2026-11-27 08:32:02 [INFO]    [Progress: 78.85%]  line: 93 ~ 93 Operation Type: SUGGESTION Message: to has a suggestion about performance
+2026-11-27 08:32:02 [INFO]    [Progress: 78.85%]  line: 93 ~ 93 Operation Type: SUGGESTION Message: to has a suggestion about performance
+2026-11-27 08:32:04 [INFO]    [Progress: 78.85%]  line: 11 ~ 11 Operation Type: INSERT Message: import torch_npu
+2026-11-27 08:32:04 [INFO]    [Progress: 78.85%]  line: 66 ~ 66 Operation Type: MODIFY Message: change function torch.cuda.is_available to torch_npu.npu.is_available
+2026-11-27 08:32:04 [INFO]    [Progress: 78.85%]  line: 113 ~ 113 Operation Type: MODIFY Message: change function torch.cuda.synchronize to torch_npu.npu.synchronize
+2026-11-27 08:32:04 [INFO]    [Progress: 78.85%]  line: 135 ~ 135 Operation Type: MODIFY Message: change function torch.cuda.synchronize to torch_npu.npu.synchronize
+2026-11-27 08:32:04 [INFO]    [Progress: 78.85%]  line: 3 ~ 5 Operation Type: INSERT Message: ['import torch.npu', "if torch.npu.current_device() != DEVICE_ID:\n torch.npu.set_device(f'npu:{DEVICE_ID}')"]
+2026-11-27 08:32:04 [INFO]    [Progress: 78.85%]  line: 5 ~ 8 Operation Type: INSERT Message: ['import os', 'DEVICE_ID= 0', "if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n DEVICE_ID= int(os.getenv('DEVICE_ID'))"]
+2026-11-27 08:32:04 [INFO]    [Progress: 78.85%]  line: 72 ~ 72 Operation Type: MODIFY Message: change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+2026-11-27 08:32:04 [INFO]    [Progress: 78.85%]  line: 88 ~ 88 Operation Type: MODIFY Message: change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+2026-11-27 08:32:04 [INFO]    [Progress: 78.85%]  line: 93 ~ 93 Operation Type: MODIFY Message: change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+2026-11-27 08:32:04 [INFO]    [Progress: 78.85%]  line: 93 ~ 93 Operation Type: MODIFY Message: change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+2026-11-27 08:32:04 [INFO]    [Progress: 78.85%]  line: 66 ~ 66 Operation Type: MODIFY Message: change the arg at position 0 of function torch.device to f'npu:{DEVICE_ID}'
+2026-11-27 08:32:04 [INFO]    [Progress: 78.85%]  line: 66 ~ 66 Operation Type: MODIFY Message: change module cuda to npu
+2026-11-27 08:32:04 [INFO]    [Progress: 78.85%]  line: 113 ~ 113 Operation Type: MODIFY Message: change module cuda to npu
+2026-11-27 08:32:04 [INFO]    [Progress: 78.85%]  line: 135 ~ 135 Operation Type: MODIFY Message: change module cuda to npu
+2026-11-27 08:32:04 [INFO]    [Progress: 78.85%]  line: 66 ~ 66 Operation Type: MODIFY Message: replace string "cuda:" with "npu:"
+2026-11-27 08:32:04 [INFO]    [Progress: 78.85%]  Analysis of scripts/evaluate_flow_completion.py completed.
+2026-11-27 08:32:04 [INFO]    [Progress: 80.77%]  Start the analysis of scripts/evaluate_propainter.py.
+2026-11-27 08:32:04 [INFO]    [Progress: 80.77%]  line: 45 ~ 48 Operation Type: SUGGESTION Message: torch.utils.data.DataLoader has a suggestion about performance
+2026-11-27 08:32:04 [INFO]    [Progress: 80.77%]  line: 57 ~ 57 Operation Type: SUGGESTION Message: to has a suggestion about performance
+2026-11-27 08:32:04 [INFO]    [Progress: 80.77%]  line: 60 ~ 60 Operation Type: SUGGESTION Message: to has a suggestion about performance
+2026-11-27 08:32:04 [INFO]    [Progress: 80.77%]  line: 97 ~ 97 Operation Type: SUGGESTION Message: to has a suggestion about performance
+2026-11-27 08:32:04 [INFO]    [Progress: 80.77%]  line: 97 ~ 97 Operation Type: SUGGESTION Message: to has a suggestion about performance
+2026-11-27 08:32:04 [INFO]    [Progress: 80.77%]  line: 106 ~ 106 Operation Type: SUGGESTION Message: to has a suggestion about performance
+2026-11-27 08:32:04 [INFO]    [Progress: 80.77%]  line: 106 ~ 106 Operation Type: SUGGESTION Message: to has a suggestion about performance
+2026-11-27 08:32:05 [WARNING] [Progress: 80.77%]  line: 175 ~ 175 Operation Type: HAVE AFFINITY API Message: input[condition] = value has an affinity api that can be replaced!
+2026-11-27 08:32:07 [INFO]    [Progress: 80.77%]  line: 10 ~ 10 Operation Type: INSERT Message: import torch_npu
+2026-11-27 08:32:07 [INFO]    [Progress: 80.77%]  line: 51 ~ 51 Operation Type: MODIFY Message: change function torch.cuda.is_available to torch_npu.npu.is_available
+2026-11-27 08:32:07 [INFO]    [Progress: 80.77%]  line: 100 ~ 100 Operation Type: MODIFY Message: change function torch.cuda.synchronize to torch_npu.npu.synchronize
+2026-11-27 08:32:07 [INFO]    [Progress: 80.77%]  line: 181 ~ 181 Operation Type: MODIFY Message: change function torch.cuda.synchronize to torch_npu.npu.synchronize
+2026-11-27 08:32:07 [INFO]    [Progress: 80.77%]  line: 89 ~ 89 Operation Type: MODIFY Message: change function torch.cuda.empty_cache to torch_npu.npu.empty_cache
+2026-11-27 08:32:07 [INFO]    [Progress: 80.77%]  line: 139 ~ 139 Operation Type: MODIFY Message: change function torch.cuda.empty_cache to torch_npu.npu.empty_cache
+2026-11-27 08:32:07 [INFO]    [Progress: 80.77%]  line: 3 ~ 5 Operation Type: INSERT Message: ['import torch.npu', "if torch.npu.current_device() != DEVICE_ID:\n torch.npu.set_device(f'npu:{DEVICE_ID}')"]
+2026-11-27 08:32:07 [INFO]    [Progress: 80.77%]  line: 5 ~ 8 Operation Type: INSERT Message: ['import os', 'DEVICE_ID= 0', "if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n DEVICE_ID= int(os.getenv('DEVICE_ID'))"]
+2026-11-27 08:32:07 [INFO]    [Progress: 80.77%]  line: 57 ~ 57 Operation Type: MODIFY Message: change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+2026-11-27 08:32:07 [INFO]    [Progress: 80.77%]  line: 60 ~ 60 Operation Type: MODIFY Message: change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+2026-11-27 08:32:07 [INFO]    [Progress: 80.77%]  line: 97 ~ 97 Operation Type: MODIFY Message: change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+2026-11-27 08:32:07 [INFO]    [Progress: 80.77%]  line: 97 ~ 97 Operation Type: MODIFY Message: change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+2026-11-27 08:32:07 [INFO]    [Progress: 80.77%]  line: 106 ~ 106 Operation Type: MODIFY Message: change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+2026-11-27 08:32:07 [INFO]    [Progress: 80.77%]  line: 106 ~ 106 Operation Type: MODIFY Message: change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+2026-11-27 08:32:07 [INFO]    [Progress: 80.77%]  line: 51 ~ 51 Operation Type: MODIFY Message: change the arg at position 0 of function torch.device to f'npu:{DEVICE_ID}'
+2026-11-27 08:32:07 [INFO]    [Progress: 80.77%]  line: 51 ~ 51 Operation Type: MODIFY Message: change module cuda to npu
+2026-11-27 08:32:07 [INFO]    [Progress: 80.77%]  line: 89 ~ 89 Operation Type: MODIFY Message: change module cuda to npu
+2026-11-27 08:32:07 [INFO]    [Progress: 80.77%]  line: 100 ~ 100 Operation Type: MODIFY Message: change module cuda to npu
+2026-11-27 08:32:07 [INFO]    [Progress: 80.77%]  line: 139 ~ 139 Operation Type: MODIFY Message: change module cuda to npu
+2026-11-27 08:32:07 [INFO]    [Progress: 80.77%]  line: 181 ~ 181 Operation Type: MODIFY Message: change module cuda to npu
+2026-11-27 08:32:07 [INFO]    [Progress: 80.77%]  line: 51 ~ 51 Operation Type: MODIFY Message: replace string "cuda:" with "npu:"
+2026-11-27 08:32:08 [INFO]    [Progress: 80.77%]  Analysis of scripts/evaluate_propainter.py completed.
+2026-11-27 08:32:08 [INFO]    [Progress: 82.69%]  Start the analysis of utils/download_util.py.
+2026-11-27 08:32:08 [INFO]    [Progress: 82.69%]  line: 4 ~ 4 Operation Type: INSERT Message: import torch_npu
+2026-11-27 08:32:08 [INFO]    [Progress: 82.69%]  line: 25 ~ 27 Operation Type: INSERT Message: ['import torch.npu', "if torch.npu.current_device() != DEVICE_ID:\n torch.npu.set_device(f'npu:{DEVICE_ID}')"]
+2026-11-27 08:32:08 [INFO]    [Progress: 82.69%]  line: 55 ~ 58 Operation Type: INSERT Message: ['import os', 'DEVICE_ID= 0', "if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n DEVICE_ID= int(os.getenv('DEVICE_ID'))"]
+2026-11-27 08:32:08 [INFO]    [Progress: 82.69%]  Analysis of utils/download_util.py completed.
+2026-11-27 08:32:08 [INFO]    [Progress: 84.62%]  Start the analysis of utils/file_client.py.
+2026-11-27 08:32:09 [INFO]    [Progress: 84.62%]  line: 4 ~ 7 Operation Type: INSERT Message: ['import os', 'DEVICE_ID= 0', "if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n DEVICE_ID= int(os.getenv('DEVICE_ID'))"]
+2026-11-27 08:32:09 [INFO]    [Progress: 84.62%]  Analysis of utils/file_client.py completed.
+2026-11-27 08:32:09 [INFO]    [Progress: 86.54%]  Start the analysis of utils/flow_util.py.
+2026-11-27 08:32:11 [INFO]    [Progress: 86.54%]  line: 4 ~ 4 Operation Type: INSERT Message: import torch_npu
+2026-11-27 08:32:11 [INFO]    [Progress: 86.54%]  line: 13 ~ 15 Operation Type: INSERT Message: ['import torch.npu', "if torch.npu.current_device() != DEVICE_ID:\n torch.npu.set_device(f'npu:{DEVICE_ID}')"]
+2026-11-27 08:32:11 [INFO]    [Progress: 86.54%]  line: 21 ~ 24 Operation Type: INSERT Message: ['import os', 'DEVICE_ID= 0', "if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n DEVICE_ID= int(os.getenv('DEVICE_ID'))"]
+2026-11-27 08:32:11 [INFO]    [Progress: 86.54%]  Analysis of utils/flow_util.py completed.
+2026-11-27 08:32:11 [INFO]    [Progress: 88.46%]  Start the analysis of utils/img_util.py.
+2026-11-27 08:32:12 [INFO]    [Progress: 88.46%]  line: 5 ~ 5 Operation Type: INSERT Message: import torch_npu
+2026-11-27 08:32:12 [INFO]    [Progress: 88.46%]  line: 38 ~ 40 Operation Type: INSERT Message: ['import torch.npu', "if torch.npu.current_device() != DEVICE_ID:\n torch.npu.set_device(f'npu:{DEVICE_ID}')"]
+2026-11-27 08:32:12 [INFO]    [Progress: 88.46%]  line: 97 ~ 100 Operation Type: INSERT Message: ['import os', 'DEVICE_ID= 0', "if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n DEVICE_ID= int(os.getenv('DEVICE_ID'))"]
+2026-11-27 08:32:12 [INFO]    [Progress: 88.46%]  Analysis of utils/img_util.py completed.
+2026-11-27 08:32:12 [INFO]    [Progress: 90.38%]  Start the analysis of web-demos/hugging_face/app.py.
+2026-11-27 08:32:20 [INFO]    [Progress: 90.38%]  line: 39 ~ 39 Operation Type: INSERT Message: import torch_npu
+2026-11-27 08:32:20 [INFO]    [Progress: 90.38%]  line: 7 ~ 9 Operation Type: INSERT Message: ['import torch.npu', "if torch.npu.current_device() != DEVICE_ID:\n torch.npu.set_device(f'npu:{DEVICE_ID}')"]
+2026-11-27 08:32:20 [INFO]    [Progress: 90.38%]  line: 8 ~ 11 Operation Type: INSERT Message: ['import os', 'DEVICE_ID= 0', "if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n DEVICE_ID= int(os.getenv('DEVICE_ID'))"]
+2026-11-27 08:32:20 [INFO]    [Progress: 90.38%]  Analysis of web-demos/hugging_face/app.py completed.
+2026-11-27 08:32:20 [INFO]    [Progress: 92.31%]  Start the analysis of web-demos/hugging_face/sam2_segmenter.py.
+2026-11-27 08:32:23 [INFO]    [Progress: 92.31%]  line: 10 ~ 10 Operation Type: INSERT Message: import torch_npu
+2026-11-27 08:32:23 [INFO]    [Progress: 92.31%]  line: 33 ~ 33 Operation Type: MODIFY Message: change function torch.cuda.is_available to torch_npu.npu.is_available
+2026-11-27 08:32:23 [INFO]    [Progress: 92.31%]  line: 50 ~ 50 Operation Type: MODIFY Message: change function torch.cuda.empty_cache to torch_npu.npu.empty_cache
+2026-11-27 08:32:23 [INFO]    [Progress: 92.31%]  line: 13 ~ 15 Operation Type: INSERT Message: ['import torch.npu', "if torch.npu.current_device() != DEVICE_ID:\n torch.npu.set_device(f'npu:{DEVICE_ID}')"]
+2026-11-27 08:32:23 [INFO]    [Progress: 92.31%]  line: 20 ~ 23 Operation Type: INSERT Message: ['import os', 'DEVICE_ID= 0', "if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n DEVICE_ID= int(os.getenv('DEVICE_ID'))"]
+2026-11-27 08:32:23 [INFO]    [Progress: 92.31%]  line: 32 ~ 34 Operation Type: MODIFY Message: change the arg at position 0 of function torch.device to f'npu:{DEVICE_ID}'
+2026-11-27 08:32:23 [INFO]    [Progress: 92.31%]  line: 192 ~ 192 Operation Type: MODIFY Message: change the arg at position 0 of function torch.device to f'npu:{DEVICE_ID}'
+2026-11-27 08:32:23 [INFO]    [Progress: 92.31%]  line: 33 ~ 33 Operation Type: MODIFY Message: change module cuda to npu
+2026-11-27 08:32:23 [INFO]    [Progress: 92.31%]  line: 50 ~ 50 Operation Type: MODIFY Message: change module cuda to npu
+2026-11-27 08:32:23 [INFO]    [Progress: 92.31%]  line: 54 ~ 54 Operation Type: MODIFY Message: change module cuda to npu
+2026-11-27 08:32:23 [INFO]    [Progress: 92.31%]  line: 33 ~ 33 Operation Type: MODIFY Message: replace string "cuda" with "npu"
+2026-11-27 08:32:23 [INFO]    [Progress: 92.31%]  line: 49 ~ 49 Operation Type: MODIFY Message: replace string "cuda" with "npu"
+2026-11-27 08:32:23 [INFO]    [Progress: 92.31%]  line: 53 ~ 53 Operation Type: MODIFY Message: replace string "cuda" with "npu"
+2026-11-27 08:32:23 [INFO]    [Progress: 92.31%]  line: 55 ~ 55 Operation Type: MODIFY Message: replace string "cuda" with "npu"
+2026-11-27 08:32:23 [INFO]    [Progress: 92.31%]  line: 93 ~ 93 Operation Type: MODIFY Message: replace string "cuda" with "npu"
+2026-11-27 08:32:23 [INFO]    [Progress: 92.31%]  line: 193 ~ 193 Operation Type: MODIFY Message: replace string "cuda" with "npu"
+2026-11-27 08:32:23 [INFO]    [Progress: 92.31%]  Analysis of web-demos/hugging_face/sam2_segmenter.py completed.
+2026-11-27 08:32:23 [INFO]    [Progress: 94.23%]  Start the analysis of web-demos/hugging_face/inpainter/base_inpainter.py.
+2026-11-27 08:32:25 [INFO]    [Progress: 94.23%]  line: 177 ~ 177 Operation Type: SUGGESTION Message: to has a suggestion about performance
+2026-11-27 08:32:25 [INFO]    [Progress: 94.23%]  line: 183 ~ 183 Operation Type: SUGGESTION Message: to has a suggestion about performance
+2026-11-27 08:32:25 [INFO]    [Progress: 94.23%]  line: 228 ~ 228 Operation Type: SUGGESTION Message: to has a suggestion about performance
+2026-11-27 08:32:25 [INFO]    [Progress: 94.23%]  line: 228 ~ 228 Operation Type: SUGGESTION Message: to has a suggestion about performance
+2026-11-27 08:32:25 [INFO]    [Progress: 94.23%]  line: 228 ~ 228 Operation Type: SUGGESTION Message: to has a suggestion about performance
+2026-11-27 08:32:25 [WARNING] [Progress: 94.23%]  line: 382 ~ 382 Operation Type: HAVE AFFINITY API Message: input[condition] = value has an affinity api that can be replaced!
+2026-11-27 08:32:30 [INFO]    [Progress: 94.23%]  line: 10 ~ 10 Operation Type: INSERT Message: import torch_npu
+2026-11-27 08:32:30 [INFO]    [Progress: 94.23%]  line: 258 ~ 258 Operation Type: MODIFY Message: change function torch.cuda.empty_cache to torch_npu.npu.empty_cache
+2026-11-27 08:32:30 [INFO]    [Progress: 94.23%]  line: 266 ~ 266 Operation Type: MODIFY Message: change function torch.cuda.empty_cache to torch_npu.npu.empty_cache
+2026-11-27 08:32:30 [INFO]    [Progress: 94.23%]  line: 294 ~ 294 Operation Type: MODIFY Message: change function torch.cuda.empty_cache to torch_npu.npu.empty_cache
+2026-11-27 08:32:30 [INFO]    [Progress: 94.23%]  line: 303 ~ 303 Operation Type: MODIFY Message: change function torch.cuda.empty_cache to torch_npu.npu.empty_cache
+2026-11-27 08:32:30 [INFO]    [Progress: 94.23%]  line: 332 ~ 332 Operation Type: MODIFY Message: change function torch.cuda.empty_cache to torch_npu.npu.empty_cache
+2026-11-27 08:32:30 [INFO]    [Progress: 94.23%]  line: 341 ~ 341 Operation Type: MODIFY Message: change function torch.cuda.empty_cache to torch_npu.npu.empty_cache
+2026-11-27 08:32:30 [INFO]    [Progress: 94.23%]  line: 388 ~ 388 Operation Type: MODIFY Message: change function torch.cuda.empty_cache to torch_npu.npu.empty_cache
+2026-11-27 08:32:30 [INFO]    [Progress: 94.23%]  line: 22 ~ 24 Operation Type: INSERT Message: ['import torch.npu', "if torch.npu.current_device() != DEVICE_ID:\n torch.npu.set_device(f'npu:{DEVICE_ID}')"]
+2026-11-27 08:32:30 [INFO]    [Progress: 94.23%]  line: 29 ~ 32 Operation Type: INSERT Message: ['import os', 'DEVICE_ID= 0', "if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n DEVICE_ID= int(os.getenv('DEVICE_ID'))"]
+2026-11-27 08:32:30 [INFO]    [Progress: 94.23%]  line: 177 ~ 177 Operation Type: MODIFY Message: change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+2026-11-27 08:32:30 [INFO]    [Progress: 94.23%]  line: 183 ~ 183 Operation Type: MODIFY Message: change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+2026-11-27 08:32:30 [INFO]    [Progress: 94.23%]  line: 228 ~ 228 Operation Type: MODIFY Message: change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+2026-11-27 08:32:30 [INFO]    [Progress: 94.23%]  line: 228 ~ 228 Operation Type: MODIFY Message: change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+2026-11-27 08:32:30 [INFO]    [Progress: 94.23%]  line: 228 ~ 228 Operation Type: MODIFY Message: change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+2026-11-27 08:32:30 [INFO]    [Progress: 94.23%]  line: 166 ~ 166 Operation Type: MODIFY Message: change the arg at position 0 of function torch.device to f'npu:{DEVICE_ID}'
+2026-11-27 08:32:30 [INFO]    [Progress: 94.23%]  line: 258 ~ 258 Operation Type: MODIFY Message: change module cuda to npu
+2026-11-27 08:32:30 [INFO]    [Progress: 94.23%]  line: 266 ~ 266 Operation Type: MODIFY Message: change module cuda to npu
+2026-11-27 08:32:30 [INFO]    [Progress: 94.23%]  line: 294 ~ 294 Operation Type: MODIFY Message: change module cuda to npu
+2026-11-27 08:32:30 [INFO]    [Progress: 94.23%]  line: 303 ~ 303 Operation Type: MODIFY Message: change module cuda to npu
+2026-11-27 08:32:30 [INFO]    [Progress: 94.23%]  line: 332 ~ 332 Operation Type: MODIFY Message: change module cuda to npu
+2026-11-27 08:32:30 [INFO]    [Progress: 94.23%]  line: 341 ~ 341 Operation Type: MODIFY Message: change module cuda to npu
+2026-11-27 08:32:30 [INFO]    [Progress: 94.23%]  line: 388 ~ 388 Operation Type: MODIFY Message: change module cuda to npu
+2026-11-27 08:32:30 [INFO]    [Progress: 94.23%]  line: 167 ~ 167 Operation Type: MODIFY Message: replace string "cuda" with "npu"
+2026-11-27 08:32:30 [INFO]    [Progress: 94.23%]  line: 165 ~ 165 Operation Type: MODIFY Message: replace string "cuda:" with "npu:"
+2026-11-27 08:32:30 [INFO]    [Progress: 94.23%]  Analysis of web-demos/hugging_face/inpainter/base_inpainter.py completed.
+2026-11-27 08:32:30 [INFO]    [Progress: 96.15%]  Start the analysis of web-demos/hugging_face/tools/__init__.py.
+2026-11-27 08:32:30 [INFO]    [Progress: 96.15%]  Analysis of web-demos/hugging_face/tools/__init__.py completed.
+2026-11-27 08:32:30 [INFO]    [Progress: 98.08%]  Start the analysis of web-demos/hugging_face/tools/painter.py.
+2026-11-27 08:32:33 [INFO]    [Progress: 98.08%]  line: 3 ~ 3 Operation Type: INSERT Message: import torch_npu
+2026-11-27 08:32:33 [INFO]    [Progress: 98.08%]  line: 102 ~ 104 Operation Type: INSERT Message: ['import torch.npu', "if torch.npu.current_device() != DEVICE_ID:\n torch.npu.set_device(f'npu:{DEVICE_ID}')"]
+2026-11-27 08:32:33 [INFO]    [Progress: 98.08%]  line: 103 ~ 106 Operation Type: INSERT Message: ['import os', 'DEVICE_ID= 0', "if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n DEVICE_ID= int(os.getenv('DEVICE_ID'))"]
+2026-11-27 08:32:33 [INFO]    [Progress: 98.08%]  Analysis of web-demos/hugging_face/tools/painter.py completed.
+2026-11-27 08:32:33 [INFO]    [Progress:100.00%]  MsFmkTransplt run succeeded, welcome to the next use.
+2026-11-27 08:32:33 [INFO]    The detailed transplant result files are in the output path you defined, the relative path is ProPainter_msft.
++----------------------------+------------+
+|           files            | statistics |
++----------------------------+------------+
+| api_performance_advice.csv |     86     |
+|      cuda_op_list.csv      |     0      |
+|    unsupported_api.csv     |     8      |
+|      unknown_api.csv       |     98     |
+|  api_precision_advice.csv  |     2      |
+|      change_list.csv       |    341     |
+|   affinity_api_call.csv    |     14     |
++----------------------------+------------+

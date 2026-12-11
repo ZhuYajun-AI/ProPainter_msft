@@ -1,11 +1,19 @@
 # -*- coding: utf-8 -*-
 import sys 
+import torch.npu
+import os
+DEVICE_ID= 0
+if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):
+    DEVICE_ID= int(os.getenv('DEVICE_ID'))
+if torch.npu.current_device() != DEVICE_ID:
+    torch.npu.set_device(f'npu:{DEVICE_ID}')
 sys.path.append(".") 
 
 import os
 import cv2
 import argparse
 from PIL import Image
+import torch_npu
 import torch
 import torch.nn.functional as F
 from torchvision import transforms
@@ -19,7 +27,7 @@ def imwrite(img, file_path, params=None, auto_mkdir=True):
         os.makedirs(dir_name, exist_ok=True)
     return cv2.imwrite(file_path, img, params)
 
-def initialize_RAFT(model_path='weights/raft-things.pth', device='cuda'):
+def initialize_RAFT(model_path='weights/raft-things.pth', device='npu'):
     """Initializes the RAFT model.
     """
     args = argparse.ArgumentParser()
@@ -32,14 +40,14 @@ def initialize_RAFT(model_path='weights/raft-things.pth', device='cuda'):
     model.load_state_dict(torch.load(args.raft_model))
 
     model = model.module
-    model.to(device)
+    model.to(f'npu:{DEVICE_ID}')
     model.eval()
 
     return model
 
 
 if __name__ == '__main__':
-    device = 'cuda'
+    device = 'npu'
 
     parser = argparse.ArgumentParser()
     parser.add_argument('-i', '--root_path', type=str, default='your_dataset_root/youtube-vos/JPEGImages')
@@ -69,8 +77,8 @@ if __name__ == '__main__':
 
             transform = transforms.Compose([transforms.ToTensor()])
 
-            img1 = transform(img1).unsqueeze(0).to(device)[:,[2,1,0],:,:]
-            img2 = transform(img2).unsqueeze(0).to(device)[:,[2,1,0],:,:]
+            img1 = transform(img1).unsqueeze(0).to(f'npu:{DEVICE_ID}')[:,[2,1,0],:,:]
+            img2 = transform(img2).unsqueeze(0).to(f'npu:{DEVICE_ID}')[:,[2,1,0],:,:]
 
             # upsize to a multiple of 16
             # h, w = img1.shape[2:4]

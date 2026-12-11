@@ -1,7 +1,15 @@
+import torch_npu
 import torch
 import torch.nn as nn
 import lpips
 from model.vgg_arch import VGGFeatureExtractor
+import torch.npu
+import os
+DEVICE_ID= 0
+if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):
+    DEVICE_ID= int(os.getenv('DEVICE_ID'))
+if torch.npu.current_device() != DEVICE_ID:
+    torch.npu.set_device(f'npu:{DEVICE_ID}')
 
 class PerceptualLoss(nn.Module):
     """Perceptual loss with commonly used style loss.

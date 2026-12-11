@@ -1,5 +1,6 @@
 import math
 from typing import Tuple
+import torch_npu
 
 import torch
 import torch.nn as nn
@@ -8,6 +9,13 @@ import torch.nn.functional as F
 from .gaussian import gaussian_blur2d
 from .kernels import get_canny_nms_kernel, get_hysteresis_kernel
 from .sobel import spatial_gradient
+import torch.npu
+import os
+DEVICE_ID= 0
+if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):
+    DEVICE_ID= int(os.getenv('DEVICE_ID'))
+if torch.npu.current_device() != DEVICE_ID:
+    torch.npu.set_device(f'npu:{DEVICE_ID}')
 
 def rgb_to_grayscale(image, rgb_weights = None):
     if len(image.shape) < 3 or image.shape[-3] != 3:
@@ -16,15 +24,15 @@ def rgb_to_grayscale(image, rgb_weights = None):
     if rgb_weights is None:
         # 8 bit images
         if image.dtype == torch.uint8:
-            rgb_weights = torch.tensor([76, 150, 29], device=image.device, dtype=torch.uint8)
+            rgb_weights = torch.tensor([76, 150, 29], device=f'npu:{image.device}' if isinstance(image.device, int) else image.device, dtype=torch.uint8)
         # floating point images
         elif image.dtype in (torch.float16, torch.float32, torch.float64):
-            rgb_weights = torch.tensor([0.299, 0.587, 0.114], device=image.device, dtype=image.dtype)
+            rgb_weights = torch.tensor([0.299, 0.587, 0.114], device=f'npu:{image.device}' if isinstance(image.device, int) else image.device, dtype=image.dtype)
         else:
             raise TypeError(f"Unknown data type: {image.dtype}")
     else:
         # is tensor that we make sure is in the same device/dtype
-        rgb_weights = rgb_weights.to(image)
+        rgb_weights = rgb_weights.to(f'npu:{DEVICE_ID}')
 
     # unpack the color image channels with RGB order
     r = image[..., 0:1, :, :]
@@ -154,7 +162,7 @@ def canny(
 
     # Hysteresis
     if hysteresis:
-        edges_old: torch.Tensor = -torch.ones(edges.shape, device=edges.device, dtype=dtype)
+        edges_old: torch.Tensor = -torch.ones(edges.shape, device=f'npu:{edges.device}' if isinstance(edges.device, int) else edges.device, dtype=dtype)
         hysteresis_kernels: torch.Tensor = get_hysteresis_kernel(device, dtype)
 
         while ((edges_old - edges).abs() != 0).any():

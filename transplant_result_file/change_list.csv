@@ -1,0 +1,342 @@
+File,Start Line,End Line,Operation Type,Message
+inference_propainter.py,11,11,INSERT,import torch_npu
+inference_propainter.py,323,323,MODIFY,change function torch.cuda.empty_cache to torch_npu.npu.empty_cache
+inference_propainter.py,330,330,MODIFY,change function torch.cuda.empty_cache to torch_npu.npu.empty_cache
+inference_propainter.py,360,360,MODIFY,change function torch.cuda.empty_cache to torch_npu.npu.empty_cache
+inference_propainter.py,368,368,MODIFY,change function torch.cuda.empty_cache to torch_npu.npu.empty_cache
+inference_propainter.py,395,395,MODIFY,change function torch.cuda.empty_cache to torch_npu.npu.empty_cache
+inference_propainter.py,404,404,MODIFY,change function torch.cuda.empty_cache to torch_npu.npu.empty_cache
+inference_propainter.py,452,452,MODIFY,change function torch.cuda.empty_cache to torch_npu.npu.empty_cache
+inference_propainter.py,476,476,MODIFY,change function torch.cuda.empty_cache to torch_npu.npu.empty_cache
+inference_propainter.py,24,26,INSERT,"['import torch.npu', ""if torch.npu.current_device() != DEVICE_ID:\n    torch.npu.set_device(f'npu:{DEVICE_ID}')""]"
+inference_propainter.py,26,29,INSERT,"['import os', 'DEVICE_ID= 0', ""if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n    DEVICE_ID= int(os.getenv('DEVICE_ID'))""]"
+inference_propainter.py,267,267,MODIFY,change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+inference_propainter.py,267,267,MODIFY,change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+inference_propainter.py,267,267,MODIFY,change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+inference_propainter.py,282,282,MODIFY,change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+inference_propainter.py,291,291,MODIFY,change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+inference_propainter.py,221,221,MODIFY,change the arg at position 0 of function torch.device to f'npu:{DEVICE_ID}'
+inference_propainter.py,323,323,MODIFY,change module cuda to npu
+inference_propainter.py,330,330,MODIFY,change module cuda to npu
+inference_propainter.py,360,360,MODIFY,change module cuda to npu
+inference_propainter.py,368,368,MODIFY,change module cuda to npu
+inference_propainter.py,395,395,MODIFY,change module cuda to npu
+inference_propainter.py,404,404,MODIFY,change module cuda to npu
+inference_propainter.py,452,452,MODIFY,change module cuda to npu
+inference_propainter.py,476,476,MODIFY,change module cuda to npu
+train.py,7,7,INSERT,import torch_npu
+train.py,90,90,MODIFY,change function torch.cuda.device_count to torch_npu.npu.device_count
+train.py,105,105,MODIFY,change function torch.cuda.device_count to torch_npu.npu.device_count
+train.py,60,60,MODIFY,change function torch.cuda.is_available to torch_npu.npu.is_available
+train.py,40,40,MODIFY,change function torch.cuda.set_device to torch_npu.npu.set_device
+train.py,28,30,INSERT,"['import torch.npu', ""if torch.npu.current_device() != DEVICE_ID:\n    torch.npu.set_device(f'npu:{DEVICE_ID}')""]"
+train.py,32,35,INSERT,"['import os', 'DEVICE_ID= 0', ""if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n    DEVICE_ID= int(os.getenv('DEVICE_ID'))""]"
+train.py,61,61,MODIFY,change the arg at position 0 of function torch.device to f'npu:{DEVICE_ID}'
+train.py,40,40,MODIFY,change module cuda to npu
+train.py,60,60,MODIFY,change module cuda to npu
+train.py,90,90,MODIFY,change module cuda to npu
+train.py,105,105,MODIFY,change module cuda to npu
+train.py,61,61,MODIFY,"replace string ""cuda:"" with ""npu:"""
+train.py,41,41,MODIFY,"replace string ""nccl"" with ""hccl"""
+RAFT/corr.py,1,1,INSERT,import torch_npu
+RAFT/corr.py,12,14,INSERT,"['import torch.npu', ""if torch.npu.current_device() != DEVICE_ID:\n    torch.npu.set_device(f'npu:{DEVICE_ID}')""]"
+RAFT/corr.py,63,66,INSERT,"['import os', 'DEVICE_ID= 0', ""if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n    DEVICE_ID= int(os.getenv('DEVICE_ID'))""]"
+RAFT/corr.py,39,39,MODIFY,change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+RAFT/datasets.py,4,4,INSERT,import torch_npu
+RAFT/datasets.py,102,104,INSERT,"['import torch.npu', ""if torch.npu.current_device() != DEVICE_ID:\n    torch.npu.set_device(f'npu:{DEVICE_ID}')""]"
+RAFT/datasets.py,121,124,INSERT,"['import os', 'DEVICE_ID= 0', ""if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n    DEVICE_ID= int(os.getenv('DEVICE_ID'))""]"
+RAFT/demo.py,7,7,INSERT,import torch_npu
+RAFT/demo.py,18,20,INSERT,"['import torch.npu', ""if torch.npu.current_device() != DEVICE_ID:\n    torch.npu.set_device(f'npu:{DEVICE_ID}')""]"
+RAFT/demo.py,24,27,INSERT,"['import os', 'DEVICE_ID= 0', ""if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n    DEVICE_ID= int(os.getenv('DEVICE_ID'))""]"
+RAFT/demo.py,30,30,MODIFY,change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+RAFT/demo.py,55,55,MODIFY,change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+RAFT/demo.py,76,76,MODIFY,change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+RAFT/demo.py,16,16,MODIFY,"replace string ""cuda"" with ""npu"""
+RAFT/extractor.py,1,1,INSERT,import torch_npu
+RAFT/extractor.py,60,62,INSERT,"['import torch.npu', ""if torch.npu.current_device() != DEVICE_ID:\n    torch.npu.set_device(f'npu:{DEVICE_ID}')""]"
+RAFT/extractor.py,118,121,INSERT,"['import os', 'DEVICE_ID= 0', ""if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n    DEVICE_ID= int(os.getenv('DEVICE_ID'))""]"
+RAFT/raft.py,2,2,INSERT,import torch_npu
+RAFT/raft.py,100,100,MODIFY,change function torch.cuda.amp.autocast to torch_npu.npu.amp.autocast
+RAFT/raft.py,112,112,MODIFY,change function torch.cuda.amp.autocast to torch_npu.npu.amp.autocast
+RAFT/raft.py,129,129,MODIFY,change function torch.cuda.amp.autocast to torch_npu.npu.amp.autocast
+RAFT/raft.py,24,26,INSERT,"['import torch.npu', ""if torch.npu.current_device() != DEVICE_ID:\n    torch.npu.set_device(f'npu:{DEVICE_ID}')""]"
+RAFT/raft.py,24,27,INSERT,"['import os', 'DEVICE_ID= 0', ""if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n    DEVICE_ID= int(os.getenv('DEVICE_ID'))""]"
+RAFT/raft.py,67,67,MODIFY,change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+RAFT/raft.py,68,68,MODIFY,change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+RAFT/raft.py,12,12,MODIFY,change module cuda to npu
+RAFT/update.py,1,1,INSERT,import torch_npu
+RAFT/update.py,16,18,INSERT,"['import torch.npu', ""if torch.npu.current_device() != DEVICE_ID:\n    torch.npu.set_device(f'npu:{DEVICE_ID}')""]"
+RAFT/update.py,33,36,INSERT,"['import os', 'DEVICE_ID= 0', ""if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n    DEVICE_ID= int(os.getenv('DEVICE_ID'))""]"
+RAFT/utils/augmentor.py,10,10,INSERT,import torch_npu
+RAFT/utils/augmentor.py,7,9,INSERT,"['import torch.npu', ""if torch.npu.current_device() != DEVICE_ID:\n    torch.npu.set_device(f'npu:{DEVICE_ID}')""]"
+RAFT/utils/augmentor.py,8,11,INSERT,"['import os', 'DEVICE_ID= 0', ""if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n    DEVICE_ID= int(os.getenv('DEVICE_ID'))""]"
+RAFT/utils/flow_viz.py,20,23,INSERT,"['import os', 'DEVICE_ID= 0', ""if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n    DEVICE_ID= int(os.getenv('DEVICE_ID'))""]"
+RAFT/utils/flow_viz_pt.py,2,2,INSERT,import torch_npu
+RAFT/utils/flow_viz_pt.py,6,8,INSERT,"['import torch.npu', ""if torch.npu.current_device() != DEVICE_ID:\n    torch.npu.set_device(f'npu:{DEVICE_ID}')""]"
+RAFT/utils/flow_viz_pt.py,39,42,INSERT,"['import os', 'DEVICE_ID= 0', ""if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n    DEVICE_ID= int(os.getenv('DEVICE_ID'))""]"
+RAFT/utils/flow_viz_pt.py,53,53,MODIFY,change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+RAFT/utils/flow_viz_pt.py,52,52,MODIFY,"change the arg at position 2 of function torch.zeros to f'npu:{device}' if isinstance(device, int) else device"
+RAFT/utils/frame_utils.py,7,10,INSERT,"['import os', 'DEVICE_ID= 0', ""if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n    DEVICE_ID= int(os.getenv('DEVICE_ID'))""]"
+RAFT/utils/utils.py,1,1,INSERT,import torch_npu
+RAFT/utils/utils.py,26,28,INSERT,"['import torch.npu', ""if torch.npu.current_device() != DEVICE_ID:\n    torch.npu.set_device(f'npu:{DEVICE_ID}')""]"
+RAFT/utils/utils.py,57,60,INSERT,"['import os', 'DEVICE_ID= 0', ""if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n    DEVICE_ID= int(os.getenv('DEVICE_ID'))""]"
+core/dataset.py,9,9,INSERT,import torch_npu
+core/dataset.py,141,143,INSERT,"['import torch.npu', ""if torch.npu.current_device() != DEVICE_ID:\n    torch.npu.set_device(f'npu:{DEVICE_ID}')""]"
+core/dataset.py,141,144,INSERT,"['import os', 'DEVICE_ID= 0', ""if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n    DEVICE_ID= int(os.getenv('DEVICE_ID'))""]"
+core/dist.py,2,2,INSERT,import torch_npu
+core/dist.py,14,14,MODIFY,change function torch.cuda.device_count to torch_npu.npu.device_count
+core/dist.py,17,19,INSERT,"['import torch.npu', ""if torch.npu.current_device() != DEVICE_ID:\n    torch.npu.set_device(f'npu:{DEVICE_ID}')""]"
+core/dist.py,29,32,INSERT,"['import os', 'DEVICE_ID= 0', ""if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n    DEVICE_ID= int(os.getenv('DEVICE_ID'))""]"
+core/dist.py,14,14,MODIFY,change module cuda to npu
+core/loss.py,1,1,INSERT,import torch_npu
+core/loss.py,116,118,INSERT,"['import torch.npu', ""if torch.npu.current_device() != DEVICE_ID:\n    torch.npu.set_device(f'npu:{DEVICE_ID}')""]"
+core/loss.py,144,147,INSERT,"['import os', 'DEVICE_ID= 0', ""if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n    DEVICE_ID= int(os.getenv('DEVICE_ID'))""]"
+core/lr_scheduler.py,6,6,INSERT,import torch_npu
+core/lr_scheduler.py,50,52,INSERT,"['import torch.npu', ""if torch.npu.current_device() != DEVICE_ID:\n    torch.npu.set_device(f'npu:{DEVICE_ID}')""]"
+core/lr_scheduler.py,68,71,INSERT,"['import os', 'DEVICE_ID= 0', ""if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n    DEVICE_ID= int(os.getenv('DEVICE_ID'))""]"
+core/metrics.py,5,5,INSERT,import torch_npu
+core/metrics.py,20,22,INSERT,"['import torch.npu', ""if torch.npu.current_device() != DEVICE_ID:\n    torch.npu.set_device(f'npu:{DEVICE_ID}')""]"
+core/metrics.py,39,42,INSERT,"['import os', 'DEVICE_ID= 0', ""if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n    DEVICE_ID= int(os.getenv('DEVICE_ID'))""]"
+core/metrics.py,66,66,MODIFY,change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+core/metrics.py,75,75,MODIFY,change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+core/metrics.py,76,76,MODIFY,change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+core/metrics.py,66,66,MODIFY,change the arg at position 0 of function torch.device to f'npu:{DEVICE_ID}'
+core/metrics.py,66,66,MODIFY,"replace string ""cuda:"" with ""npu:"""
+core/prefetch_dataloader.py,3,3,INSERT,import torch_npu
+core/prefetch_dataloader.py,118,118,MODIFY,change function torch.cuda.current_stream to torch_npu.npu.current_stream
+core/prefetch_dataloader.py,112,112,MODIFY,change function torch.cuda.stream to torch_npu.npu.stream
+core/prefetch_dataloader.py,101,101,MODIFY,change function torch.cuda.Stream to torch_npu.npu.Stream
+core/prefetch_dataloader.py,40,42,INSERT,"['import torch.npu', ""if torch.npu.current_device() != DEVICE_ID:\n    torch.npu.set_device(f'npu:{DEVICE_ID}')""]"
+core/prefetch_dataloader.py,63,66,INSERT,"['import os', 'DEVICE_ID= 0', ""if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n    DEVICE_ID= int(os.getenv('DEVICE_ID'))""]"
+core/prefetch_dataloader.py,115,115,MODIFY,change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+core/prefetch_dataloader.py,102,102,MODIFY,change the arg at position 0 of function torch.device to f'npu:{DEVICE_ID}'
+core/prefetch_dataloader.py,101,101,MODIFY,change module cuda to npu
+core/prefetch_dataloader.py,112,112,MODIFY,change module cuda to npu
+core/prefetch_dataloader.py,118,118,MODIFY,change module cuda to npu
+core/prefetch_dataloader.py,102,102,MODIFY,"replace string ""cuda"" with ""npu"""
+core/trainer.py,7,7,INSERT,import torch_npu
+core/trainer.py,26,28,INSERT,"['import torch.npu', ""if torch.npu.current_device() != DEVICE_ID:\n    torch.npu.set_device(f'npu:{DEVICE_ID}')""]"
+core/trainer.py,26,29,INSERT,"['import os', 'DEVICE_ID= 0', ""if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n    DEVICE_ID= int(os.getenv('DEVICE_ID'))""]"
+core/trainer.py,58,58,MODIFY,change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+core/trainer.py,68,68,MODIFY,change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+core/trainer.py,78,78,MODIFY,change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+core/trainer.py,87,87,MODIFY,change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+core/trainer.py,97,97,MODIFY,change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+core/trainer.py,357,357,MODIFY,change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+core/trainer.py,357,357,MODIFY,change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+core/trainer.py,369,369,MODIFY,change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+core/trainer.py,369,369,MODIFY,change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+core/trainer.py,233,233,MODIFY,change the arg at position 1 of function torch.load to f'npu:{DEVICE_ID}'
+core/trainer.py,236,236,MODIFY,change the arg at position 1 of function torch.load to f'npu:{DEVICE_ID}'
+core/trainer.py,239,239,MODIFY,change the arg at position 1 of function torch.load to f'npu:{DEVICE_ID}'
+core/trainer.py,254,254,MODIFY,change the arg at position 1 of function torch.load to f'npu:{DEVICE_ID}'
+core/trainer.py,260,260,MODIFY,change the arg at position 1 of function torch.load to f'npu:{DEVICE_ID}'
+core/trainer.py,263,263,MODIFY,change the arg at position 1 of function torch.load to f'npu:{DEVICE_ID}'
+core/trainer_flow_w_edge.py,7,7,INSERT,import torch_npu
+core/trainer_flow_w_edge.py,26,28,INSERT,"['import torch.npu', ""if torch.npu.current_device() != DEVICE_ID:\n    torch.npu.set_device(f'npu:{DEVICE_ID}')""]"
+core/trainer_flow_w_edge.py,26,29,INSERT,"['import os', 'DEVICE_ID= 0', ""if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n    DEVICE_ID= int(os.getenv('DEVICE_ID'))""]"
+core/trainer_flow_w_edge.py,66,66,MODIFY,change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+core/trainer_flow_w_edge.py,282,282,MODIFY,change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+core/trainer_flow_w_edge.py,282,282,MODIFY,change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+core/trainer_flow_w_edge.py,294,294,MODIFY,change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+core/trainer_flow_w_edge.py,294,294,MODIFY,change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+core/trainer_flow_w_edge.py,167,167,MODIFY,change the arg at position 1 of function torch.load to f'npu:{DEVICE_ID}'
+core/trainer_flow_w_edge.py,171,171,MODIFY,change the arg at position 1 of function torch.load to f'npu:{DEVICE_ID}'
+core/utils.py,10,10,INSERT,import torch_npu
+core/utils.py,33,35,INSERT,"['import torch.npu', ""if torch.npu.current_device() != DEVICE_ID:\n    torch.npu.set_device(f'npu:{DEVICE_ID}')""]"
+core/utils.py,60,63,INSERT,"['import os', 'DEVICE_ID= 0', ""if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n    DEVICE_ID= int(os.getenv('DEVICE_ID'))""]"
+model/misc.py,5,5,INSERT,import torch_npu
+model/misc.py,63,63,MODIFY,change function torch.cuda.is_available to torch_npu.npu.is_available
+model/misc.py,76,76,MODIFY,change function torch.cuda.is_available to torch_npu.npu.is_available
+model/misc.py,17,19,INSERT,"['import torch.npu', ""if torch.npu.current_device() != DEVICE_ID:\n    torch.npu.set_device(f'npu:{DEVICE_ID}')""]"
+model/misc.py,18,21,INSERT,"['import os', 'DEVICE_ID= 0', ""if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n    DEVICE_ID= int(os.getenv('DEVICE_ID'))""]"
+model/misc.py,75,75,MODIFY,change the arg at position 0 of function torch.device to f'npu:{DEVICE_ID}'
+model/misc.py,76,76,MODIFY,change the arg at position 0 of function torch.device to f'npu:{DEVICE_ID}'
+model/misc.py,63,63,MODIFY,change module cuda to npu
+model/misc.py,76,76,MODIFY,change module cuda to npu
+model/misc.py,84,84,MODIFY,change module cuda to npu
+model/misc.py,85,85,MODIFY,change module cuda to npu
+model/misc.py,76,76,MODIFY,"replace string ""cuda"" with ""npu"""
+model/propainter.py,4,4,INSERT,import torch_npu
+model/propainter.py,22,24,INSERT,"['import torch.npu', ""if torch.npu.current_device() != DEVICE_ID:\n    torch.npu.set_device(f'npu:{DEVICE_ID}')""]"
+model/propainter.py,34,37,INSERT,"['import os', 'DEVICE_ID= 0', ""if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n    DEVICE_ID= int(os.getenv('DEVICE_ID'))""]"
+model/propainter.py,30,30,MODIFY,change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+model/propainter.py,102,102,MODIFY,change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+model/recurrent_flow_completion.py,1,1,INSERT,import torch_npu
+model/recurrent_flow_completion.py,46,48,INSERT,"['import torch.npu', ""if torch.npu.current_device() != DEVICE_ID:\n    torch.npu.set_device(f'npu:{DEVICE_ID}')""]"
+model/recurrent_flow_completion.py,127,130,INSERT,"['import os', 'DEVICE_ID= 0', ""if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n    DEVICE_ID= int(os.getenv('DEVICE_ID'))""]"
+model/vgg_arch.py,2,2,INSERT,import torch_npu
+model/vgg_arch.py,8,10,INSERT,"['import torch.npu', ""if torch.npu.current_device() != DEVICE_ID:\n    torch.npu.set_device(f'npu:{DEVICE_ID}')""]"
+model/vgg_arch.py,34,37,INSERT,"['import os', 'DEVICE_ID= 0', ""if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n    DEVICE_ID= int(os.getenv('DEVICE_ID'))""]"
+model/vgg_arch.py,101,101,MODIFY,change the arg at position 1 of function torch.load to f'npu:{DEVICE_ID}'
+model/canny/canny_filter.py,4,4,INSERT,import torch_npu
+model/canny/canny_filter.py,38,40,INSERT,"['import torch.npu', ""if torch.npu.current_device() != DEVICE_ID:\n    torch.npu.set_device(f'npu:{DEVICE_ID}')""]"
+model/canny/canny_filter.py,178,181,INSERT,"['import os', 'DEVICE_ID= 0', ""if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n    DEVICE_ID= int(os.getenv('DEVICE_ID'))""]"
+model/canny/canny_filter.py,27,27,MODIFY,change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+model/canny/canny_filter.py,157,157,MODIFY,"change the arg at position 1 of function torch.ones to f'npu:{edges.device}' if isinstance(edges.device, int) else edges.device"
+model/canny/canny_filter.py,19,19,MODIFY,"change the arg at position 1 of function torch.tensor to f'npu:{image.device}' if isinstance(image.device, int) else image.device"
+model/canny/canny_filter.py,22,22,MODIFY,"change the arg at position 1 of function torch.tensor to f'npu:{image.device}' if isinstance(image.device, int) else image.device"
+model/canny/filter.py,3,3,INSERT,import torch_npu
+model/canny/filter.py,32,34,INSERT,"['import torch.npu', ""if torch.npu.current_device() != DEVICE_ID:\n    torch.npu.set_device(f'npu:{DEVICE_ID}')""]"
+model/canny/filter.py,135,138,INSERT,"['import os', 'DEVICE_ID= 0', ""if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n    DEVICE_ID= int(os.getenv('DEVICE_ID'))""]"
+model/canny/filter.py,106,106,MODIFY,change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+model/canny/filter.py,268,268,MODIFY,change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+model/canny/gaussian.py,3,3,INSERT,import torch_npu
+model/canny/gaussian.py,56,58,INSERT,"['import torch.npu', ""if torch.npu.current_device() != DEVICE_ID:\n    torch.npu.set_device(f'npu:{DEVICE_ID}')""]"
+model/canny/gaussian.py,56,59,INSERT,"['import os', 'DEVICE_ID= 0', ""if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n    DEVICE_ID= int(os.getenv('DEVICE_ID'))""]"
+model/canny/kernels.py,5,5,INSERT,import torch_npu
+model/canny/kernels.py,16,18,INSERT,"['import torch.npu', ""if torch.npu.current_device() != DEVICE_ID:\n    torch.npu.set_device(f'npu:{DEVICE_ID}')""]"
+model/canny/kernels.py,28,31,INSERT,"['import os', 'DEVICE_ID= 0', ""if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n    DEVICE_ID= int(os.getenv('DEVICE_ID'))""]"
+model/canny/kernels.py,193,193,MODIFY,change the arg at position 0 of function torch.device to f'npu:{DEVICE_ID}'
+model/canny/kernels.py,219,219,MODIFY,change the arg at position 0 of function torch.device to f'npu:{DEVICE_ID}'
+model/canny/kernels.py,318,318,MODIFY,change the arg at position 0 of function torch.device to f'npu:{DEVICE_ID}'
+model/canny/kernels.py,604,604,MODIFY,change the arg at position 0 of function torch.device to f'npu:{DEVICE_ID}'
+model/canny/kernels.py,623,623,MODIFY,change the arg at position 0 of function torch.device to f'npu:{DEVICE_ID}'
+model/canny/kernels.py,642,642,MODIFY,change the arg at position 0 of function torch.device to f'npu:{DEVICE_ID}'
+model/canny/kernels.py,672,672,MODIFY,change the arg at position 0 of function torch.device to f'npu:{DEVICE_ID}'
+model/canny/kernels.py,20,20,MODIFY,"change the arg at position 1 of function torch.arange to f'npu:{device}' if isinstance(device, int) else device"
+model/canny/kernels.py,667,667,MODIFY,"change the arg at position 1 of function torch.arange to f'npu:{device}' if isinstance(device, int) else device"
+model/canny/kernels.py,88,88,MODIFY,"change the arg at position 1 of function torch.tensor to f'npu:{device}' if isinstance(device, int) else device"
+model/canny/kernels.py,89,89,MODIFY,"change the arg at position 1 of function torch.tensor to f'npu:{device}' if isinstance(device, int) else device"
+model/canny/kernels.py,90,90,MODIFY,"change the arg at position 1 of function torch.tensor to f'npu:{device}' if isinstance(device, int) else device"
+model/canny/kernels.py,195,215,MODIFY,"change the arg at position 1 of function torch.tensor to f'npu:{device}' if isinstance(device, int) else device"
+model/canny/kernels.py,221,256,MODIFY,"change the arg at position 1 of function torch.tensor to f'npu:{device}' if isinstance(device, int) else device"
+model/canny/kernels.py,606,619,MODIFY,"change the arg at position 1 of function torch.tensor to f'npu:{device}' if isinstance(device, int) else device"
+model/canny/kernels.py,625,638,MODIFY,"change the arg at position 1 of function torch.tensor to f'npu:{device}' if isinstance(device, int) else device"
+model/canny/kernels.py,35,35,MODIFY,"change the arg at position 2 of function torch.as_tensor to f'npu:{device}' if isinstance(device, int) else device"
+model/canny/kernels.py,113,113,MODIFY,"change the arg at position 2 of function torch.as_tensor to f'npu:{device}' if isinstance(device, int) else device"
+model/canny/sobel.py,1,1,INSERT,import torch_npu
+model/canny/sobel.py,58,60,INSERT,"['import torch.npu', ""if torch.npu.current_device() != DEVICE_ID:\n    torch.npu.set_device(f'npu:{DEVICE_ID}')""]"
+model/canny/sobel.py,122,125,INSERT,"['import os', 'DEVICE_ID= 0', ""if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n    DEVICE_ID= int(os.getenv('DEVICE_ID'))""]"
+model/canny/sobel.py,44,44,MODIFY,change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+model/canny/sobel.py,100,100,MODIFY,change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+model/canny/sobel.py,90,90,MODIFY,"change the arg at position 6 of function torch.empty to f'npu:{dev}' if isinstance(dev, int) else dev"
+model/modules/base_module.py,1,1,INSERT,import torch_npu
+model/modules/base_module.py,64,66,INSERT,"['import torch.npu', ""if torch.npu.current_device() != DEVICE_ID:\n    torch.npu.set_device(f'npu:{DEVICE_ID}')""]"
+model/modules/base_module.py,94,97,INSERT,"['import os', 'DEVICE_ID= 0', ""if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n    DEVICE_ID= int(os.getenv('DEVICE_ID'))""]"
+model/modules/deformconv.py,1,1,INSERT,import torch_npu
+model/modules/deformconv.py,7,9,INSERT,"['import torch.npu', ""if torch.npu.current_device() != DEVICE_ID:\n    torch.npu.set_device(f'npu:{DEVICE_ID}')""]"
+model/modules/deformconv.py,7,10,INSERT,"['import os', 'DEVICE_ID= 0', ""if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n    DEVICE_ID= int(os.getenv('DEVICE_ID'))""]"
+model/modules/flow_comp_raft.py,2,2,INSERT,import torch_npu
+model/modules/flow_comp_raft.py,27,29,INSERT,"['import torch.npu', ""if torch.npu.current_device() != DEVICE_ID:\n    torch.npu.set_device(f'npu:{DEVICE_ID}')""]"
+model/modules/flow_comp_raft.py,59,62,INSERT,"['import os', 'DEVICE_ID= 0', ""if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n    DEVICE_ID= int(os.getenv('DEVICE_ID'))""]"
+model/modules/flow_comp_raft.py,22,22,MODIFY,change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+model/modules/flow_comp_raft.py,73,73,MODIFY,change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+model/modules/flow_comp_raft.py,79,79,MODIFY,change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+model/modules/flow_comp_raft.py,123,123,MODIFY,change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+model/modules/flow_comp_raft.py,134,134,MODIFY,change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+model/modules/flow_comp_raft.py,10,10,MODIFY,"replace string ""cuda"" with ""npu"""
+model/modules/flow_comp_raft.py,29,29,MODIFY,"replace string ""cuda"" with ""npu"""
+model/modules/flow_loss_utils.py,1,1,INSERT,import torch_npu
+model/modules/flow_loss_utils.py,62,64,INSERT,"['import torch.npu', ""if torch.npu.current_device() != DEVICE_ID:\n    torch.npu.set_device(f'npu:{DEVICE_ID}')""]"
+model/modules/flow_loss_utils.py,66,69,INSERT,"['import os', 'DEVICE_ID= 0', ""if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n    DEVICE_ID= int(os.getenv('DEVICE_ID'))""]"
+model/modules/flow_loss_utils.py,95,95,MODIFY,change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+model/modules/flow_loss_utils.py,31,31,MODIFY,"change the arg at position 2 of function torch.arange to f'npu:{device}' if isinstance(device, int) else device"
+model/modules/flow_loss_utils.py,31,31,MODIFY,"change the arg at position 2 of function torch.arange to f'npu:{device}' if isinstance(device, int) else device"
+model/modules/sparse_transformer.py,3,3,INSERT,import torch_npu
+model/modules/sparse_transformer.py,34,36,INSERT,"['import torch.npu', ""if torch.npu.current_device() != DEVICE_ID:\n    torch.npu.set_device(f'npu:{DEVICE_ID}')""]"
+model/modules/sparse_transformer.py,64,67,INSERT,"['import os', 'DEVICE_ID= 0', ""if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n    DEVICE_ID= int(os.getenv('DEVICE_ID'))""]"
+model/modules/spectral_norm.py,4,4,INSERT,import torch_npu
+model/modules/spectral_norm.py,161,163,INSERT,"['import torch.npu', ""if torch.npu.current_device() != DEVICE_ID:\n    torch.npu.set_device(f'npu:{DEVICE_ID}')""]"
+model/modules/spectral_norm.py,192,195,INSERT,"['import os', 'DEVICE_ID= 0', ""if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n    DEVICE_ID= int(os.getenv('DEVICE_ID'))""]"
+scripts/compute_flow.py,9,9,INSERT,import torch_npu
+scripts/compute_flow.py,3,5,INSERT,"['import torch.npu', ""if torch.npu.current_device() != DEVICE_ID:\n    torch.npu.set_device(f'npu:{DEVICE_ID}')""]"
+scripts/compute_flow.py,5,8,INSERT,"['import os', 'DEVICE_ID= 0', ""if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n    DEVICE_ID= int(os.getenv('DEVICE_ID'))""]"
+scripts/compute_flow.py,35,35,MODIFY,change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+scripts/compute_flow.py,72,72,MODIFY,change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+scripts/compute_flow.py,73,73,MODIFY,change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+scripts/compute_flow.py,22,22,MODIFY,"replace string ""cuda"" with ""npu"""
+scripts/compute_flow.py,42,42,MODIFY,"replace string ""cuda"" with ""npu"""
+scripts/evaluate_flow_completion.py,11,11,INSERT,import torch_npu
+scripts/evaluate_flow_completion.py,66,66,MODIFY,change function torch.cuda.is_available to torch_npu.npu.is_available
+scripts/evaluate_flow_completion.py,113,113,MODIFY,change function torch.cuda.synchronize to torch_npu.npu.synchronize
+scripts/evaluate_flow_completion.py,135,135,MODIFY,change function torch.cuda.synchronize to torch_npu.npu.synchronize
+scripts/evaluate_flow_completion.py,3,5,INSERT,"['import torch.npu', ""if torch.npu.current_device() != DEVICE_ID:\n    torch.npu.set_device(f'npu:{DEVICE_ID}')""]"
+scripts/evaluate_flow_completion.py,5,8,INSERT,"['import os', 'DEVICE_ID= 0', ""if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n    DEVICE_ID= int(os.getenv('DEVICE_ID'))""]"
+scripts/evaluate_flow_completion.py,72,72,MODIFY,change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+scripts/evaluate_flow_completion.py,88,88,MODIFY,change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+scripts/evaluate_flow_completion.py,93,93,MODIFY,change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+scripts/evaluate_flow_completion.py,93,93,MODIFY,change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+scripts/evaluate_flow_completion.py,66,66,MODIFY,change the arg at position 0 of function torch.device to f'npu:{DEVICE_ID}'
+scripts/evaluate_flow_completion.py,66,66,MODIFY,change module cuda to npu
+scripts/evaluate_flow_completion.py,113,113,MODIFY,change module cuda to npu
+scripts/evaluate_flow_completion.py,135,135,MODIFY,change module cuda to npu
+scripts/evaluate_flow_completion.py,66,66,MODIFY,"replace string ""cuda:"" with ""npu:"""
+scripts/evaluate_propainter.py,10,10,INSERT,import torch_npu
+scripts/evaluate_propainter.py,51,51,MODIFY,change function torch.cuda.is_available to torch_npu.npu.is_available
+scripts/evaluate_propainter.py,100,100,MODIFY,change function torch.cuda.synchronize to torch_npu.npu.synchronize
+scripts/evaluate_propainter.py,181,181,MODIFY,change function torch.cuda.synchronize to torch_npu.npu.synchronize
+scripts/evaluate_propainter.py,89,89,MODIFY,change function torch.cuda.empty_cache to torch_npu.npu.empty_cache
+scripts/evaluate_propainter.py,139,139,MODIFY,change function torch.cuda.empty_cache to torch_npu.npu.empty_cache
+scripts/evaluate_propainter.py,3,5,INSERT,"['import torch.npu', ""if torch.npu.current_device() != DEVICE_ID:\n    torch.npu.set_device(f'npu:{DEVICE_ID}')""]"
+scripts/evaluate_propainter.py,5,8,INSERT,"['import os', 'DEVICE_ID= 0', ""if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n    DEVICE_ID= int(os.getenv('DEVICE_ID'))""]"
+scripts/evaluate_propainter.py,57,57,MODIFY,change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+scripts/evaluate_propainter.py,60,60,MODIFY,change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+scripts/evaluate_propainter.py,97,97,MODIFY,change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+scripts/evaluate_propainter.py,97,97,MODIFY,change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+scripts/evaluate_propainter.py,106,106,MODIFY,change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+scripts/evaluate_propainter.py,106,106,MODIFY,change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+scripts/evaluate_propainter.py,51,51,MODIFY,change the arg at position 0 of function torch.device to f'npu:{DEVICE_ID}'
+scripts/evaluate_propainter.py,51,51,MODIFY,change module cuda to npu
+scripts/evaluate_propainter.py,89,89,MODIFY,change module cuda to npu
+scripts/evaluate_propainter.py,100,100,MODIFY,change module cuda to npu
+scripts/evaluate_propainter.py,139,139,MODIFY,change module cuda to npu
+scripts/evaluate_propainter.py,181,181,MODIFY,change module cuda to npu
+scripts/evaluate_propainter.py,51,51,MODIFY,"replace string ""cuda:"" with ""npu:"""
+utils/download_util.py,4,4,INSERT,import torch_npu
+utils/download_util.py,25,27,INSERT,"['import torch.npu', ""if torch.npu.current_device() != DEVICE_ID:\n    torch.npu.set_device(f'npu:{DEVICE_ID}')""]"
+utils/download_util.py,55,58,INSERT,"['import os', 'DEVICE_ID= 0', ""if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n    DEVICE_ID= int(os.getenv('DEVICE_ID'))""]"
+utils/file_client.py,4,7,INSERT,"['import os', 'DEVICE_ID= 0', ""if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n    DEVICE_ID= int(os.getenv('DEVICE_ID'))""]"
+utils/flow_util.py,4,4,INSERT,import torch_npu
+utils/flow_util.py,13,15,INSERT,"['import torch.npu', ""if torch.npu.current_device() != DEVICE_ID:\n    torch.npu.set_device(f'npu:{DEVICE_ID}')""]"
+utils/flow_util.py,21,24,INSERT,"['import os', 'DEVICE_ID= 0', ""if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n    DEVICE_ID= int(os.getenv('DEVICE_ID'))""]"
+utils/img_util.py,5,5,INSERT,import torch_npu
+utils/img_util.py,38,40,INSERT,"['import torch.npu', ""if torch.npu.current_device() != DEVICE_ID:\n    torch.npu.set_device(f'npu:{DEVICE_ID}')""]"
+utils/img_util.py,97,100,INSERT,"['import os', 'DEVICE_ID= 0', ""if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n    DEVICE_ID= int(os.getenv('DEVICE_ID'))""]"
+web-demos/hugging_face/app.py,39,39,INSERT,import torch_npu
+web-demos/hugging_face/app.py,7,9,INSERT,"['import torch.npu', ""if torch.npu.current_device() != DEVICE_ID:\n    torch.npu.set_device(f'npu:{DEVICE_ID}')""]"
+web-demos/hugging_face/app.py,8,11,INSERT,"['import os', 'DEVICE_ID= 0', ""if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n    DEVICE_ID= int(os.getenv('DEVICE_ID'))""]"
+web-demos/hugging_face/sam2_segmenter.py,10,10,INSERT,import torch_npu
+web-demos/hugging_face/sam2_segmenter.py,33,33,MODIFY,change function torch.cuda.is_available to torch_npu.npu.is_available
+web-demos/hugging_face/sam2_segmenter.py,50,50,MODIFY,change function torch.cuda.empty_cache to torch_npu.npu.empty_cache
+web-demos/hugging_face/sam2_segmenter.py,13,15,INSERT,"['import torch.npu', ""if torch.npu.current_device() != DEVICE_ID:\n    torch.npu.set_device(f'npu:{DEVICE_ID}')""]"
+web-demos/hugging_face/sam2_segmenter.py,20,23,INSERT,"['import os', 'DEVICE_ID= 0', ""if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n    DEVICE_ID= int(os.getenv('DEVICE_ID'))""]"
+web-demos/hugging_face/sam2_segmenter.py,32,34,MODIFY,change the arg at position 0 of function torch.device to f'npu:{DEVICE_ID}'
+web-demos/hugging_face/sam2_segmenter.py,192,192,MODIFY,change the arg at position 0 of function torch.device to f'npu:{DEVICE_ID}'
+web-demos/hugging_face/sam2_segmenter.py,33,33,MODIFY,change module cuda to npu
+web-demos/hugging_face/sam2_segmenter.py,50,50,MODIFY,change module cuda to npu
+web-demos/hugging_face/sam2_segmenter.py,54,54,MODIFY,change module cuda to npu
+web-demos/hugging_face/sam2_segmenter.py,33,33,MODIFY,"replace string ""cuda"" with ""npu"""
+web-demos/hugging_face/sam2_segmenter.py,49,49,MODIFY,"replace string ""cuda"" with ""npu"""
+web-demos/hugging_face/sam2_segmenter.py,53,53,MODIFY,"replace string ""cuda"" with ""npu"""
+web-demos/hugging_face/sam2_segmenter.py,55,55,MODIFY,"replace string ""cuda"" with ""npu"""
+web-demos/hugging_face/sam2_segmenter.py,93,93,MODIFY,"replace string ""cuda"" with ""npu"""
+web-demos/hugging_face/sam2_segmenter.py,193,193,MODIFY,"replace string ""cuda"" with ""npu"""
+web-demos/hugging_face/inpainter/base_inpainter.py,10,10,INSERT,import torch_npu
+web-demos/hugging_face/inpainter/base_inpainter.py,258,258,MODIFY,change function torch.cuda.empty_cache to torch_npu.npu.empty_cache
+web-demos/hugging_face/inpainter/base_inpainter.py,266,266,MODIFY,change function torch.cuda.empty_cache to torch_npu.npu.empty_cache
+web-demos/hugging_face/inpainter/base_inpainter.py,294,294,MODIFY,change function torch.cuda.empty_cache to torch_npu.npu.empty_cache
+web-demos/hugging_face/inpainter/base_inpainter.py,303,303,MODIFY,change function torch.cuda.empty_cache to torch_npu.npu.empty_cache
+web-demos/hugging_face/inpainter/base_inpainter.py,332,332,MODIFY,change function torch.cuda.empty_cache to torch_npu.npu.empty_cache
+web-demos/hugging_face/inpainter/base_inpainter.py,341,341,MODIFY,change function torch.cuda.empty_cache to torch_npu.npu.empty_cache
+web-demos/hugging_face/inpainter/base_inpainter.py,388,388,MODIFY,change function torch.cuda.empty_cache to torch_npu.npu.empty_cache
+web-demos/hugging_face/inpainter/base_inpainter.py,22,24,INSERT,"['import torch.npu', ""if torch.npu.current_device() != DEVICE_ID:\n    torch.npu.set_device(f'npu:{DEVICE_ID}')""]"
+web-demos/hugging_face/inpainter/base_inpainter.py,29,32,INSERT,"['import os', 'DEVICE_ID= 0', ""if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n    DEVICE_ID= int(os.getenv('DEVICE_ID'))""]"
+web-demos/hugging_face/inpainter/base_inpainter.py,177,177,MODIFY,change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+web-demos/hugging_face/inpainter/base_inpainter.py,183,183,MODIFY,change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+web-demos/hugging_face/inpainter/base_inpainter.py,228,228,MODIFY,change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+web-demos/hugging_face/inpainter/base_inpainter.py,228,228,MODIFY,change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+web-demos/hugging_face/inpainter/base_inpainter.py,228,228,MODIFY,change the arg at position 0 of function to to f'npu:{DEVICE_ID}'
+web-demos/hugging_face/inpainter/base_inpainter.py,166,166,MODIFY,change the arg at position 0 of function torch.device to f'npu:{DEVICE_ID}'
+web-demos/hugging_face/inpainter/base_inpainter.py,258,258,MODIFY,change module cuda to npu
+web-demos/hugging_face/inpainter/base_inpainter.py,266,266,MODIFY,change module cuda to npu
+web-demos/hugging_face/inpainter/base_inpainter.py,294,294,MODIFY,change module cuda to npu
+web-demos/hugging_face/inpainter/base_inpainter.py,303,303,MODIFY,change module cuda to npu
+web-demos/hugging_face/inpainter/base_inpainter.py,332,332,MODIFY,change module cuda to npu
+web-demos/hugging_face/inpainter/base_inpainter.py,341,341,MODIFY,change module cuda to npu
+web-demos/hugging_face/inpainter/base_inpainter.py,388,388,MODIFY,change module cuda to npu
+web-demos/hugging_face/inpainter/base_inpainter.py,167,167,MODIFY,"replace string ""cuda"" with ""npu"""
+web-demos/hugging_face/inpainter/base_inpainter.py,165,165,MODIFY,"replace string ""cuda:"" with ""npu:"""
+web-demos/hugging_face/tools/painter.py,3,3,INSERT,import torch_npu
+web-demos/hugging_face/tools/painter.py,102,104,INSERT,"['import torch.npu', ""if torch.npu.current_device() != DEVICE_ID:\n    torch.npu.set_device(f'npu:{DEVICE_ID}')""]"
+web-demos/hugging_face/tools/painter.py,103,106,INSERT,"['import os', 'DEVICE_ID= 0', ""if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):\n    DEVICE_ID= int(os.getenv('DEVICE_ID'))""]"

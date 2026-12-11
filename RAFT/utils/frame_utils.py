@@ -4,6 +4,10 @@ from os.path import *
 import re
 
 import cv2
+import os
+DEVICE_ID= 0
+if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):
+    DEVICE_ID= int(os.getenv('DEVICE_ID'))
 cv2.setNumThreads(0)
 cv2.ocl.setUseOpenCL(False)
 

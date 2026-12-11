@@ -7,6 +7,7 @@ import numpy as np
 import scipy.ndimage
 from PIL import Image
 from tqdm import tqdm
+import torch_npu
 
 import torch
 import torchvision
@@ -19,6 +20,13 @@ from core.utils import to_tensors
 from model.misc import get_device
 
 import warnings
+import torch.npu
+import os
+DEVICE_ID= 0
+if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):
+    DEVICE_ID= int(os.getenv('DEVICE_ID'))
+if torch.npu.current_device() != DEVICE_ID:
+    torch.npu.set_device(f'npu:{DEVICE_ID}')
 warnings.filterwarnings("ignore")
 
 pretrain_model_url = 'https://github.com/sczhou/ProPainter/releases/download/v0.1.0/'
@@ -218,7 +226,7 @@ if __name__ == '__main__':
 
     # Use fp16 precision during inference to reduce running memory cost
     use_half = True if args.fp16 else False 
-    if device == torch.device('cpu'):
+    if device == torch.device(f'npu:{DEVICE_ID}'):
         use_half = False
 
     frames, fps, size, video_name = read_frame_from_videos(args.video)
@@ -264,7 +272,7 @@ if __name__ == '__main__':
     frames = to_tensors()(frames).unsqueeze(0) * 2 - 1    
     flow_masks = to_tensors()(flow_masks).unsqueeze(0)
     masks_dilated = to_tensors()(masks_dilated).unsqueeze(0)
-    frames, flow_masks, masks_dilated = frames.to(device), flow_masks.to(device), masks_dilated.to(device)
+    frames, flow_masks, masks_dilated = frames.to(f'npu:{DEVICE_ID}'), flow_masks.to(f'npu:{DEVICE_ID}'), masks_dilated.to(f'npu:{DEVICE_ID}')
 
     
     ##############################################
@@ -279,7 +287,7 @@ if __name__ == '__main__':
     fix_flow_complete = RecurrentFlowCompleteNet(ckpt_path)
     for p in fix_flow_complete.parameters():
         p.requires_grad = False
-    fix_flow_complete.to(device)
+    fix_flow_complete.to(f'npu:{DEVICE_ID}')
     fix_flow_complete.eval()
 
 
@@ -288,7 +296,7 @@ if __name__ == '__main__':
     ##############################################
     ckpt_path = load_file_from_url(url=os.path.join(pretrain_model_url, 'ProPainter.pth'), 
                                     model_dir='weights', progress=True, file_name=None)
-    model = InpaintGenerator(model_path=ckpt_path).to(device)
+    model = InpaintGenerator(model_path=ckpt_path).to(f'npu:{DEVICE_ID}')
     model.eval()
 
     
@@ -320,14 +328,14 @@ if __name__ == '__main__':
                 
                 gt_flows_f_list.append(flows_f)
                 gt_flows_b_list.append(flows_b)
-                torch.cuda.empty_cache()
+                torch_npu.npu.empty_cache()
                 
             gt_flows_f = torch.cat(gt_flows_f_list, dim=1)
             gt_flows_b = torch.cat(gt_flows_b_list, dim=1)
             gt_flows_bi = (gt_flows_f, gt_flows_b)
         else:
             gt_flows_bi = fix_raft(frames, iters=args.raft_iter)
-            torch.cuda.empty_cache()
+            torch_npu.npu.empty_cache()
 
 
         if use_half:
@@ -357,7 +365,7 @@ if __name__ == '__main__':
 
                 pred_flows_f.append(pred_flows_bi_sub[0][:, pad_len_s:e_f-s_f-pad_len_e])
                 pred_flows_b.append(pred_flows_bi_sub[1][:, pad_len_s:e_f-s_f-pad_len_e])
-                torch.cuda.empty_cache()
+                torch_npu.npu.empty_cache()
                 
             pred_flows_f = torch.cat(pred_flows_f, dim=1)
             pred_flows_b = torch.cat(pred_flows_b, dim=1)
@@ -365,7 +373,7 @@ if __name__ == '__main__':
         else:
             pred_flows_bi, _ = fix_flow_complete.forward_bidirect_flow(gt_flows_bi, flow_masks)
             pred_flows_bi = fix_flow_complete.combine_flow(gt_flows_bi, pred_flows_bi, flow_masks)
-            torch.cuda.empty_cache()
+            torch_npu.npu.empty_cache()
             
 
         # ---- image propagation ----
@@ -392,7 +400,7 @@ if __name__ == '__main__':
                 
                 updated_frames.append(updated_frames_sub[:, pad_len_s:e_f-s_f-pad_len_e])
                 updated_masks.append(updated_masks_sub[:, pad_len_s:e_f-s_f-pad_len_e])
-                torch.cuda.empty_cache()
+                torch_npu.npu.empty_cache()
                 
             updated_frames = torch.cat(updated_frames, dim=1)
             updated_masks = torch.cat(updated_masks, dim=1)
@@ -401,7 +409,7 @@ if __name__ == '__main__':
             prop_imgs, updated_local_masks = model.img_propagation(masked_frames, pred_flows_bi, masks_dilated, 'nearest')
             updated_frames = frames * (1 - masks_dilated) + prop_imgs.view(b, t, 3, h, w) * masks_dilated
             updated_masks = updated_local_masks.view(b, t, 1, h, w)
-            torch.cuda.empty_cache()
+            torch_npu.npu.empty_cache()
             
     
     ori_frames = frames_inp
@@ -449,7 +457,7 @@ if __name__ == '__main__':
                     
                 comp_frames[idx] = comp_frames[idx].astype(np.uint8)
         
-        torch.cuda.empty_cache()
+        torch_npu.npu.empty_cache()
                 
     # save each frame
     if args.save_frames:
@@ -473,4 +481,4 @@ if __name__ == '__main__':
     
     print(f'\nAll results are saved in {save_root}')
     
-    torch.cuda.empty_cache()
+    torch_npu.npu.empty_cache()

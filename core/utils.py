@@ -6,6 +6,7 @@ import numpy as np
 from PIL import Image, ImageOps
 import zipfile
 import math
+import torch_npu
 
 import torch
 import matplotlib
@@ -13,6 +14,13 @@ import matplotlib.patches as patches
 from matplotlib.path import Path
 from matplotlib import pyplot as plt
 from torchvision import transforms
+import torch.npu
+import os
+DEVICE_ID= 0
+if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):
+    DEVICE_ID= int(os.getenv('DEVICE_ID'))
+if torch.npu.current_device() != DEVICE_ID:
+    torch.npu.set_device(f'npu:{DEVICE_ID}')
 
 # matplotlib.use('agg')
 

@@ -16,6 +16,10 @@
 # Date Created: 2018-08-03
 
 import numpy as np
+import os
+DEVICE_ID= 0
+if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):
+    DEVICE_ID= int(os.getenv('DEVICE_ID'))
 
 def make_colorwheel():
     """

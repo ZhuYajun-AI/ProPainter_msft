@@ -2,8 +2,16 @@ import cv2
 import math
 import numpy as np
 import os
+import torch_npu
 import torch
 from torchvision.utils import make_grid
+import torch.npu
+import os
+DEVICE_ID= 0
+if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):
+    DEVICE_ID= int(os.getenv('DEVICE_ID'))
+if torch.npu.current_device() != DEVICE_ID:
+    torch.npu.set_device(f'npu:{DEVICE_ID}')
 
 
 def img2tensor(imgs, bgr2rgb=True, float32=True):

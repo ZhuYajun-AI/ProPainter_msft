@@ -4,6 +4,7 @@ import argparse
 import subprocess
 
 from shutil import copyfile
+import torch_npu
 import torch.distributed as dist
 
 import torch
@@ -23,6 +24,13 @@ from core.dist import (
     get_global_rank,
     get_master_ip,
 )
+import torch.npu
+import os
+DEVICE_ID= 0
+if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):
+    DEVICE_ID= int(os.getenv('DEVICE_ID'))
+if torch.npu.current_device() != DEVICE_ID:
+    torch.npu.set_device(f'npu:{DEVICE_ID}')
 
 parser = argparse.ArgumentParser()
 parser.add_argument('-c',
@@ -37,8 +45,8 @@ def main_worker(rank, config):
     if 'local_rank' not in config:
         config['local_rank'] = config['global_rank'] = rank
     if config['distributed']:
-        torch.cuda.set_device(int(config['local_rank']))
-        torch.distributed.init_process_group(backend='nccl',
+        torch_npu.npu.set_device(int(config['local_rank']))
+        torch.distributed.init_process_group(backend='hccl',
                                              init_method=config['init_method'],
                                              world_size=config['world_size'],
                                              rank=config['global_rank'],
@@ -57,8 +65,8 @@ def main_worker(rank, config):
         '{}_{}'.format(config['model']['net'],
                        os.path.basename(args.config).split('.')[0]))
 
-    if torch.cuda.is_available():
-        config['device'] = torch.device("cuda:{}".format(config['local_rank']))
+    if torch_npu.npu.is_available():
+        config['device'] = torch.device(f'npu:{DEVICE_ID}')
     else:
         config['device'] = 'cpu'
 
@@ -87,7 +95,7 @@ if __name__ == "__main__":
 
     # setting distributed configurations
     # config['world_size'] = get_world_size()
-    config['world_size'] = torch.cuda.device_count()
+    config['world_size'] = torch_npu.npu.device_count()
     config['init_method'] = f"tcp://{get_master_ip()}:{args.port}"
     config['distributed'] = True if config['world_size'] > 1 else False
     print('world_size:', config['world_size'])
@@ -102,4 +110,4 @@ if __name__ == "__main__":
     #     config['global_rank'] = get_global_rank()
     #     main_worker(-1, config)
 
-    mp.spawn(main_worker, nprocs=torch.cuda.device_count(), args=(config, ))
+    mp.spawn(main_worker, nprocs=torch_npu.npu.device_count(), args=(config, ))

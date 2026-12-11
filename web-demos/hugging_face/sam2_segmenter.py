@@ -7,7 +7,15 @@ import tempfile
 
 import cv2
 import numpy as np
+import torch_npu
 import torch
+import torch.npu
+import os
+DEVICE_ID= 0
+if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):
+    DEVICE_ID= int(os.getenv('DEVICE_ID'))
+if torch.npu.current_device() != DEVICE_ID:
+    torch.npu.set_device(f'npu:{DEVICE_ID}')
 
 ROOT = Path(__file__).resolve().parents[2]
 SAM2_MODELS = {
@@ -29,9 +37,7 @@ def paint_mask(image, mask):
 
 class SAM2Segmenter:
     def __init__(self, device=None, sam2_model="small", weights_dir=None):
-        self.device = torch.device(device or (
-            "cuda" if os.environ.get("SPACES_ZERO_GPU") or torch.cuda.is_available() else "cpu"
-        ))
+        self.device = torch.device(f'npu:{DEVICE_ID}')
         self.sam2_model = sam2_model
         self.weights_dir = Path(weights_dir or os.environ.get("PROPAINTER_WEIGHTS_DIR") or ROOT / "weights")
         self.video_predictor = None
@@ -46,13 +52,13 @@ class SAM2Segmenter:
             self.video_predictor = None
             self.sam2_model = name
             gc.collect()
-            if self.device.type == "cuda":
-                torch.cuda.empty_cache()
+            if self.device.type == "npu":
+                torch_npu.npu.empty_cache()
 
     def precision_context(self):
-        if self.device.type == "cuda":
-            dtype = torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
-            return torch.autocast("cuda", dtype=dtype)
+        if self.device.type == "npu":
+            dtype = torch.bfloat16 if torch.npu.is_bf16_supported() else torch.float16
+            return torch.autocast("npu", dtype=dtype)
         return nullcontext()
 
     def ensure_checkpoint(self, name=None):
@@ -90,7 +96,7 @@ class SAM2Segmenter:
         )
         # Hole filling uses the optional CUDA extension. Keep all other official
         # stability/conditioning defaults on CPU without requiring that extension.
-        if self.device.type != "cuda":
+        if self.device.type != "npu":
             self.video_predictor.fill_hole_area = 0
         self.image_predictor = SAM2ImagePredictor(self.video_predictor)
 
@@ -189,6 +195,6 @@ class SAM2Segmenter:
             )]
             # torchvision deform_conv2d has no MPS kernel.
             device = "cpu" if self.device.type == "mps" else str(self.device)
-            self._inpainter = ProInpainter(*checkpoints, device=torch.device(device),
-                                          use_half=device.startswith("cuda"))
+            self._inpainter = ProInpainter(*checkpoints, device=torch.device(f'npu:{DEVICE_ID}'),
+                                          use_half=device.startswith("npu"))
         return self._inpainter

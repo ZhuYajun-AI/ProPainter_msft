@@ -1,5 +1,13 @@
 # Flow visualization code adapted from https://github.com/tomrunia/OpticalFlow_Visualization
+import torch_npu
 import torch
+import torch.npu
+import os
+DEVICE_ID= 0
+if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):
+    DEVICE_ID= int(os.getenv('DEVICE_ID'))
+if torch.npu.current_device() != DEVICE_ID:
+    torch.npu.set_device(f'npu:{DEVICE_ID}')
 torch.pi = torch.acos(torch.zeros(1)).item() * 2 # which is 3.1415927410125732
 
 @torch.no_grad()
@@ -49,8 +57,8 @@ def _normalized_flow_to_image(normalized_flow: torch.Tensor) -> torch.Tensor:
 
     N, _, H, W = normalized_flow.shape
     device = normalized_flow.device
-    flow_image = torch.zeros((N, 3, H, W), dtype=torch.uint8, device=device)
-    colorwheel = _make_colorwheel().to(device)  # shape [55x3]
+    flow_image = torch.zeros((N, 3, H, W), dtype=torch.uint8, device=f'npu:{device}' if isinstance(device, int) else device)
+    colorwheel = _make_colorwheel().to(f'npu:{DEVICE_ID}')  # shape [55x3]
     num_cols = colorwheel.shape[0]
     norm = torch.sum(normalized_flow**2, dim=1).sqrt()
     a = torch.atan2(-normalized_flow[:, 1, :, :], -normalized_flow[:, 0, :, :]) / torch.pi

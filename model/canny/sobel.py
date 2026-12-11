@@ -1,8 +1,16 @@
+import torch_npu
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
 from .kernels import get_spatial_gradient_kernel2d, get_spatial_gradient_kernel3d, normalize_kernel2d
+import torch.npu
+import os
+DEVICE_ID= 0
+if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):
+    DEVICE_ID= int(os.getenv('DEVICE_ID'))
+if torch.npu.current_device() != DEVICE_ID:
+    torch.npu.set_device(f'npu:{DEVICE_ID}')
 
 
 def spatial_gradient(input: torch.Tensor, mode: str = 'sobel', order: int = 1, normalized: bool = True) -> torch.Tensor:
@@ -41,7 +49,7 @@ def spatial_gradient(input: torch.Tensor, mode: str = 'sobel', order: int = 1, n
 
     # prepare kernel
     b, c, h, w = input.shape
-    tmp_kernel: torch.Tensor = kernel.to(input).detach()
+    tmp_kernel: torch.Tensor = kernel.to(f'npu:{DEVICE_ID}').detach()
     tmp_kernel = tmp_kernel.unsqueeze(1).unsqueeze(1)
 
     # convolve input tensor with sobel kernel
@@ -87,7 +95,7 @@ def spatial_gradient3d(input: torch.Tensor, mode: str = 'diff', order: int = 1) 
         center = slice(1, -1)
         left = slice(0, -2)
         right = slice(2, None)
-        out = torch.empty(b, c, 3, d, h, w, device=dev, dtype=dtype)
+        out = torch.empty(b, c, 3, d, h, w, device=f'npu:{dev}' if isinstance(dev, int) else dev, dtype=dtype)
         out[..., 0, :, :, :] = x[..., center, center, right] - x[..., center, center, left]
         out[..., 1, :, :, :] = x[..., center, right, center] - x[..., center, left, center]
         out[..., 2, :, :, :] = x[..., right, center, center] - x[..., left, center, center]
@@ -97,7 +105,7 @@ def spatial_gradient3d(input: torch.Tensor, mode: str = 'diff', order: int = 1) 
         # allocate kernel
         kernel: torch.Tensor = get_spatial_gradient_kernel3d(mode, order)
 
-        tmp_kernel: torch.Tensor = kernel.to(input).detach()
+        tmp_kernel: torch.Tensor = kernel.to(f'npu:{DEVICE_ID}').detach()
         tmp_kernel = tmp_kernel.repeat(c, 1, 1, 1, 1)
 
         # convolve input tensor with grad kernel

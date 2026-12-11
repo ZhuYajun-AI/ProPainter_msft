@@ -1,8 +1,16 @@
 import os
+import torch_npu
 import torch
 from collections import OrderedDict
 from torch import nn as nn
 from torchvision.models import vgg as vgg
+import torch.npu
+import os
+DEVICE_ID= 0
+if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):
+    DEVICE_ID= int(os.getenv('DEVICE_ID'))
+if torch.npu.current_device() != DEVICE_ID:
+    torch.npu.set_device(f'npu:{DEVICE_ID}')
 
 VGG_PRETRAIN_PATH = 'experiments/pretrained_models/vgg19-dcbb9e9d.pth'
 NAMES = {
@@ -98,7 +106,7 @@ class VGGFeatureExtractor(nn.Module):
 
         if os.path.exists(VGG_PRETRAIN_PATH):
             vgg_net = getattr(vgg, vgg_type)(pretrained=False)
-            state_dict = torch.load(VGG_PRETRAIN_PATH, map_location=lambda storage, loc: storage)
+            state_dict = torch.load(VGG_PRETRAIN_PATH, map_location=f'npu:{DEVICE_ID}')
             vgg_net.load_state_dict(state_dict)
         else:
             vgg_net = getattr(vgg, vgg_type)(pretrained=True)

@@ -3,6 +3,7 @@ import glob
 import logging
 import importlib
 from tqdm import tqdm
+import torch_npu
 
 import torch
 import torch.nn as nn
@@ -21,6 +22,13 @@ from model.modules.flow_comp_raft import RAFT_bi, FlowLoss, EdgeLoss
 # from skimage.feature import canny
 from model.canny.canny_filter import Canny
 from RAFT.utils.flow_viz_pt import flow_to_image
+import torch.npu
+import os
+DEVICE_ID= 0
+if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):
+    DEVICE_ID= int(os.getenv('DEVICE_ID'))
+if torch.npu.current_device() != DEVICE_ID:
+    torch.npu.set_device(f'npu:{DEVICE_ID}')
 
 
 class Trainer:
@@ -63,7 +71,7 @@ class Trainer:
         net = importlib.import_module('model.' + config['model']['net'])
         self.netG = net.RecurrentFlowCompleteNet()
         # print(self.netG)
-        self.netG = self.netG.to(self.config['device'])
+        self.netG = self.netG.to(f'npu:{DEVICE_ID}')
 
         # setup optimizers and schedulers
         self.setup_optimizers()
@@ -164,11 +172,11 @@ class Trainer:
 
             if self.config['global_rank'] == 0:
                 print(f'Loading model from {gen_path}...')
-            dataG = torch.load(gen_path, map_location=self.config['device'])
+            dataG = torch.load(gen_path, map_location=f'npu:{DEVICE_ID}')
             self.netG.load_state_dict(dataG)
 
 
-            data_opt = torch.load(opt_path, map_location=self.config['device'])
+            data_opt = torch.load(opt_path, map_location=f'npu:{DEVICE_ID}')
             self.optimG.load_state_dict(data_opt['optimG'])
             self.scheG.load_state_dict(data_opt['scheG'])
 
@@ -279,7 +287,7 @@ class Trainer:
         while train_data is not None:
             self.iteration += 1
             frames, masks, flows_f, flows_b, _ = train_data
-            frames, masks = frames.to(device), masks.to(device)
+            frames, masks = frames.to(f'npu:{DEVICE_ID}'), masks.to(f'npu:{DEVICE_ID}')
             masks = masks.float()
 
             l_t = self.num_local_frames
@@ -291,7 +299,7 @@ class Trainer:
             if flows_f[0] == 'None' or flows_b[0] == 'None':
                 gt_flows_bi = self.fix_raft(gt_local_frames)
             else:
-                gt_flows_bi = (flows_f.to(device), flows_b.to(device))
+                gt_flows_bi = (flows_f.to(f'npu:{DEVICE_ID}'), flows_b.to(f'npu:{DEVICE_ID}'))
 
             # get gt edge
             gt_edges_forward = self.get_edges(gt_flows_bi[0])

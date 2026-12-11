@@ -1,7 +1,15 @@
 import cv2
 import numpy as np
 import os
+import torch_npu
 import torch.nn.functional as F
+import torch.npu
+import os
+DEVICE_ID= 0
+if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):
+    DEVICE_ID= int(os.getenv('DEVICE_ID'))
+if torch.npu.current_device() != DEVICE_ID:
+    torch.npu.set_device(f'npu:{DEVICE_ID}')
 
 def resize_flow(flow, newh, neww):
     oldh, oldw = flow.shape[0:2]

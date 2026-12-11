@@ -3,7 +3,15 @@
 """
 import math
 from collections import Counter
+import torch_npu
 from torch.optim.lr_scheduler import _LRScheduler
+import torch.npu
+import os
+DEVICE_ID= 0
+if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):
+    DEVICE_ID= int(os.getenv('DEVICE_ID'))
+if torch.npu.current_device() != DEVICE_ID:
+    torch.npu.set_device(f'npu:{DEVICE_ID}')
 
 
 class MultiStepRestartLR(_LRScheduler):

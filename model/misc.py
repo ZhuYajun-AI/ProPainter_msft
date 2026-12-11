@@ -2,11 +2,19 @@ import os
 import re
 import random
 import time
+import torch_npu
 import torch
 import torch.nn as nn
 import logging
 import numpy as np
 from os import path as osp
+import torch.npu
+import os
+DEVICE_ID= 0
+if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):
+    DEVICE_ID= int(os.getenv('DEVICE_ID'))
+if torch.npu.current_device() != DEVICE_ID:
+    torch.npu.set_device(f'npu:{DEVICE_ID}')
 
 def constant_init(module, val, bias=0):
     if hasattr(module, 'weight') and module.weight is not None:
@@ -60,7 +68,7 @@ def gpu_is_available():
     if IS_HIGH_VERSION:
         if torch.backends.mps.is_available():
             return True
-    return True if torch.cuda.is_available() and torch.backends.cudnn.is_available() else False
+    return True if torch_npu.npu.is_available() and torch.backends.cudnn.is_available() else False
 
 def get_device(gpu_id=None):
     if gpu_id is None:
@@ -72,8 +80,8 @@ def get_device(gpu_id=None):
 
     if IS_HIGH_VERSION:
         if torch.backends.mps.is_available():
-            return torch.device('mps'+gpu_str)
-    return torch.device('cuda'+gpu_str if torch.cuda.is_available() and torch.backends.cudnn.is_available() else 'cpu')
+            return torch.device(f'npu:{DEVICE_ID}')
+    return torch.device(f'npu:{DEVICE_ID}')
 
 
 def set_random_seed(seed):
@@ -81,8 +89,8 @@ def set_random_seed(seed):
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
-    torch.cuda.manual_seed(seed)
-    torch.cuda.manual_seed_all(seed)
+    torch.npu.manual_seed(seed)
+    torch.npu.manual_seed_all(seed)
 
 
 def get_time_str():

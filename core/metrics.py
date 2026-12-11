@@ -1,12 +1,20 @@
 import numpy as np
 from skimage import measure
 from scipy import linalg
+import torch_npu
 
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
 from core.utils import to_tensors
+import torch.npu
+import os
+DEVICE_ID= 0
+if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):
+    DEVICE_ID= int(os.getenv('DEVICE_ID'))
+if torch.npu.current_device() != DEVICE_ID:
+    torch.npu.set_device(f'npu:{DEVICE_ID}')
 
 
 def calculate_epe(flow1, flow2):
@@ -63,7 +71,7 @@ def init_i3d_model(i3d_model_path):
     print(f"[Loading I3D model from {i3d_model_path} for FID score ..]")
     i3d_model = InceptionI3d(400, in_channels=3, final_endpoint='Logits')
     i3d_model.load_state_dict(torch.load(i3d_model_path))
-    i3d_model.to(torch.device('cuda:0'))
+    i3d_model.to(f'npu:{DEVICE_ID}')
     return i3d_model
 
 
@@ -72,8 +80,8 @@ def calculate_i3d_activations(video1, video2, i3d_model, device):
         video1: list[PIL.Image]
         video2: list[PIL.Image]
     """
-    video1 = to_tensors()(video1).unsqueeze(0).to(device)
-    video2 = to_tensors()(video2).unsqueeze(0).to(device)
+    video1 = to_tensors()(video1).unsqueeze(0).to(f'npu:{DEVICE_ID}')
+    video2 = to_tensors()(video2).unsqueeze(0).to(f'npu:{DEVICE_ID}')
     video1_activations = get_i3d_activations(
         video1, i3d_model).cpu().numpy().flatten()
     video2_activations = get_i3d_activations(

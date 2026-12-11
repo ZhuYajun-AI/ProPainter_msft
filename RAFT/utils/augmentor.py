@@ -4,8 +4,16 @@ import math
 from PIL import Image
 
 import cv2
+import torch.npu
+import os
+DEVICE_ID= 0
+if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):
+    DEVICE_ID= int(os.getenv('DEVICE_ID'))
+if torch.npu.current_device() != DEVICE_ID:
+    torch.npu.set_device(f'npu:{DEVICE_ID}')
 cv2.setNumThreads(0)
 cv2.ocl.setUseOpenCL(False)
+import torch_npu
 
 import torch
 from torchvision.transforms import ColorJitter

@@ -1,13 +1,21 @@
 import argparse
+import torch_npu
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
 from RAFT import RAFT
 from model.modules.flow_loss_utils import flow_warp, ternary_loss2
+import torch.npu
+import os
+DEVICE_ID= 0
+if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):
+    DEVICE_ID= int(os.getenv('DEVICE_ID'))
+if torch.npu.current_device() != DEVICE_ID:
+    torch.npu.set_device(f'npu:{DEVICE_ID}')
 
 
-def initialize_RAFT(model_path='weights/raft-things.pth', device='cuda'):
+def initialize_RAFT(model_path='weights/raft-things.pth', device='npu'):
     """Initializes the RAFT model.
     """
     args = argparse.ArgumentParser()
@@ -19,14 +27,14 @@ def initialize_RAFT(model_path='weights/raft-things.pth', device='cuda'):
     model.load_state_dict(torch.load(args.raft_model, map_location='cpu'))
     model = model.module
 
-    model.to(device)
+    model.to(f'npu:{DEVICE_ID}')
 
     return model
 
 
 class RAFT_bi(nn.Module):
     """Flow completion loss"""
-    def __init__(self, model_path='weights/raft-things.pth', device='cuda'):
+    def __init__(self, model_path='weights/raft-things.pth', device='npu'):
         super().__init__()
         self.fix_raft = initialize_RAFT(model_path, device=device)
 
@@ -70,13 +78,13 @@ def smoothness_deltas(flow):
     mask_x = create_mask(flow, [[0, 0], [0, 1]])
     mask_y = create_mask(flow, [[0, 1], [0, 0]])
     mask = torch.cat((mask_x, mask_y), dim=1)
-    mask = mask.to(flow.device)
+    mask = mask.to(f'npu:{DEVICE_ID}')
     filter_x = torch.tensor([[0, 0, 0.], [0, 1, -1], [0, 0, 0]])
     filter_y = torch.tensor([[0, 0, 0.], [0, 1, 0], [0, -1, 0]])
     weights = torch.ones([2, 1, 3, 3])
     weights[0, 0] = filter_x
     weights[1, 0] = filter_y
-    weights = weights.to(flow.device)
+    weights = weights.to(f'npu:{DEVICE_ID}')
 
     flow_u, flow_v = torch.split(flow, split_size_or_sections=1, dim=1)
     delta_u = F.conv2d(flow_u, weights, stride=1, padding=1)
@@ -120,7 +128,7 @@ def second_order_deltas(flow):
     mask_y = create_mask(flow, [[1, 1], [0, 0]])
     mask_diag = create_mask(flow, [[1, 1], [1, 1]])
     mask = torch.cat((mask_x, mask_y, mask_diag, mask_diag), dim=1)
-    mask = mask.to(flow.device)
+    mask = mask.to(f'npu:{DEVICE_ID}')
 
     filter_x = torch.tensor([[0, 0, 0.], [1, -2, 1], [0, 0, 0]])
     filter_y = torch.tensor([[0, 1, 0.], [0, -2, 0], [0, 1, 0]])
@@ -131,7 +139,7 @@ def second_order_deltas(flow):
     weights[1] = filter_y
     weights[2] = filter_diag1
     weights[3] = filter_diag2
-    weights = weights.to(flow.device)
+    weights = weights.to(f'npu:{DEVICE_ID}')
 
     # split the flow into flow_u and flow_v, conv them with the weights
     flow_u, flow_v = torch.split(flow, split_size_or_sections=1, dim=1)

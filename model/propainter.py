@@ -1,5 +1,6 @@
 ''' Towards An End-to-End Framework for Video Inpainting
 '''
+import torch_npu
 
 import torch
 import torch.nn as nn
@@ -15,6 +16,13 @@ from model.modules.flow_loss_utils import flow_warp
 from model.modules.deformconv import ModulatedDeformConv2d
 
 from .misc import constant_init
+import torch.npu
+import os
+DEVICE_ID= 0
+if os.getenv('DEVICE_ID') and str.isdigit(os.getenv('DEVICE_ID')):
+    DEVICE_ID= int(os.getenv('DEVICE_ID'))
+if torch.npu.current_device() != DEVICE_ID:
+    torch.npu.set_device(f'npu:{DEVICE_ID}')
 
 def length_sq(x):
     return torch.sum(torch.square(x), dim=1, keepdim=True)
@@ -27,7 +35,7 @@ def fbConsistencyCheck(flow_fw, flow_bw, alpha1=0.01, alpha2=0.5):
     occ_thresh_fw = alpha1 * mag_sq_fw + alpha2
 
     # fb_valid_fw = (length_sq(flow_diff_fw) < occ_thresh_fw).float()
-    fb_valid_fw = (length_sq(flow_diff_fw) < occ_thresh_fw).to(flow_fw)
+    fb_valid_fw = (length_sq(flow_diff_fw) < occ_thresh_fw).to(f'npu:{DEVICE_ID}')
     return fb_valid_fw
         
         
@@ -99,7 +107,7 @@ class BidirectionalPropagation(nn.Module):
         mask[mask>th] = 1
         mask[mask<=th] = 0
         # return mask.float()
-        return mask.to(mask)
+        return mask.to(f'npu:{DEVICE_ID}')
 
     def forward(self, x, flows_forward, flows_backward, mask, interpolation='bilinear'):
         """

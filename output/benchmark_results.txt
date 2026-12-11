@@ -1,6 +1,0 @@
-=== ProPainter NPU benchmark start: Fri Dec  4 07:22:47 UTC 2026 ===
---- 720p_80 : Fri Dec  4 07:22:47 UTC 2026 ---
-  elapsed: 378.95s  rc=0
---- 1080p_50 : Fri Dec  4 07:29:06 UTC 2026 ---
-  elapsed: 491.06s  rc=0
-=== done: Fri Dec  4 07:37:17 UTC 2026 ===

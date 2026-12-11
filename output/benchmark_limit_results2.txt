@@ -1,8 +1,0 @@
-=== ProPainter NPU LIMIT test 2 start: Fri Dec  4 10:01:00 UTC 2026 ===
---- 1080p_65 : Fri Dec  4 10:01:00 UTC 2026 ---
-  FAIL elapsed=280.63s rc=1 :: [ERROR] 2026-12-04-10:05:39 (PID:53836, Device:0, RankID:-1) ERR99999 UNKNOWN applicaiton exception
---- 1440p_10 : Fri Dec  4 10:05:41 UTC 2026 ---
-  FAIL elapsed=31.27s rc=1 :: [ERROR] 2026-12-04-10:06:10 (PID:58222, Device:0, RankID:-1) ERR99999 UNKNOWN applicaiton exception
---- 4K_4 : Fri Dec  4 10:06:12 UTC 2026 ---
-  FAIL elapsed=18.00s rc=1 :: [ERROR] 2026-12-04-10:06:28 (PID:59309, Device:0, RankID:-1) ERR99999 UNKNOWN applicaiton exception
-=== done: Fri Dec  4 10:06:30 UTC 2026 ===

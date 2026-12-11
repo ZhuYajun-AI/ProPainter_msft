@@ -1,3 +1,0 @@
-1080p_65 FAIL elapsed=280.63s rc=1
-1440p_10 FAIL elapsed=31.27s rc=1
-4K_4 FAIL elapsed=18.00s rc=1

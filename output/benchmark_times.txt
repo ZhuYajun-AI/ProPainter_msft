@@ -1,2 +1,0 @@
-720p_80 elapsed=378.95s rc=0
-1080p_50 elapsed=491.06s rc=0
